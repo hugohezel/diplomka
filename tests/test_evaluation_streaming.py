@@ -14,7 +14,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import server
-from src.adapters import icpsr_adapter, mast_adapter, metabolights_adapter, opencontext_adapter
+from src.adapters import mast_adapter, metabolights_adapter, opencontext_adapter, openml_adapter, zenodo_adapter
 from src.clients import llm_client, repository_client
 from src.searchability.lookups import LookupService
 from src.utils import aggregator_checks
@@ -24,10 +24,12 @@ ZENODO_RECORD = {
     "id": 123,
     "metadata": {"title": "River temperature observations", "description": "Daily river temperature measurements."},
 }
-ICPSR_RECORD = {"data": {"id": "10.3886/icpsr123.v1", "attributes": {"doi": "10.3886/icpsr123.v1"}}}
-OPENCONTEXT_RECORD = {"id": "https://opencontext.org/subjects/00112233-4455-6677-8899-aabbccddeeff", "@context": {}}
+OPENML_RECORD = {"data_set_description": {"id": "61"}}
+OPENCONTEXT_UUID = "00112233-4455-6677-8899-aabbccddeeff"
+OPENCONTEXT_RECORD = {"id": f"https://opencontext.org/subjects/{OPENCONTEXT_UUID}", "uuid": OPENCONTEXT_UUID,
+                      "type": "FeatureCollection", "@context": {"@vocab": "https://opencontext.org/"}}
 MAST_OBSERVATION = {"status": "COMPLETE", "data": [{"obsid": "123"}], "paging": {"rowsFiltered": 1}}
-METABOLIGHTS_RECORD = {"isaInvestigation": {"identifier": "MTBLS1", "studies": [{"identifier": "MTBLS1"}]}}
+METABOLIGHTS_RECORD = {"mtblsStudy": {}, "isaInvestigation": {"identifier": "MTBLS1", "studies": [{"identifier": "MTBLS1"}]}}
 
 
 def semantic_response(task, fields, **kwargs):
@@ -39,13 +41,12 @@ def offline_services(semantic=semantic_response):
     with ExitStack() as stack:
         for module, value in (
             (repository_client, ZENODO_RECORD),
-            (icpsr_adapter, ICPSR_RECORD),
+            (openml_adapter, OPENML_RECORD),
+            (mast_adapter, MAST_OBSERVATION),
             (opencontext_adapter, OPENCONTEXT_RECORD),
             (metabolights_adapter, METABOLIGHTS_RECORD),
         ):
             stack.enter_context(patch.object(module, "fetch_json", side_effect=lambda *args, record=value, **kwargs: deepcopy(record)))
-        stack.enter_context(patch.object(mast_adapter, "_invoke", return_value=MAST_OBSERVATION))
-        stack.enter_context(patch.object(mast_adapter, "_products", return_value=([], True, None)))
         stack.enter_context(patch.object(llm_client, "evaluate_task", side_effect=semantic))
         stack.enter_context(patch.object(LookupService, "lookup", return_value=[]))
         stack.enter_context(patch.object(aggregator_checks, "find_in_openaire", return_value=("record", "https://example.test/openaire")))
@@ -58,7 +59,7 @@ class AdapterProgressTests(unittest.TestCase):
         with offline_services():
             for repository, reference in (
                 ("zenodo", "123"),
-                ("icpsr", "10.3886/ICPSR123.v1"),
+                ("openml", "61"),
                 ("opencontext", OPENCONTEXT_RECORD["id"]),
                 ("mast", "123"),
                 ("metabolights", "MTBLS1"),
@@ -72,6 +73,10 @@ class AdapterProgressTests(unittest.TestCase):
                     self.assertEqual(len(checks), 26)
                     progress = events[1:53]
                     for index, check in enumerate(checks):
+                        preview = events[0]["catalogue"]["checks"][index]
+                        self.assertEqual(preview["question"], check["question"])
+                        self.assertTrue(check["explanation"]["summary"])
+                        self.assertNotEqual(check["explanation"]["summary"], check["passRule"])
                         self.assertEqual(progress[index * 2], {"event": "check_started", "testId": check["testId"]})
                         self.assertEqual(progress[index * 2 + 1], {"event": "check_finished", "check": check})
                     self.assertEqual(sum(event["event"] == "aggregator_finished" for event in events), 2)
@@ -99,6 +104,54 @@ class AdapterProgressTests(unittest.TestCase):
                 release.set()
         self.assertEqual(finished, ["Discoverable in OpenAlex", "Discoverable in OpenAIRE"])
         self.assertEqual([result["label"] for result in results], ["Discoverable in OpenAIRE", "Discoverable in OpenAlex"])
+
+
+class ExplanationTests(unittest.TestCase):
+    def evaluate(self, record, semantic=semantic_response):
+        with offline_services(semantic):
+            return {check["testId"]: check for check in zenodo_adapter.evaluate(record, reference="Zenodo:123")}
+
+    def test_selects_the_passing_identifier_and_the_failing_file(self):
+        checks = self.evaluate({"id": "bad", "doi": "10.5281/zenodo.123",
+                                "metadata": {"title": "Untitled"}, "files": [{"key": "data.csv"}, {"key": "measurements"}]})
+        self.assertEqual(checks["G1.1"]["status"], "PASS")
+        self.assertEqual(checks["G1.1"]["explanation"]["example"], "10.5281/zenodo.123")
+        self.assertEqual(checks["G5.3"]["status"], "FAIL")
+        self.assertEqual(checks["G5.3"]["explanation"]["example"], "measurements")
+        self.assertIn("placeholder", checks["G2.1"]["explanation"]["summary"])
+        self.assertEqual(checks["G2.1"]["explanation"]["example"], "Untitled")
+
+    def test_distinguishes_missing_partial_and_inapplicable_metadata(self):
+        checks = self.evaluate({"metadata": {}})
+        self.assertEqual(checks["G2.1"]["status"], "FAIL")
+        self.assertIn("no title", checks["G2.1"]["explanation"]["summary"])
+        self.assertEqual(checks["G5.3"]["status"], "UNSURE")
+        self.assertIn("complete file list", checks["G5.3"]["explanation"]["summary"])
+        self.assertEqual(checks["G6.3"]["status"], "NOT_APPLICABLE")
+        self.assertIn("no identifiers", checks["G6.3"]["explanation"]["summary"])
+        self.assertNotIn("example", checks["G6.3"]["explanation"])
+
+    def test_uses_only_validated_semantic_reasons_and_quotes(self):
+        def answer(quote):
+            def semantic(task, fields, **kwargs):
+                if task["id"] != "G2.2":
+                    return {"coverage": "unsure", "items": [], "error": "Service offline."}
+                return {"coverage": "complete", "items": [{
+                    "key": "subject", "status": "PASS", "value": {"detail": quote, "type": "subject"},
+                    "reason": "The title names the measured property.",
+                    "evidence": [{"path": fields[0]["path"], "quote": quote}],
+                }]}
+            return semantic
+
+        valid = self.evaluate(ZENODO_RECORD, answer("temperature"))
+        self.assertEqual(valid["G2.2"]["explanation"], {
+            "summary": "The title names the measured property.", "example": "temperature",
+        })
+        self.assertIn("unavailable", valid["G3.1"]["explanation"]["summary"])
+        rejected = self.evaluate(ZENODO_RECORD, answer("salinity"))["G2.2"]
+        self.assertEqual(rejected["status"], "UNSURE")
+        self.assertNotIn("example", rejected["explanation"])
+        self.assertIn("verifiable evidence", rejected["explanation"]["summary"])
 
 
 class QuietHandler(server.Handler):

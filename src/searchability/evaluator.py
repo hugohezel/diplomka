@@ -31,6 +31,7 @@ RECIPES = {
 
 def _public_definition(definition, profile):
     public = {"testId": definition["id"], "group": definition["group"], "label": definition["title"],
+              "question": definition["display"]["question"],
               "decisionMethod": definition["type"], "passRule": definition["passRule"],
               "searchabilityBenefit": definition["searchabilityBenefit"],
               "duplicateOf": deepcopy(definition["duplicateOf"]),

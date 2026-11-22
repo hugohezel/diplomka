@@ -10,6 +10,7 @@ from ..clients import llm_client
 from ..utils.checks import normalize_text, plain_text
 from .bindings import read_binding
 from .comparisons import compare_items
+from .explanations import explain_result
 from .identifiers import normalize_identifier
 from .model import Selection, outcome, reduce_status
 from .normalization import canonical_code
@@ -158,5 +159,6 @@ class Operations:
         statuses = [item["status"] if isinstance(item, dict) else item for item in items]
         status = reduce_status(statuses, quantifier=quantifier, empty=empty, complete=complete)
         result = outcome(status, message or self.definition["passRule"], evidence=items)
-        return self._record("REDUCE", {"expression": quantifier, "empty": empty, "complete": complete, "items": items}, result,
-                            status=status, message=result["message"])
+        self._record("REDUCE", {"expression": quantifier, "empty": empty, "complete": complete, "items": items}, result,
+                     status=status, message=result["message"])
+        return {**result, "explanation": explain_result(self.definition, status, items, quantifier, self.steps)}

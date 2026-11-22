@@ -2,6 +2,7 @@ const form = document.getElementById("record-form");
 const referenceInput = document.getElementById("record-reference");
 const submitButton = document.getElementById("submit-button");
 const statusOutput = document.getElementById("status");
+const repositoryDetails = document.getElementById("repository-details");
 const repositoryOutputLabel = document.getElementById("repository-output-label");
 const repositoryOutput = document.getElementById("repository-output");
 const recordOutput = document.getElementById("record-checks-output");
@@ -23,14 +24,15 @@ function element(tag, className, text) {
 
 function statusBadge(status) {
   if (!status) return document.createTextNode("");
+  const labels = {PASS: "Passed", FAIL: "Failed", UNSURE: "Inconclusive", NOT_APPLICABLE: "Not applicable",
+    RUNNING: "Checking", ERROR: "Could not check", SKIPPED: "Skipped"};
+  const badge = element("span", `status-badge check-${status.toLowerCase()}`, labels[status] || status);
   if (status === "RUNNING") {
     const spinner = element("span", "check-spinner");
-    spinner.setAttribute("role", "status");
-    spinner.setAttribute("aria-label", "Check in progress");
-    spinner.title = "Check in progress";
-    return spinner;
+    spinner.setAttribute("aria-hidden", "true");
+    badge.prepend(spinner);
   }
-  return element("span", `check-${status.toLowerCase()}`, `[${status}]`);
+  return badge;
 }
 
 function hasFujiOverlap(check) {
@@ -47,9 +49,11 @@ function renderScores(checks, evaluated = false) {
   buckets.forEach(([label, items]) => {
     const applicable = items.filter((check) => check.status !== "NOT_APPLICABLE");
     const passed = applicable.filter((check) => check.status === "PASS").length;
-    const score = evaluated ? `${passed} / ${applicable.length} PASS` : `— / ${items.length} PASS`;
+    const score = evaluated ? `${passed} / ${applicable.length}` : `— / ${items.length}`;
     const card = element("article", "score-card");
-    card.append(element("h3", "score-label", label), element("p", "score-value", score));
+    const value = element("p", "score-value", score);
+    value.append(" ", element("span", "score-unit", "passed"));
+    card.append(element("h3", "score-label", label), value);
     scoresOutput.append(card);
   });
 }
@@ -100,41 +104,57 @@ function renderStep(step) {
   return details;
 }
 
-function renderCheck(check) {
-  const article = element("article", "individual-check");
-  article.dataset.checkId = check.testId;
-  article.setAttribute("aria-busy", String(check.status === "RUNNING"));
-  const heading = element("h4", "check-title");
-  const title = element("span");
-  title.append(statusBadge(check.status), ` ${check.testId} ${check.label}`);
-  heading.append(title);
-  if (hasFujiOverlap(check)) {
-    const badge = element("span", "fuji-badge", "F-UJI");
-    badge.title = check.fujiOverlap || `Equivalent to ${check.duplicateOf.join(", ")}`;
-    heading.append(badge);
-  }
+function renderTechnicalDetails(check) {
+  const body = element("div", "technical-body");
   const facts = element("dl", "check-facts");
-  if (check.mappedFields) fact(facts, "Mapped fields:", renderMappedFields(check.mappedFields));
-  fact(facts, "Pass rule:", element("dd", null, check.passRule));
-  fact(facts, "Searchability benefit:", element("dd", null, check.searchabilityBenefit));
-  article.append(heading);
-  if (check.status === "ERROR" && check.message) article.append(element("p", "error", check.message));
-  article.append(facts, element("hr", "check-divider"));
+  fact(facts, "Catalogue check", element("dd", null, check.label));
+  if (hasFujiOverlap(check)) {
+    fact(facts, "F-UJI overlap", element("dd", null, check.fujiOverlap || check.duplicateOf.join(", ")));
+  }
+  fact(facts, "Pass rule", element("dd", null, check.passRule));
+  fact(facts, "Searchability benefit", element("dd", null, check.searchabilityBenefit));
+  if (check.mappedFields) fact(facts, "Mapped fields", renderMappedFields(check.mappedFields));
+  body.append(facts);
   if (check.steps) {
-    check.steps.forEach((step) => article.append(renderStep(step)));
+    check.steps.forEach((step) => body.append(renderStep(step)));
   } else {
     (check.plannedSteps || []).forEach((step, index) => {
       const planned = element("details", "check-step");
       const summary = element("summary", null, `${index + 1}. ${step.operations.join(" → ") || step.method}`);
       planned.append(summary, element("p", "step-body", step.description));
-      article.append(planned);
+      body.append(planned);
     });
   }
+  return body;
+}
+
+function renderCheck(check) {
+  const article = element("article", "individual-check");
+  article.dataset.checkId = check.testId;
+  article.setAttribute("aria-busy", String(check.status === "RUNNING"));
+  const heading = element("h4", "check-title");
+  heading.append(element("span", "check-id", check.testId), element("span", "check-question", check.question || check.label),
+    statusBadge(check.status));
+  article.append(heading);
+  const reason = check.explanation?.summary || check.message;
+  if (reason) article.append(element("p", "check-reason", reason));
+  if (check.explanation?.example) {
+    const evidence = element("p", "check-evidence");
+    evidence.append(element("span", "evidence-label", "Evidence"), ` ${check.explanation.example}`);
+    article.append(evidence);
+  }
+  const details = element("details", "check-details");
+  details.append(element("summary", null, "Technical details"));
+  details.addEventListener("toggle", () => {
+    if (details.open && details.childElementCount === 1) details.append(renderTechnicalDetails(check));
+  });
+  article.append(details);
   return article;
 }
 
 function groupStatus(checks) {
   if (checks.some((check) => check.status === "RUNNING")) return "RUNNING";
+  if (checks.some((check) => check.status === "ERROR")) return "ERROR";
   if (!checks.length || checks.some((check) => !check.status)) return undefined;
   const active = checks.filter((check) => check.status !== "NOT_APPLICABLE");
   if (!active.length) return "NOT_APPLICABLE";
@@ -144,9 +164,13 @@ function groupStatus(checks) {
 
 function renderGroupSummary(group, checks) {
   const summary = element("summary");
-  summary.append(statusBadge(group.status ?? groupStatus(checks)),
-    element("span", null, `${group.group || group.id} ${group.label || group.title}`),
-    element("span", "group-count", `${checks.length} checks · ${checks.filter((check) => check.status === "PASS").length} PASS`));
+  const count = `${checks.length} ${checks.length === 1 ? "check" : "checks"}`;
+  const completed = checks.some((check) => check.status && check.status !== "RUNNING");
+  const passed = checks.filter((check) => check.status === "PASS").length;
+  summary.append(element("span", "check-id", group.group || group.id),
+    element("span", "group-name", group.label || group.title),
+    element("span", "group-count", completed ? `${count} · ${passed} passed` : count),
+    statusBadge(group.status ?? groupStatus(checks)));
   return summary;
 }
 
@@ -161,12 +185,12 @@ function renderGroups(output, checks, groups) {
     controls.append(button);
   });
   output.append(controls);
-  groups.forEach((group) => {
+  groups.forEach((group, index) => {
     const id = group.group || group.id;
     const items = checks.filter((check) => check.group === id);
     const section = element("details", "check-group");
     section.dataset.group = id;
-    section.open = openGroups.get(id) ?? false;
+    section.open = openGroups.get(id) ?? (index === 0);
     const summary = renderGroupSummary(group, items);
     const body = element("div", "group-checks");
     items.forEach((check) => body.append(renderCheck(check)));
@@ -181,10 +205,14 @@ function renderAggregators(checks) {
     const article = element("article", "individual-check");
     article.setAttribute("aria-busy", String(check.status === "RUNNING"));
     const title = element("h4", "check-title");
-    title.append(statusBadge(check.status), ` ${check.label}`);
+    title.append(element("span", "check-question", check.label), statusBadge(check.status));
     article.append(title);
-    if (check.message) article.append(element("p", null, check.message));
-    article.append(element("p", null, `DOI: ${check.doi || "Unavailable"}`));
+    if (check.message) article.append(element("p", "check-reason", check.message));
+    if (check.doi) {
+      const evidence = element("p", "check-evidence");
+      evidence.append(element("span", "evidence-label", "DOI"), ` ${check.doi}`);
+      article.append(evidence);
+    }
     if (check.sourceUrl) {
       try {
         const url = new URL(check.sourceUrl);
@@ -227,7 +255,11 @@ function updateCheck(check) {
   if (index < 0) throw new Error("The stream returned a check outside the loaded catalogue.");
   currentChecks[index] = {...currentChecks[index], ...check};
   const article = [...recordOutput.querySelectorAll(".individual-check")].find((node) => node.dataset.checkId === check.testId);
-  article.replaceWith(renderCheck(currentChecks[index]));
+  const replacement = renderCheck(currentChecks[index]);
+  replacement.querySelector(".check-details").open = article.querySelector(".check-details").open;
+  const hadFocus = article.contains(document.activeElement);
+  article.replaceWith(replacement);
+  if (hadFocus) replacement.querySelector(".check-details > summary").focus({preventScroll: true});
   updateGroupSummaries();
   renderScores(currentChecks, currentChecks.some((item) => item.status && item.status !== "RUNNING"));
 }
@@ -242,6 +274,8 @@ function updateAggregator(check) {
 function clearRepositoryResponse() {
   rawFields = [];
   highlightedFields = [];
+  repositoryDetails.open = false;
+  repositoryDetails.hidden = true;
   repositoryOutputLabel.textContent = "Raw response";
   repositoryOutput.textContent = "";
   updateMappedFieldLinks();
@@ -271,6 +305,7 @@ function renderResponseValue(value, path = [], depth = 0) {
 
 function showRepositoryResponse(response, repository) {
   clearRepositoryResponse();
+  repositoryDetails.hidden = false;
   repositoryOutputLabel.textContent = `Raw response · ${repository}`;
   repositoryOutput.replaceChildren(renderResponseValue(response));
   repositoryOutput.scrollTop = 0;
@@ -297,6 +332,8 @@ function highlightMappedField(path) {
   highlightedFields = findRawFields(path);
   highlightedFields.forEach((node) => node.classList.add("raw-field-highlight"));
   if (!highlightedFields.length) return;
+  repositoryDetails.open = true;
+  repositoryOutput.focus({preventScroll: true});
   repositoryOutput.scrollTop += highlightedFields[0].getBoundingClientRect().top
     - repositoryOutput.getBoundingClientRect().top - repositoryOutput.clientHeight / 3;
   repositoryOutput.scrollLeft = 0;

@@ -74,6 +74,12 @@
       "fujiOverlap": "Identifier namespace and syntax: FsF-F1-01D, FsF-F1-02D.",
       "group": "G1",
       "title": "Valid dataset identifier",
+      "display": {
+        "question": "Does the dataset have a valid identifier?",
+        "passed": "At least one dataset identifier has a recognised format.",
+        "failed": "None of the supplied dataset identifiers has a valid, recognised format.",
+        "empty": "The record supplies no dataset identifier."
+      },
       "type": "DET",
       "bindings": [
         "dataset_ids"
@@ -107,6 +113,12 @@
       "fujiOverlap": "Identifier matches the input: related to F1/F3. This is an integrity check.",
       "group": "G1",
       "title": "Dataset identifier matches the input",
+      "display": {
+        "question": "Does this record match the dataset or version you requested?",
+        "passed": "A record identifier matches the dataset or version you requested.",
+        "failed": "None of the record identifiers matches the dataset or version you requested.",
+        "empty": "The record supplies no dataset identifier to compare with your request."
+      },
       "type": "DET",
       "bindings": [
         "dataset_ids"
@@ -141,6 +153,13 @@
       "id": "G2.1",
       "group": "G2",
       "title": "Non-placeholder title",
+      "display": {
+        "question": "Does the dataset have a usable title?",
+        "passed": "The record gives a title that people can search for.",
+        "passedWithValue": "Readers can search for the dataset under the title “{value}”.",
+        "failed": "None of the supplied titles contains usable text beyond a placeholder.",
+        "empty": "The record supplies no title."
+      },
       "type": "DET",
       "bindings": [
         "titles"
@@ -173,6 +192,11 @@
       "id": "G2.2",
       "group": "G2",
       "title": "Title contains an identifying detail",
+      "display": {
+        "question": "Does the title say what sets this dataset apart?",
+        "passed": "The title includes a detail about the subject, data, scale, place, time or origin.",
+        "failed": "No title detail identifies the subject, data, scale, place, time or origin."
+      },
       "type": "LLM",
       "bindings": [
         "titles"
@@ -216,6 +240,11 @@
       "id": "G3.1",
       "group": "G3",
       "title": "Description explains what the data contain",
+      "display": {
+        "question": "Does the description tell readers what data they will find?",
+        "passed": "The description identifies what the dataset contains.",
+        "failed": "No description identifies what the dataset contains."
+      },
       "type": "LLM",
       "bindings": [
         "descriptions"
@@ -259,6 +288,11 @@
       "id": "G3.2",
       "group": "G3",
       "title": "Description adds a fact beyond the title",
+      "display": {
+        "question": "Does the description add a fact beyond the title?",
+        "passed": "The description gives a detail about the data beyond what the title says.",
+        "failed": "The descriptions add no identifiable fact about the data beyond the title."
+      },
       "type": "LLM",
       "bindings": [
         "titles",
@@ -305,6 +339,13 @@
       "fujiOverlap": "Keyword presence: FsF-F2-01M. Borderline overlap, limited to presence.",
       "group": "G4",
       "title": "Searchable subject term present",
+      "display": {
+        "question": "Can people find the dataset by a keyword or subject term?",
+        "passed": "The record includes a searchable keyword, subject label or subject code.",
+        "passedWithValue": "The record includes the searchable subject term “{value}”.",
+        "failed": "None of the supplied subject terms contains usable text.",
+        "empty": "The record lists no keywords or subject terms."
+      },
       "type": "DET",
       "bindings": [
         "terms"
@@ -336,6 +377,12 @@
       "id": "G4.2",
       "group": "G4",
       "title": "Subject terms show no evidence of a topical mismatch",
+      "display": {
+        "question": "Do the subject terms fit the topic of the dataset?",
+        "passed": "Every supplied term could be assessed against the title or description, and none showed a clear mismatch.",
+        "failed": "At least one subject term conflicts with the topic described in the record.",
+        "empty": "The record lists no subject terms to compare with its topic."
+      },
       "type": "LLM",
       "bindings": [
         "terms",
@@ -380,6 +427,12 @@
       "id": "G4.3",
       "group": "G4",
       "title": "Controlled subject matches its vocabulary concept",
+      "display": {
+        "question": "Does each controlled subject label match its vocabulary entry?",
+        "passed": "Every controlled subject has a recognised identifier and a matching vocabulary label.",
+        "failed": "At least one controlled subject lacks a valid concept identifier or a matching label.",
+        "empty": "The record declares no controlled subjects to verify."
+      },
       "type": "DET",
       "bindings": [
         "controlled_subjects"
@@ -414,6 +467,11 @@
       "id": "G5.1",
       "group": "G5",
       "title": "Scientific kind of data is identifiable",
+      "display": {
+        "question": "Can readers tell what kind of scientific data this is?",
+        "passed": "The record identifies a specific kind of scientific data.",
+        "failed": "The record gives no specific kind of scientific data."
+      },
       "type": "LLM",
       "bindings": [
         "titles",
@@ -459,6 +517,11 @@
       "id": "G5.2",
       "group": "G5",
       "title": "Data representation is identifiable",
+      "display": {
+        "question": "Can readers tell how the data are structured for analysis?",
+        "passed": "The record describes a structure that readers can use for analysis.",
+        "failed": "The record gives no identifiable analytical structure, such as a table, image or time series."
+      },
       "type": "LLM",
       "bindings": [
         "titles",
@@ -505,6 +568,12 @@
       "fujiOverlap": "File format or MIME type present: FsF-F3-01M-1, FsF-R1-01MD-2a.",
       "group": "G5",
       "title": "File format is identifiable for every data file",
+      "display": {
+        "question": "Can readers identify the format of every data file?",
+        "passed": "Every data file in the inventory has an identifiable format.",
+        "failed": "At least one data file has no identifiable format.",
+        "empty": "The file inventory lists no data files to check."
+      },
       "type": "DET",
       "bindings": [
         "files"
@@ -538,6 +607,13 @@
       "fujiOverlap": "Named creator present: FsF-F2-01M (creator).",
       "group": "G6",
       "title": "Named actor present",
+      "display": {
+        "question": "Does the record name a creator, contributor or publisher?",
+        "passed": "The record names at least one creator, contributor or publisher.",
+        "passedWithValue": "The record lists {value} among its creators, contributors or publishers.",
+        "failed": "None of the listed creators, contributors or publishers has a usable name.",
+        "empty": "The record lists no creators, contributors or publishers."
+      },
       "type": "DET",
       "bindings": [
         "actors"
@@ -571,6 +647,13 @@
       "id": "G6.2",
       "group": "G6",
       "title": "Role is interpretable for every actor",
+      "display": {
+        "question": "Is each person’s or organisation’s role clear?",
+        "passed": "Every listed person or organisation has a documented role.",
+        "passedWithValue": "The listed role is “{value}”.",
+        "failed": "At least one listed person or organisation lacks a sufficiently specific role.",
+        "empty": "The record lists no people or organisations whose roles need checking."
+      },
       "type": "BOTH",
       "bindings": [
         "actors",
@@ -616,6 +699,12 @@
       "id": "G6.3",
       "group": "G6",
       "title": "Supplied actor identifiers identify the linked actors",
+      "display": {
+        "question": "Do the supplied identifiers belong to the people or organisations listed?",
+        "passed": "Every supplied identifier is valid and matches its named person or organisation in the registry.",
+        "failed": "At least one identifier is invalid or could not be linked to its named person or organisation.",
+        "empty": "The record supplies no identifiers for people or organisations."
+      },
       "type": "DET",
       "bindings": [
         "actors"
@@ -648,6 +737,12 @@
       "id": "G6.4",
       "group": "G6",
       "title": "Institution linked to dataset origin",
+      "display": {
+        "question": "Can readers identify an institution that helped produce or publish the data?",
+        "passed": "The record links a named institution to the production or publication of the dataset.",
+        "failed": "No named institution could be linked to the production or publication of the dataset.",
+        "empty": "The record supplies no institutional name or affiliation linked to producing or publishing the data."
+      },
       "type": "DET",
       "bindings": [
         "actors",
@@ -684,6 +779,13 @@
       "fujiOverlap": "Publication or update date present: FsF-F2-01M (publication date).",
       "group": "G6",
       "title": "Publication or update date present",
+      "display": {
+        "question": "Is there a valid publication or update date?",
+        "passed": "The record supplies a valid publication or update date.",
+        "passedWithValue": "The record gives {value} as a publication or update date.",
+        "failed": "None of the relevant dates is a valid publication or update date.",
+        "empty": "The record supplies no identifiable publication or update date."
+      },
       "type": "DET",
       "bindings": [
         "dates"
@@ -717,6 +819,11 @@
       "id": "G7.1",
       "group": "G7",
       "title": "Studied entity is identifiable",
+      "display": {
+        "question": "Can readers tell what object or population was studied?",
+        "passed": "The record identifies a specific object or population that was studied.",
+        "failed": "The record identifies no specific object or population that was studied."
+      },
       "type": "LLM",
       "bindings": [
         "titles",
@@ -760,6 +867,12 @@
       "id": "G7.2",
       "group": "G7",
       "title": "Named variable linked to the studied entity",
+      "display": {
+        "question": "Does the record name a variable and say what it describes?",
+        "passed": "At least one variable has a meaningful name and a link to what it describes.",
+        "failed": "None of the supplied variables has both a meaningful name and a link to what it describes.",
+        "empty": "The record supplies no variable descriptions to check."
+      },
       "type": "DET",
       "bindings": [
         "variables"
@@ -793,6 +906,11 @@
       "id": "G7.3",
       "group": "G7",
       "title": "Geographic coverage is identifiable",
+      "display": {
+        "question": "Can readers tell where the data were collected or what area they cover?",
+        "passed": "A named place or valid set of geographic coordinates identifies the area covered by the data.",
+        "failed": "The record gives no usable place or coordinates linked to the area covered by the data."
+      },
       "type": "BOTH",
       "bindings": [
         "spatial",
@@ -844,6 +962,11 @@
       "id": "G7.4",
       "group": "G7",
       "title": "Temporal coverage is identifiable",
+      "display": {
+        "question": "Can readers tell when the observations or events took place?",
+        "passed": "A date or time interval identifies when the observations or events took place.",
+        "failed": "The record gives no valid date or time interval linked to the observations or events."
+      },
       "type": "BOTH",
       "bindings": [
         "temporal",
@@ -895,6 +1018,12 @@
       "id": "G8.1",
       "group": "G8",
       "title": "Data production methods have a role and scope",
+      "display": {
+        "question": "Does the record explain how the data were produced and which data each method affected?",
+        "passed": "Each identified method, process or instrument has a stated role and a link to the data it affected.",
+        "failed": "At least one production method or instrument lacks a clear role or a link to the data it affected.",
+        "empty": "The record identifies no method, process or instrument used to produce the data."
+      },
       "type": "BOTH",
       "bindings": [
         "production_items",
@@ -952,6 +1081,11 @@
       "fujiOverlap": "Related identifier present: FsF-I3-01M. Overlap is limited to presence.",
       "group": "G9",
       "title": "Explicit link to a related research object",
+      "display": {
+        "question": "Does the record explain a link to another research object?",
+        "passed": "The record identifies a related object and explains how it is connected to this dataset.",
+        "failed": "No related object has both an identifier and an explicit connection to this dataset."
+      },
       "type": "BOTH",
       "bindings": [
         "relations",
@@ -1005,6 +1139,12 @@
       "id": "G9.2",
       "group": "G9",
       "title": "Related-object identifiers have valid syntax",
+      "display": {
+        "question": "Do the identifiers for related objects have a valid format?",
+        "passed": "Every supplied target identifier has a valid format consistent with its stated identifier scheme.",
+        "failed": "At least one related identifier is malformed or conflicts with its stated identifier scheme.",
+        "empty": "The record supplies no related-object identifiers to validate."
+      },
       "type": "DET",
       "bindings": [
         "relations",
@@ -1038,6 +1178,12 @@
       "id": "G9.3",
       "group": "G9",
       "title": "Relationship type and direction are interpretable",
+      "display": {
+        "question": "Is it clear how each related object is connected to this dataset?",
+        "passed": "Every declared relationship has a specific type and a clear direction or is symmetric.",
+        "failed": "At least one declared relationship lacks a specific type or gives an incorrect direction.",
+        "empty": "The record declares no relationships to interpret."
+      },
       "type": "BOTH",
       "bindings": [
         "relations",
@@ -1082,6 +1228,12 @@
       "id": "G9.4",
       "group": "G9",
       "title": "Resolvable related targets are reachable",
+      "display": {
+        "question": "Do the links to related objects reach those objects?",
+        "passed": "Every related identifier with a supported resolver leads to a page or resource for that object.",
+        "failed": "At least one related identifier is invalid or its destination could not be found.",
+        "empty": "The record has no related identifiers with a known resolution method to check."
+      },
       "type": "DET",
       "bindings": [
         "relations",
