@@ -2,7 +2,6 @@ const form = document.getElementById("record-form");
 const referenceInput = document.getElementById("record-reference");
 const submitButton = document.getElementById("submit-button");
 const statusOutput = document.getElementById("status");
-const repositoryDetails = document.getElementById("repository-details");
 const repositoryOutputLabel = document.getElementById("repository-output-label");
 const repositoryOutput = document.getElementById("repository-output");
 const recordOutput = document.getElementById("record-checks-output");
@@ -13,6 +12,8 @@ let currentChecks = [];
 let currentGroups = [];
 let currentAggregators = [];
 let rawFields = [];
+const rawPointers = new Map();
+const mappedMatches = new Map();
 let highlightedFields = [];
 
 function element(tag, className, text) {
@@ -24,15 +25,14 @@ function element(tag, className, text) {
 
 function statusBadge(status) {
   if (!status) return document.createTextNode("");
-  const labels = {PASS: "Passed", FAIL: "Failed", UNSURE: "Inconclusive", NOT_APPLICABLE: "Not applicable",
-    RUNNING: "Checking", ERROR: "Could not check", SKIPPED: "Skipped"};
-  const badge = element("span", `status-badge check-${status.toLowerCase()}`, labels[status] || status);
   if (status === "RUNNING") {
     const spinner = element("span", "check-spinner");
-    spinner.setAttribute("aria-hidden", "true");
-    badge.prepend(spinner);
+    spinner.setAttribute("role", "status");
+    spinner.setAttribute("aria-label", "Check in progress");
+    spinner.title = "Check in progress";
+    return spinner;
   }
-  return badge;
+  return element("span", `check-${status.toLowerCase()}`, `[${status}]`);
 }
 
 function hasFujiOverlap(check) {
@@ -49,11 +49,9 @@ function renderScores(checks, evaluated = false) {
   buckets.forEach(([label, items]) => {
     const applicable = items.filter((check) => check.status !== "NOT_APPLICABLE");
     const passed = applicable.filter((check) => check.status === "PASS").length;
-    const score = evaluated ? `${passed} / ${applicable.length}` : `— / ${items.length}`;
+    const score = evaluated ? `${passed} / ${applicable.length} PASS` : `— / ${items.length} PASS`;
     const card = element("article", "score-card");
-    const value = element("p", "score-value", score);
-    value.append(" ", element("span", "score-unit", "passed"));
-    card.append(element("h3", "score-label", label), value);
+    card.append(element("h3", "score-label", label), element("p", "score-value", score));
     scoresOutput.append(card);
   });
 }
@@ -62,70 +60,79 @@ function fact(list, label, content) {
   list.append(element("dt", null, label), content);
 }
 
-function renderMappedFields(fields = []) {
+function fieldLink(path, pointer = false) {
+  const entry = pointer && rawPointers.get(path);
+  const label = entry ? entry.path.map((key, index) => {
+    if (typeof key === "number") return `[${key}]`;
+    if (!key || /[.\[\]]/.test(key)) return `[${JSON.stringify(key)}]`;
+    return index ? "." + key : key;
+  }).join("") : path;
+  const button = element("button", "mapped-field-link", label || "Whole record");
+  button.type = "button";
+  button.dataset.path = path;
+  if (pointer) button.dataset.pointer = "true";
+  button.setAttribute("aria-controls", "repository-output");
+  setFieldAvailability(button);
+  button.addEventListener("click", () => highlightMappedField(path, pointer));
+  return button;
+}
+
+function renderMappedFields(check) {
   const description = element("dd");
-  if (!fields.length) description.textContent = "No native fields are mapped.";
-  fields.forEach(({binding, paths}) => {
+  if (!check.mappedFields) {
+    description.textContent = "Load a record to see its repository fields.";
+    return description;
+  }
+  const bindings = new Map();
+  const addPaths = (binding, paths) => {
+    if (!bindings.has(binding)) bindings.set(binding, new Set());
+    paths.forEach((path) => bindings.get(binding).add(path));
+  };
+  check.mappedFields.forEach(({binding, paths, slots}) => {
+    if (check.testId === "G1.1") {
+      if (!slots) addPaths("Values", paths);
+      else if (slots.value !== undefined) addPaths("Values", [slots.value]);
+      if (slots?.scheme !== undefined) addPaths("Declared namespace", [slots.scheme]);
+    } else {
+      addPaths(binding.replaceAll("_", " "), paths);
+    }
+  });
+  if (!bindings.size) description.textContent = "No native fields are mapped.";
+  bindings.forEach((paths, binding) => {
     const line = element("span", "mapped-field");
-    line.append(`${binding}: `);
-    paths.forEach((path, index) => {
+    if (bindings.size > 1) line.append(element("span", "binding-name", binding), " ");
+    [...paths].forEach((path, index) => {
       if (index) line.append(", ");
-      const button = element("button", "mapped-field-link", path);
-      button.type = "button";
-      button.disabled = !findRawFields(path).length;
-      button.title = button.disabled ? "" : "Highlight in Raw response";
-      button.setAttribute("aria-controls", "repository-output");
-      button.addEventListener("click", () => highlightMappedField(path));
-      line.append(button);
+      line.append(fieldLink(path));
     });
     description.append(line);
   });
   return description;
 }
 
-function renderStep(step) {
-  const details = element("details", "check-step");
-  const summary = element("summary");
-  const label = step.operation === "REDUCE" ? "Apply the fixed pass rule" : step.label;
-  summary.append(statusBadge(step.status), ` ${step.number}. ${step.operation} — ${label}`,
-    element("span", "step-method", step.method));
-  details.append(summary);
-  details.addEventListener("toggle", () => {
-    if (!details.open || details.childElementCount > 1) return;
-    const body = element("div", "step-body");
-    body.append(element("p", null, step.message));
-    if (step.executed !== false) {
-      for (const [title, value] of [["Inputs", step.input], ["Output", step.output]]) {
-        body.append(element("h5", null, title), element("pre", null, JSON.stringify(value, null, 2)));
-      }
-    }
-    details.append(body);
+function renderFinding(finding) {
+  const item = element("li", "check-finding");
+  const heading = element("div", "finding-heading");
+  heading.append(statusBadge(finding.status));
+  if (finding.value) heading.append(element("strong", "finding-value", finding.value));
+  if (rawPointers.has(finding.path)) heading.append(fieldLink(finding.path, true));
+  item.append(heading);
+  const facts = element("dl", "finding-facts");
+  finding.facts.forEach(({label, text, rule, path}) => {
+    const description = element("dd", null, text);
+    if (rule) description.append(" Expected format ", element("code", null, rule));
+    if (path !== finding.path && rawPointers.has(path)) description.append(" ", fieldLink(path, true));
+    fact(facts, label, description);
   });
-  return details;
-}
-
-function renderTechnicalDetails(check) {
-  const body = element("div", "technical-body");
-  const facts = element("dl", "check-facts");
-  fact(facts, "Catalogue check", element("dd", null, check.label));
-  if (hasFujiOverlap(check)) {
-    fact(facts, "F-UJI overlap", element("dd", null, check.fujiOverlap || check.duplicateOf.join(", ")));
-  }
-  fact(facts, "Pass rule", element("dd", null, check.passRule));
-  fact(facts, "Searchability benefit", element("dd", null, check.searchabilityBenefit));
-  if (check.mappedFields) fact(facts, "Mapped fields", renderMappedFields(check.mappedFields));
-  body.append(facts);
-  if (check.steps) {
-    check.steps.forEach((step) => body.append(renderStep(step)));
-  } else {
-    (check.plannedSteps || []).forEach((step, index) => {
-      const planned = element("details", "check-step");
-      const summary = element("summary", null, `${index + 1}. ${step.operations.join(" → ") || step.method}`);
-      planned.append(summary, element("p", "step-body", step.description));
-      body.append(planned);
-    });
-  }
-  return body;
+  item.append(facts);
+  (finding.quotes || []).forEach(({path, quote}) => {
+    if (finding.value === quote && finding.path === path) return;
+    const evidence = element("p", "finding-quote");
+    evidence.append(element("q", null, quote));
+    if (rawPointers.has(path)) evidence.append(" ", fieldLink(path, true));
+    item.append(evidence);
+  });
+  return item;
 }
 
 function renderCheck(check) {
@@ -133,22 +140,27 @@ function renderCheck(check) {
   article.dataset.checkId = check.testId;
   article.setAttribute("aria-busy", String(check.status === "RUNNING"));
   const heading = element("h4", "check-title");
-  heading.append(element("span", "check-id", check.testId), element("span", "check-question", check.question || check.label),
-    statusBadge(check.status));
-  article.append(heading);
-  const reason = check.explanation?.summary || check.message;
-  if (reason) article.append(element("p", "check-reason", reason));
-  if (check.explanation?.example) {
-    const evidence = element("p", "check-evidence");
-    evidence.append(element("span", "evidence-label", "Evidence"), ` ${check.explanation.example}`);
-    article.append(evidence);
+  const title = element("span", "check-question");
+  title.append(statusBadge(check.status), ` ${check.testId} ${check.question || check.label}`);
+  heading.append(title);
+  if (hasFujiOverlap(check)) {
+    const badge = element("span", "fuji-badge", "F-UJI");
+    badge.title = check.fujiOverlap || `Equivalent to ${check.duplicateOf.join(", ")}`;
+    heading.append(badge);
   }
-  const details = element("details", "check-details");
-  details.append(element("summary", null, "Technical details"));
-  details.addEventListener("toggle", () => {
-    if (details.open && details.childElementCount === 1) details.append(renderTechnicalDetails(check));
-  });
-  article.append(details);
+  const facts = element("dl", "check-facts");
+  fact(facts, check.testId === "G1.1" ? "Identifier fields" : "Mapped fields", renderMappedFields(check));
+  article.append(heading, facts);
+  const summary = check.explanation?.summary || check.message;
+  const items = check.explanation?.items || [];
+  if (summary && !(items.length === 1 && items[0].facts.some((fact) => fact.text === summary))) {
+    article.append(element("p", check.status === "ERROR" ? "error" : "check-reason", summary));
+  }
+  if (items.length) {
+    const list = element("ul", "check-findings");
+    items.forEach((item) => list.append(renderFinding(item)));
+    article.append(list);
+  }
   return article;
 }
 
@@ -164,13 +176,9 @@ function groupStatus(checks) {
 
 function renderGroupSummary(group, checks) {
   const summary = element("summary");
-  const count = `${checks.length} ${checks.length === 1 ? "check" : "checks"}`;
-  const completed = checks.some((check) => check.status && check.status !== "RUNNING");
-  const passed = checks.filter((check) => check.status === "PASS").length;
-  summary.append(element("span", "check-id", group.group || group.id),
-    element("span", "group-name", group.label || group.title),
-    element("span", "group-count", completed ? `${count} · ${passed} passed` : count),
-    statusBadge(group.status ?? groupStatus(checks)));
+  summary.append(statusBadge(group.status ?? groupStatus(checks)),
+    element("span", null, `${group.group || group.id} ${group.label || group.title}`),
+    element("span", "group-count", `${checks.length} checks · ${checks.filter((check) => check.status === "PASS").length} PASS`));
   return summary;
 }
 
@@ -185,12 +193,12 @@ function renderGroups(output, checks, groups) {
     controls.append(button);
   });
   output.append(controls);
-  groups.forEach((group, index) => {
+  groups.forEach((group) => {
     const id = group.group || group.id;
     const items = checks.filter((check) => check.group === id);
     const section = element("details", "check-group");
     section.dataset.group = id;
-    section.open = openGroups.get(id) ?? (index === 0);
+    section.open = openGroups.get(id) ?? false;
     const summary = renderGroupSummary(group, items);
     const body = element("div", "group-checks");
     items.forEach((check) => body.append(renderCheck(check)));
@@ -205,14 +213,10 @@ function renderAggregators(checks) {
     const article = element("article", "individual-check");
     article.setAttribute("aria-busy", String(check.status === "RUNNING"));
     const title = element("h4", "check-title");
-    title.append(element("span", "check-question", check.label), statusBadge(check.status));
+    title.append(statusBadge(check.status), ` ${check.label}`);
     article.append(title);
-    if (check.message) article.append(element("p", "check-reason", check.message));
-    if (check.doi) {
-      const evidence = element("p", "check-evidence");
-      evidence.append(element("span", "evidence-label", "DOI"), ` ${check.doi}`);
-      article.append(evidence);
-    }
+    if (check.message) article.append(element("p", null, check.message));
+    article.append(element("p", null, `DOI: ${check.doi || "Unavailable"}`));
     if (check.sourceUrl) {
       try {
         const url = new URL(check.sourceUrl);
@@ -255,11 +259,7 @@ function updateCheck(check) {
   if (index < 0) throw new Error("The stream returned a check outside the loaded catalogue.");
   currentChecks[index] = {...currentChecks[index], ...check};
   const article = [...recordOutput.querySelectorAll(".individual-check")].find((node) => node.dataset.checkId === check.testId);
-  const replacement = renderCheck(currentChecks[index]);
-  replacement.querySelector(".check-details").open = article.querySelector(".check-details").open;
-  const hadFocus = article.contains(document.activeElement);
-  article.replaceWith(replacement);
-  if (hadFocus) replacement.querySelector(".check-details > summary").focus({preventScroll: true});
+  article.replaceWith(renderCheck(currentChecks[index]));
   updateGroupSummaries();
   renderScores(currentChecks, currentChecks.some((item) => item.status && item.status !== "RUNNING"));
 }
@@ -273,24 +273,27 @@ function updateAggregator(check) {
 
 function clearRepositoryResponse() {
   rawFields = [];
+  rawPointers.clear();
+  mappedMatches.clear();
   highlightedFields = [];
-  repositoryDetails.open = false;
-  repositoryDetails.hidden = true;
   repositoryOutputLabel.textContent = "Raw response";
   repositoryOutput.textContent = "";
   updateMappedFieldLinks();
 }
 
-function renderResponseValue(value, path = [], depth = 0) {
+function renderResponseValue(value, path = [], depth = 0, pointer = "") {
   const node = element("span");
-  rawFields.push({path, node});
+  const field = {path, node};
+  rawFields.push(field);
+  rawPointers.set(pointer, field);
   if (value !== null && typeof value === "object") {
     const array = Array.isArray(value);
     const entries = Object.entries(value);
     node.append(array ? "[" : "{");
     entries.forEach(([key, item], index) => {
       node.append("\n" + "  ".repeat(depth + 1));
-      const child = renderResponseValue(item, [...path, array ? Number(key) : key], depth + 1);
+      const childPointer = pointer + "/" + key.replaceAll("~", "~0").replaceAll("/", "~1");
+      const child = renderResponseValue(item, [...path, array ? Number(key) : key], depth + 1, childPointer);
       if (!array) child.prepend(`${JSON.stringify(key)}: `);
       if (index < entries.length - 1) child.append(",");
       node.append(child);
@@ -305,7 +308,6 @@ function renderResponseValue(value, path = [], depth = 0) {
 
 function showRepositoryResponse(response, repository) {
   clearRepositoryResponse();
-  repositoryDetails.hidden = false;
   repositoryOutputLabel.textContent = `Raw response · ${repository}`;
   repositoryOutput.replaceChildren(renderResponseValue(response));
   repositoryOutput.scrollTop = 0;
@@ -313,26 +315,32 @@ function showRepositoryResponse(response, repository) {
   updateMappedFieldLinks();
 }
 
-function findRawFields(path) {
+function findRawFields(path, pointer) {
+  if (!rawFields.length) return [];
+  if (pointer) return rawPointers.has(path) ? [rawPointers.get(path).node] : [];
+  if (mappedMatches.has(path)) return mappedMatches.get(path);
   const parts = [...path.matchAll(/([^.[\]]+)|\[(\d*)\]/g)]
     .map(([, key, index]) => key ?? (index === "" ? null : Number(index)));
-  return rawFields.filter((field) => field.path.length === parts.length && parts.every((part, index) =>
+  const matches = rawFields.filter((field) => field.path.length === parts.length && parts.every((part, index) =>
     part === null ? typeof field.path[index] === "number" : part === field.path[index])).map((field) => field.node);
+  mappedMatches.set(path, matches);
+  return matches;
+}
+
+function setFieldAvailability(button) {
+  button.disabled = !findRawFields(button.dataset.path, button.dataset.pointer === "true").length;
+  button.title = button.disabled ? "Field is absent from this response" : "Highlight in Raw response";
 }
 
 function updateMappedFieldLinks() {
-  recordOutput.querySelectorAll(".mapped-field-link").forEach((button) => {
-    button.disabled = !findRawFields(button.textContent).length;
-    button.title = button.disabled ? "" : "Highlight in Raw response";
-  });
+  recordOutput.querySelectorAll(".mapped-field-link").forEach(setFieldAvailability);
 }
 
-function highlightMappedField(path) {
+function highlightMappedField(path, pointer) {
   highlightedFields.forEach((node) => node.classList.remove("raw-field-highlight"));
-  highlightedFields = findRawFields(path);
+  highlightedFields = findRawFields(path, pointer);
   highlightedFields.forEach((node) => node.classList.add("raw-field-highlight"));
   if (!highlightedFields.length) return;
-  repositoryDetails.open = true;
   repositoryOutput.focus({preventScroll: true});
   repositoryOutput.scrollTop += highlightedFields[0].getBoundingClientRect().top
     - repositoryOutput.getBoundingClientRect().top - repositoryOutput.clientHeight / 3;

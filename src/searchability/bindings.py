@@ -80,7 +80,8 @@ def mapped_fields(profile, names):
         for entry in profile["bindings"].get(name, []):
             spec = {"path": entry} if isinstance(entry, str) else entry
             path = spec["path"]
-            paths = [".".join(filter(None, [path, relative])) for relative in spec.get("fields", {}).values()]
+            slots = {slot: ".".join(filter(None, [path, relative])) for slot, relative in spec.get("fields", {}).items()}
+            paths = list(slots.values())
             identifiers = spec.get("identifiers", {})
             if isinstance(identifiers, dict):
                 paths.extend(".".join(filter(None, [path, relative])) for relative in identifiers.values())
@@ -88,7 +89,10 @@ def mapped_fields(profile, names):
                 paths.extend(".".join(filter(None, [path, identifier["path"], relative]))
                              for identifier in identifiers for relative in identifier["fields"].values())
             paths = paths or [path]
-            fields.append({"binding": name, "paths": paths})
+            field = {"binding": name, "paths": paths}
+            if name == "dataset_ids" and slots:
+                field["slots"] = slots
+            fields.append(field)
     return fields
 
 
@@ -152,7 +156,7 @@ def read_binding(source, profile, name, *, complete=True):
                                             "malformed": malformed_id or not isinstance(owner, Mapping)})
             constants = {key: value for key, value in spec.items() if key not in {"path", "fields", "identifiers"}}
             result.rows.append({
-                "key": item_key, "binding": name, "values": values,
+                "key": item_key, "path": pointer, "binding": name, "values": values,
                 "paths": paths, "supplied": supplied, "constants": constants,
                 "identifiers": identifiers, "malformed": malformed,
             })

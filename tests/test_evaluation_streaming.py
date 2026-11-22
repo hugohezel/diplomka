@@ -118,6 +118,10 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(checks["G1.1"]["explanation"]["example"], "10.5281/zenodo.123")
         self.assertEqual(checks["G5.3"]["status"], "FAIL")
         self.assertEqual(checks["G5.3"]["explanation"]["example"], "measurements")
+        files = checks["G5.3"]["explanation"]["items"]
+        self.assertEqual([(f["value"], f["path"], f["status"]) for f in files],
+                         [("data.csv", "/files/0/key", "PASS"), ("measurements", "/files/1/key", "FAIL")])
+        self.assertEqual(files[0]["facts"], [{"label": "Filename extension", "text": "csv", "path": "/files/0/key"}])
         self.assertIn("placeholder", checks["G2.1"]["explanation"]["summary"])
         self.assertEqual(checks["G2.1"]["explanation"]["example"], "Untitled")
 
@@ -130,6 +134,40 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(checks["G6.3"]["status"], "NOT_APPLICABLE")
         self.assertIn("no identifiers", checks["G6.3"]["explanation"]["summary"])
         self.assertNotIn("example", checks["G6.3"]["explanation"])
+        self.assertEqual(checks["G6.3"]["explanation"]["items"], [])
+
+    def test_every_identifier_explains_namespace_and_only_the_syntax_actually_checked(self):
+        record = {"id": 123, "links": {"html": "https://zenodo.org/records/123"},
+                  "metadata": {"alternate_identifiers": [
+                      {"identifier": "123"}, {"identifier": "10.bad"}, {"identifier": "abc", "scheme": "local"},
+                      {"identifier": "10.1234/demo", "scheme": "isbn"}, {"identifier": "123"},
+                      {"identifier": "0000-0002-1825-0097", "scheme": "orcid"},
+                  ]}}
+        result = self.evaluate(record)["G1.1"]
+        details = result["explanation"]["items"]
+        self.assertEqual(result["status"], "PASS")
+        self.assertIn("3 of 8", result["explanation"]["summary"])
+        self.assertEqual([i["status"] for i in details], ["PASS", "PASS", "FAIL", "FAIL", "UNSURE", "FAIL", "FAIL", "PASS"])
+        self.assertEqual([i["path"] for i in details], ["/id", "/links/html", *[
+            f"/metadata/alternate_identifiers/{i}/identifier" for i in range(6)]])
+        self.assertIn("zenodo_record", details[0]["facts"][0]["text"])
+        self.assertEqual(details[0]["facts"][1]["rule"], "[1-9][0-9]*")
+        self.assertIn("123", details[1]["facts"][1]["text"])
+        self.assertEqual([fact["label"] for fact in details[2]["facts"]], ["Namespace"])
+        self.assertIn("doi", details[3]["facts"][0]["text"])
+        self.assertIn("Invalid", details[3]["facts"][1]["text"])
+        self.assertIn("local", details[4]["facts"][0]["text"])
+        self.assertFalse(any("rule" in fact for fact in details[5]["facts"]))
+        self.assertIn("isbn", details[5]["facts"][-1]["text"])
+        self.assertNotIn("path", details[5]["facts"][0])
+        self.assertEqual(details[5]["facts"][-1]["path"], "/metadata/alternate_identifiers/3/scheme")
+        self.assertIn("check digit", details[7]["facts"][1]["rule"])
+
+    def test_repeated_descriptions_keep_their_individual_field_paths(self):
+        result = self.evaluate({"metadata": {"title": "River data", "description": "River data", "notes": "River data"}})["G3.2"]
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual([item["path"] for item in result["explanation"]["items"]], ["/metadata/description", "/metadata/notes"])
+        self.assertTrue(all("repeats a title" in item["facts"][0]["text"] for item in result["explanation"]["items"]))
 
     def test_uses_only_validated_semantic_reasons_and_quotes(self):
         def answer(quote):
@@ -144,13 +182,14 @@ class ExplanationTests(unittest.TestCase):
             return semantic
 
         valid = self.evaluate(ZENODO_RECORD, answer("temperature"))
-        self.assertEqual(valid["G2.2"]["explanation"], {
-            "summary": "The title names the measured property.", "example": "temperature",
-        })
+        explanation = valid["G2.2"]["explanation"]
+        self.assertEqual(explanation["summary"], "The title names the measured property.")
+        self.assertEqual(explanation["items"][0]["quotes"], [{"path": "/metadata/title", "quote": "temperature"}])
         self.assertIn("unavailable", valid["G3.1"]["explanation"]["summary"])
         rejected = self.evaluate(ZENODO_RECORD, answer("salinity"))["G2.2"]
         self.assertEqual(rejected["status"], "UNSURE")
         self.assertNotIn("example", rejected["explanation"])
+        self.assertNotIn("quotes", rejected["explanation"]["items"][0])
         self.assertIn("verifiable evidence", rejected["explanation"]["summary"])
 
 

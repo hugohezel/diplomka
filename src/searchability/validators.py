@@ -188,7 +188,7 @@ def validate_rows(rows, rule, registry, **parameters):
         slot = parameters.get("slot", "value")
         value = values.get(slot)
         if row.get("malformed"):
-            result = outcome("FAIL", "Malformed collection entry; it has not been discarded.")
+            result = outcome("FAIL", "Malformed collection entry; it has not been discarded.", malformed=True)
         elif rule == "text":
             if parameters.get("identifier_text") and isinstance(value, int) and not isinstance(value, bool):
                 namespace = namespace_name(constants.get("namespace") or values.get("scheme"), registry["identifiers"])
@@ -217,5 +217,5 @@ def validate_rows(rows, rule, registry, **parameters):
             result["label"] = label
         else:
             raise ValueError(f"Unknown validator: {rule}.")
-        results.append({**result, "key": row["key"], "paths": row.get("paths", {}), "input": values})
+        results.append({**result, "rule": rule, "key": row["key"], "paths": row.get("paths", {}), "input": values})
     return results

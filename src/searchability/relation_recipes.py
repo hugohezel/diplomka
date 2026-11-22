@@ -70,7 +70,7 @@ def _targets(op, artifacts):
         supplied = candidate.get("supplied", {}).get("target", value is not None)
         if supplied:
             row = derived_row(candidate["key"], {"value": value, "scheme": candidate["values"].get("scheme")},
-                              paths={"value": candidate["paths"].get("target")},
+                              paths={"value": candidate["paths"].get("target"), "scheme": candidate["paths"].get("scheme")},
                               constants={"namespace": candidate["constants"].get("namespace")}, binding="relation_targets")
             row["malformed"] = candidate["malformed"]
             rows.append(row)

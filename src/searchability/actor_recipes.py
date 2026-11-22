@@ -63,7 +63,8 @@ def actor_roles(op, artifacts):
                     role = canonical_code(finding["value"]["role"], op.registry["roles"])
                     sufficient = not row["constants"].get("requires_subtype") or role not in {"Creator", "Contributor", "Publisher"}
                     links = op.compare([{"key": row["key"], "linked": True if linked else None, "evidence": finding["evidence"]}], "linked")
-                    initial[row["key"]] = combine(row["key"], finding, links[0], outcome("PASS" if sufficient else "FAIL", "Check schema-required role granularity."), role=role)
+                    specificity = outcome("PASS", f"The role “{role}” is specific enough for this repository.") if sufficient else outcome("FAIL", f"The role “{role}” is too general for this repository.")
+                    initial[row["key"]] = combine(row["key"], finding, links[0], specificity, role=role)
                 else:
                     initial[row["key"]] = finding
             complete = selected.complete and text_complete and findings["complete"]
@@ -102,8 +103,8 @@ def actor_identifiers(op, artifacts):
             actor = actors[owners[key]]
             pairs.append({"key": key, "name": actor["values"].get("name"), "name_order": actor["constants"].get("name_order"), "registry_names": entry.get("names", [])})
     compatible = by_key(op.compare(pairs, "actor_compatible"))
-    results = [combine(row["key"], valid[row["key"]], linked[row["key"]], entries.get(row["key"], missing("Registry lookup was not possible.")),
-                       compatible.get(row["key"], missing("Actor identity compatibility is unresolved."))) for row in rows]
+    results = [combine(row["key"], valid[row["key"]], linked[row["key"]], entries.get(row["key"], missing("The registry entry could not be verified.")),
+                       compatible.get(row["key"], missing("The identity of the named actor could not be confirmed."))) for row in rows]
     return op.reduce(results, empty="NOT_APPLICABLE", complete=selected.complete)
 
 

@@ -48,7 +48,7 @@ class LookupService:
     def _lookup_resource(self, request, mode):
         if mode == "target":
             url = request.get("url")
-            return self.resolve(url, self.registry["retrieval"]) if url else outcome("UNSURE", "No resolver adapter is installed.")
+            return self.resolve(url, self.registry["retrieval"]) if url else outcome("UNSURE", "There is no address available for this identifier.")
         kind = request.get("kind")
         if kind == "definition":
             value = request.get("definitions", {}).get(str(request.get("code")))
@@ -67,7 +67,7 @@ class LookupService:
             return self._actor(request)
         if kind == "vocabulary":
             return self._vocabulary(request)
-        return outcome("UNSURE", "No authoritative adapter is installed for this resource.")
+        return outcome("UNSURE", "No reference source is available for this resource.")
 
     def _actor(self, request):
         namespace, identifier = request["namespace"], request["value"]
@@ -75,7 +75,7 @@ class LookupService:
                 "gnd": f"https://lobid.org/gnd/{identifier}.json",
                 "ror": f"https://api.ror.org/v2/organizations/{identifier}"}
         if namespace not in urls:
-            return outcome("UNSURE", "No actor registry adapter is installed for this namespace.")
+            return outcome("UNSURE", f"No reference registry is available to verify actor identifiers in “{namespace}”.")
         response = deepcopy(self.fetch(urls[namespace], self.registry["retrieval"]))
         data = response.pop("data", None)
         if response["status"] != "PASS":
@@ -116,7 +116,7 @@ class LookupService:
         if selected is None:
             selected = next((name for name, rule in vocabularies.items() if re.fullmatch(rule["pattern"], identifier, re.I)), None)
         if not selected:
-            return outcome("UNSURE", "The controlled vocabulary has no installed shared adapter.")
+            return outcome("UNSURE", "No reference vocabulary is available to verify this subject identifier.")
         code = identifier.rstrip("/").rsplit("/", 1)[-1]
         if selected == "fos":
             label = FOS.get(identifier)

@@ -53,5 +53,5 @@ def compare_items(items, mode, registry, **parameters):
             result = outcome(status, "Exact documented name/alias compatibility; unmatched names remain uncertain.", metadataNames=sorted(variants), registryNames=sorted(names))
         else:
             raise ValueError(f"Unknown comparison mode: {mode}.")
-        results.append({**result, "key": item.get("key"), "input": item})
+        results.append({**result, "comparison": mode, "key": item.get("key"), "input": item})
     return results

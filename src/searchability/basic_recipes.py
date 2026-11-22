@@ -1,6 +1,7 @@
 """Fixed recipes for identity, titles, descriptions, subjects and files."""
 
 from ..utils.checks import normalize_text, plain_text
+from .model import outcome
 from .recipe_helpers import by_key, combine, missing, nonblank, scalar_rows, semantic_any, text_inputs, has_text
 
 
@@ -65,12 +66,13 @@ def added_content(op, artifacts):
         for desc in descriptions for title in titles
     ], "equal")
     copied_keys = {item["key"] for item in copies if item["status"] == "PASS"}
+    copied = [outcome("FAIL", "The description repeats a title.", key=row["key"]) for row in descriptions if row["key"] in copied_keys]
     remaining = [row for row in descriptions if row["key"] not in copied_keys]
     if not remaining:
         op.skip("LLM", "No description remains after excluding exact whole-title copies.")
-        return op.reduce([], quantifier="ANY", complete=descriptions_complete)
+        return op.reduce(copied, quantifier="ANY", complete=descriptions_complete)
     findings = op.semantic([*titles, *remaining])
-    return op.reduce(findings["items"], quantifier="ANY", complete=titles_complete and descriptions_complete and findings["complete"])
+    return op.reduce([*copied, *findings["items"]], quantifier="ANY", complete=titles_complete and descriptions_complete and findings["complete"])
 
 
 def terms(op, artifacts):
@@ -89,7 +91,7 @@ def topical_mismatch(op, artifacts):
     context, context_complete = text_inputs(op, ["titles", "descriptions"])
     if not has_text(context):
         op.skip("LLM", "The topic cannot be assessed without title/description context.")
-        return op.reduce([missing("Subject terms have no assessable context.")])
+        return op.reduce([outcome("UNSURE", "There is no title or description to compare with this term.", key=row["key"]) for row in term_rows])
     findings = op.semantic([*term_rows, *context], required={row["key"]: row["values"]["value"] for row in term_rows})
     return op.reduce(findings["items"], complete=complete and context_complete and findings["complete"])
 
@@ -118,8 +120,8 @@ def controlled_subjects(op, artifacts):
                             "languages": entry.get("languages", []), "language": language})
     matches = by_key(op.compare(comparisons, "member"))
     results = [combine(row["key"], ids[row["key"]], labels[row["key"]],
-                       lookups.get(row["key"], missing("Concept lookup was not possible.")),
-                       matches.get(row["key"], missing("Concept-label comparison was not possible."))) for row in rows]
+                       lookups.get(row["key"], missing("The vocabulary entry could not be verified.")),
+                       matches.get(row["key"], missing("The label could not be confirmed against the vocabulary."))) for row in rows]
     return op.reduce(results, empty="NOT_APPLICABLE", complete=selected.complete)
 
 

@@ -22,22 +22,25 @@
     <section class="score-summary" aria-label="Searchability scores">
       <div id="scores-output" class="scores" aria-live="polite"></div>
     </section>
-    <section class="panel">
-      <h2>Check results</h2>
-      <section class="check-section">
-        <h3>Record metadata</h3>
-        <div id="record-checks-output"></div>
+    <div class="panels">
+      <section class="panel">
+        <h2>Check results</h2>
+        <section class="check-section">
+          <h3>Record-level</h3>
+          <p class="hint">Select a metadata field to highlight it in the raw response. UNSURE means the available evidence could not establish a result.</p>
+          <div id="record-checks-output"></div>
+        </section>
+        <section class="check-section">
+          <h3>Aggregators</h3>
+          <p class="hint">Record found = PASS. Confirmed absence = FAIL.</p>
+          <div id="aggregator-checks-output"></div>
+        </section>
       </section>
-      <section class="check-section">
-        <h3>Aggregators</h3>
-        <p class="hint">These checks use the dataset’s DOI to look for it in OpenAIRE and OpenAlex.</p>
-        <div id="aggregator-checks-output"></div>
+      <section class="panel response-panel">
+        <h2 id="repository-output-label">Raw response</h2>
+        <pre id="repository-output" tabindex="0" role="region" aria-labelledby="repository-output-label"></pre>
       </section>
-    </section>
-    <details class="panel response-panel" id="repository-details" hidden>
-      <summary id="repository-output-label">Raw response</summary>
-      <pre id="repository-output" tabindex="0" role="region" aria-labelledby="repository-output-label"></pre>
-    </details>
+    </div>
   </main>
 </body>
 </html>

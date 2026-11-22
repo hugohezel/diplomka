@@ -75,7 +75,7 @@
       "group": "G1",
       "title": "Valid dataset identifier",
       "display": {
-        "question": "Does the dataset have a valid identifier?",
+        "question": "Does at least one dataset identifier have a known namespace and match the syntax for that namespace?",
         "passed": "At least one dataset identifier has a recognised format.",
         "failed": "None of the supplied dataset identifiers has a valid, recognised format.",
         "empty": "The record supplies no dataset identifier."
@@ -114,7 +114,7 @@
       "group": "G1",
       "title": "Dataset identifier matches the input",
       "display": {
-        "question": "Does this record match the dataset or version you requested?",
+        "question": "Does a record identifier match the requested dataset and version level, directly or through a documented alias?",
         "passed": "A record identifier matches the dataset or version you requested.",
         "failed": "None of the record identifiers matches the dataset or version you requested.",
         "empty": "The record supplies no dataset identifier to compare with your request."
@@ -154,7 +154,7 @@
       "group": "G2",
       "title": "Non-placeholder title",
       "display": {
-        "question": "Does the dataset have a usable title?",
+        "question": "Is there a nonblank title that contains more than a placeholder?",
         "passed": "The record gives a title that people can search for.",
         "passedWithValue": "Readers can search for the dataset under the title “{value}”.",
         "failed": "None of the supplied titles contains usable text beyond a placeholder.",
@@ -193,7 +193,7 @@
       "group": "G2",
       "title": "Title contains an identifying detail",
       "display": {
-        "question": "Does the title say what sets this dataset apart?",
+        "question": "Does a title identify the subject, data form, scale, place, time or origin of the data?",
         "passed": "The title includes a detail about the subject, data, scale, place, time or origin.",
         "failed": "No title detail identifies the subject, data, scale, place, time or origin."
       },
@@ -241,7 +241,7 @@
       "group": "G3",
       "title": "Description explains what the data contain",
       "display": {
-        "question": "Does the description tell readers what data they will find?",
+        "question": "Does any description identify what the dataset contains?",
         "passed": "The description identifies what the dataset contains.",
         "failed": "No description identifies what the dataset contains."
       },
@@ -289,7 +289,7 @@
       "group": "G3",
       "title": "Description adds a fact beyond the title",
       "display": {
-        "question": "Does the description add a fact beyond the title?",
+        "question": "Does a description give a fact about the data beyond what any title says?",
         "passed": "The description gives a detail about the data beyond what the title says.",
         "failed": "The descriptions add no identifiable fact about the data beyond the title."
       },
@@ -340,7 +340,7 @@
       "group": "G4",
       "title": "Searchable subject term present",
       "display": {
-        "question": "Can people find the dataset by a keyword or subject term?",
+        "question": "Is there at least one searchable keyword, subject label or indexable subject code?",
         "passed": "The record includes a searchable keyword, subject label or subject code.",
         "passedWithValue": "The record includes the searchable subject term “{value}”.",
         "failed": "None of the supplied subject terms contains usable text.",
@@ -378,7 +378,7 @@
       "group": "G4",
       "title": "Subject terms show no evidence of a topical mismatch",
       "display": {
-        "question": "Do the subject terms fit the topic of the dataset?",
+        "question": "Can every subject term be assessed against the title or description without a clear topical mismatch?",
         "passed": "Every supplied term could be assessed against the title or description, and none showed a clear mismatch.",
         "failed": "At least one subject term conflicts with the topic described in the record.",
         "empty": "The record lists no subject terms to compare with its topic."
@@ -428,7 +428,7 @@
       "group": "G4",
       "title": "Controlled subject matches its vocabulary concept",
       "display": {
-        "question": "Does each controlled subject label match its vocabulary entry?",
+        "question": "Does every controlled subject identify an existing vocabulary concept and use a matching label?",
         "passed": "Every controlled subject has a recognised identifier and a matching vocabulary label.",
         "failed": "At least one controlled subject lacks a valid concept identifier or a matching label.",
         "empty": "The record declares no controlled subjects to verify."
@@ -468,7 +468,7 @@
       "group": "G5",
       "title": "Scientific kind of data is identifiable",
       "display": {
-        "question": "Can readers tell what kind of scientific data this is?",
+        "question": "Does the record identify a specific scientific kind of data?",
         "passed": "The record identifies a specific kind of scientific data.",
         "failed": "The record gives no specific kind of scientific data."
       },
@@ -518,7 +518,7 @@
       "group": "G5",
       "title": "Data representation is identifiable",
       "display": {
-        "question": "Can readers tell how the data are structured for analysis?",
+        "question": "Does the record describe how the data are structured for analysis?",
         "passed": "The record describes a structure that readers can use for analysis.",
         "failed": "The record gives no identifiable analytical structure, such as a table, image or time series."
       },
@@ -569,7 +569,7 @@
       "group": "G5",
       "title": "File format is identifiable for every data file",
       "display": {
-        "question": "Can readers identify the format of every data file?",
+        "question": "Is the file list complete, with an identifiable format for every data file and at least one data file?",
         "passed": "Every data file in the inventory has an identifiable format.",
         "failed": "At least one data file has no identifiable format.",
         "empty": "The file inventory lists no data files to check."
@@ -648,7 +648,7 @@
       "group": "G6",
       "title": "Role is interpretable for every actor",
       "display": {
-        "question": "Is each person’s or organisation’s role clear?",
+        "question": "Does each listed person or organisation have a role as specific as the repository requires?",
         "passed": "Every listed person or organisation has a documented role.",
         "passedWithValue": "The listed role is “{value}”.",
         "failed": "At least one listed person or organisation lacks a sufficiently specific role.",
@@ -700,7 +700,7 @@
       "group": "G6",
       "title": "Supplied actor identifiers identify the linked actors",
       "display": {
-        "question": "Do the supplied identifiers belong to the people or organisations listed?",
+        "question": "Is every supplied actor identifier valid, registered and linked to a person or organisation with a matching name?",
         "passed": "Every supplied identifier is valid and matches its named person or organisation in the registry.",
         "failed": "At least one identifier is invalid or could not be linked to its named person or organisation.",
         "empty": "The record supplies no identifiers for people or organisations."
@@ -738,7 +738,7 @@
       "group": "G6",
       "title": "Institution linked to dataset origin",
       "display": {
-        "question": "Can readers identify an institution that helped produce or publish the data?",
+        "question": "Does the record link a named institution to producing or publishing the dataset?",
         "passed": "The record links a named institution to the production or publication of the dataset.",
         "failed": "No named institution could be linked to the production or publication of the dataset.",
         "empty": "The record supplies no institutional name or affiliation linked to producing or publishing the data."
@@ -868,7 +868,7 @@
       "group": "G7",
       "title": "Named variable linked to the studied entity",
       "display": {
-        "question": "Does the record name a variable and say what it describes?",
+        "question": "Does at least one variable have a meaningful name and a link to the object or population it describes?",
         "passed": "At least one variable has a meaningful name and a link to what it describes.",
         "failed": "None of the supplied variables has both a meaningful name and a link to what it describes.",
         "empty": "The record supplies no variable descriptions to check."
@@ -907,7 +907,7 @@
       "group": "G7",
       "title": "Geographic coverage is identifiable",
       "display": {
-        "question": "Can readers tell where the data were collected or what area they cover?",
+        "question": "Does a valid place or geometry identify where the data were collected or which area they represent?",
         "passed": "A named place or valid set of geographic coordinates identifies the area covered by the data.",
         "failed": "The record gives no usable place or coordinates linked to the area covered by the data."
       },
@@ -963,7 +963,7 @@
       "group": "G7",
       "title": "Temporal coverage is identifiable",
       "display": {
-        "question": "Can readers tell when the observations or events took place?",
+        "question": "Does a valid date or interval identify when observations or the represented events took place?",
         "passed": "A date or time interval identifies when the observations or events took place.",
         "failed": "The record gives no valid date or time interval linked to the observations or events."
       },
@@ -1019,7 +1019,7 @@
       "group": "G8",
       "title": "Data production methods have a role and scope",
       "display": {
-        "question": "Does the record explain how the data were produced and which data each method affected?",
+        "question": "Is at least one production method or instrument identified, with a role and scope for each?",
         "passed": "Each identified method, process or instrument has a stated role and a link to the data it affected.",
         "failed": "At least one production method or instrument lacks a clear role or a link to the data it affected.",
         "empty": "The record identifies no method, process or instrument used to produce the data."
@@ -1082,7 +1082,7 @@
       "group": "G9",
       "title": "Explicit link to a related research object",
       "display": {
-        "question": "Does the record explain a link to another research object?",
+        "question": "Does at least one relationship name a specific target identifier or URI and explain its connection to the dataset?",
         "passed": "The record identifies a related object and explains how it is connected to this dataset.",
         "failed": "No related object has both an identifier and an explicit connection to this dataset."
       },
@@ -1140,7 +1140,7 @@
       "group": "G9",
       "title": "Related-object identifiers have valid syntax",
       "display": {
-        "question": "Do the identifiers for related objects have a valid format?",
+        "question": "Does each supplied target identifier have valid syntax and agree with its declared scheme?",
         "passed": "Every supplied target identifier has a valid format consistent with its stated identifier scheme.",
         "failed": "At least one related identifier is malformed or conflicts with its stated identifier scheme.",
         "empty": "The record supplies no related-object identifiers to validate."
@@ -1179,7 +1179,7 @@
       "group": "G9",
       "title": "Relationship type and direction are interpretable",
       "display": {
-        "question": "Is it clear how each related object is connected to this dataset?",
+        "question": "Does each declared relationship have a specific type and a clear direction, or a symmetric type?",
         "passed": "Every declared relationship has a specific type and a clear direction or is symmetric.",
         "failed": "At least one declared relationship lacks a specific type or gives an incorrect direction.",
         "empty": "The record declares no relationships to interpret."
@@ -1229,7 +1229,7 @@
       "group": "G9",
       "title": "Resolvable related targets are reachable",
       "display": {
-        "question": "Do the links to related objects reach those objects?",
+        "question": "Does every related identifier with a known resolver reach a destination specific to its target?",
         "passed": "Every related identifier with a supported resolver leads to a page or resource for that object.",
         "failed": "At least one related identifier is invalid or its destination could not be found.",
         "empty": "The record has no related identifiers with a known resolution method to check."
