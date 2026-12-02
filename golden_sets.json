@@ -1,0 +1,5402 @@
+{
+  "catalogueVersion": "searchability-v1",
+  "registryVersion": "core-v1",
+  "provenance": "synthetic",
+  "sets": {
+    "G2.2": [
+      {
+        "id": "G2.2-01-subject",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Daily river discharge measurements"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "river discharge",
+                "type": "subject"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Daily river discharge measurements"
+                }
+              ],
+              "reason": "The title names the physical quantity measured."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-02-data-form",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Acoustic spectrograms"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "spectrograms",
+                "type": "data_form"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Acoustic spectrograms"
+                }
+              ],
+              "reason": "The title identifies spectrograms as the data form."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-03-scale",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Maps at 1:10,000 scale"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "1:10,000",
+                "type": "scale"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Maps at 1:10,000 scale"
+                }
+              ],
+              "reason": "The title explicitly gives the map scale."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-04-place",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Measurements from the Tatra Mountains"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "Tatra Mountains",
+                "type": "place"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Measurements from the Tatra Mountains"
+                }
+              ],
+              "reason": "The title identifies where the measurements come from."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-05-time",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Observation records for 1985–1990"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "1985–1990",
+                "type": "time"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Observation records for 1985–1990"
+                }
+              ],
+              "reason": "The title states the period covered by the observation records."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-06-origin",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Extracts from the municipal civil register"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "municipal civil register",
+                "type": "origin"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Extracts from the municipal civil register"
+                }
+              ],
+              "reason": "The title names the register from which the extracts were taken."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-07-specific-alternate-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Supplemental dataset"
+            },
+            {
+              "key": "/metadata/title_additional",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title_additional",
+              "text": "Three-dimensional point clouds"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "PASS",
+              "value": {
+                "detail": "Three-dimensional point clouds",
+                "type": "data_form"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title_additional",
+                  "quote": "Three-dimensional point clouds"
+                }
+              ],
+              "reason": "The alternate title identifies the data form."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G2.2-08-generic-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Dataset for the study"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G2.2-09-version-is-not-coverage",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Supplementary material v2 — record 071"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G2.2-10-truncated-subject",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Survey of [subject truncated in source record]"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "unsure",
+          "items": [
+            {
+              "key": "detail-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Survey of [subject truncated in source record]"
+                }
+              ],
+              "reason": "The surviving title does not preserve the name of the surveyed subject."
+            }
+          ]
+        }
+      }
+    ],
+    "G3.1": [
+      {
+        "id": "G3.1-01-measured-variables",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The dataset contains daily measurements of water temperature and conductivity. Readings were checked before release."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "The dataset contains daily measurements of water temperature and conductivity."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The dataset contains daily measurements of water temperature and conductivity."
+                }
+              ],
+              "reason": "The description explicitly identifies two recorded variables."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-02-description-and-notes",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit contains interview transcripts."
+            },
+            {
+              "key": "/metadata/notes",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/notes",
+              "text": "The transcripts are of semi-structured interviews with municipal transport planners."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "The transcripts are of semi-structured interviews with municipal transport planners."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/notes",
+                  "quote": "The transcripts are of semi-structured interviews with municipal transport planners."
+                },
+                {
+                  "path": "/metadata/description",
+                  "quote": "The deposit contains interview transcripts."
+                }
+              ],
+              "reason": "The notes identify the published transcripts by interview type and respondent group."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-03-slovak-description",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Záznamy obsahujú denné merania výšky snehovej pokrývky. Údaje sú usporiadané podľa stanice."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "Záznamy obsahujú denné merania výšky snehovej pokrývky."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Záznamy obsahujú denné merania výšky snehovej pokrývky."
+                }
+              ],
+              "reason": "The description names the quantity measured and the daily frequency."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-04-aim-and-actual-content",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The project aims to reduce urban heat exposure. This release contains readings from 25 street-level temperature sensors."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "This release contains readings from 25 street-level temperature sensors."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This release contains readings from 25 street-level temperature sensors."
+                }
+              ],
+              "reason": "The second sentence states what was deposited and distinguishes it from the project aim."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-05-modeled-outputs",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit includes modeled inundation depths for three flood scenarios."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "The deposit includes modeled inundation depths for three flood scenarios."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The deposit includes modeled inundation depths for three flood scenarios."
+                }
+              ],
+              "reason": "The description specifies the output quantity and the scenarios it covers."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-06-summary-and-data",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Our study concludes that commuting patterns shifted. The released records contain trip origins and destinations."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "PASS",
+              "value": {
+                "content": "The released records contain trip origins and destinations."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The released records contain trip origins and destinations."
+                }
+              ],
+              "reason": "The latter sentence describes variables in the deposit itself."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.1-07-aim-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This study aims to understand whether new bus routes improve access to schools."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.1-08-paper-conclusion-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The accompanying paper argues that urban tree cover may reduce heat exposure."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.1-09-administrative-description",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The archive contains data.zip and a readme. The deposit is part of the final project submission."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.1-10-truncated-description",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposited records consist of [remainder of description missing from source]."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "unsure",
+          "items": [
+            {
+              "key": "content-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The deposited records consist of [remainder of description missing from source]."
+                }
+              ],
+              "reason": "The source ends where it would identify the contents of the records."
+            }
+          ]
+        }
+      }
+    ],
+    "G3.2": [
+      {
+        "id": "G3.2-01-additional-variable",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Daily river temperatures"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Daily river temperature records include a separate sensor-depth value for each reading."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "PASS",
+              "value": {
+                "fact": "Daily river temperature records include a separate sensor-depth value for each reading.",
+                "adds": "a separate sensor-depth value for each reading"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Daily river temperature records include a separate sensor-depth value for each reading."
+                }
+              ],
+              "reason": "The description adds the recorded sensor depth for each observation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.2-02-observation-unit",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Urban travel survey"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Each observation is a trip reported by one commuter."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "PASS",
+              "value": {
+                "fact": "Each observation is a trip reported by one commuter.",
+                "adds": "a trip reported by one commuter"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Each observation is a trip reported by one commuter."
+                }
+              ],
+              "reason": "The description identifies the observation unit, which the title leaves open."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.2-03-new-location",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Benthic sediment survey"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Sediment samples were collected along the northern coast of Sardinia."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "PASS",
+              "value": {
+                "fact": "Sediment samples were collected along the northern coast of Sardinia.",
+                "adds": "the northern coast of Sardinia"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Sediment samples were collected along the northern coast of Sardinia."
+                }
+              ],
+              "reason": "Only the description identifies the collection area."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.2-04-new-period",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Glacier elevation measurements"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The measurements span 1992 to 2011."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "PASS",
+              "value": {
+                "fact": "The measurements span 1992 to 2011.",
+                "adds": "1992 to 2011"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The measurements span 1992 to 2011."
+                }
+              ],
+              "reason": "The time span is new information about the measured data."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.2-05-fact-already-in-alternate-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Cosmic-ray event counts"
+            },
+            {
+              "key": "/metadata/title_additional",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title_additional",
+              "text": "Hourly cosmic-ray event counts at the mountain station"
+            },
+            {
+              "key": "/metadata/abstract/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/abstract/description",
+              "text": "At the mountain station we counted cosmic-ray events once per hour."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.2-06-paraphrase-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Annual tree height measurements"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The heights of trees were measured once per year."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.2-07-translation-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Denné merania rýchlosti vetra v Košiciach"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Daily wind-speed measurements in Košice."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.2-08-administrative-detail-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Museum object dimensions"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit was approved in 2024 and is available under an open licence."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G3.2-09-ambiguous-scale",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Accelerometer readings"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Scale: 4. The note does not define whether this denotes a recording scale or an archive code."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Scale: 4. The note does not define whether this denotes a recording scale or an archive code."
+                }
+              ],
+              "reason": "The sole possible addition is ambiguous between a data property and an administrative code."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G3.2-10-new-condition-in-notes",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Bus stop coordinates"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Coordinates for the bus stops."
+            },
+            {
+              "key": "/metadata/notes",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/notes",
+              "text": "Temporary stops were excluded from the survey."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "fact-1",
+              "status": "PASS",
+              "value": {
+                "fact": "Temporary stops were excluded from the survey.",
+                "adds": "Temporary stops were excluded"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/notes",
+                  "quote": "Temporary stops were excluded from the survey."
+                }
+              ],
+              "reason": "The notes add a condition on which stops the dataset covers."
+            }
+          ]
+        }
+      }
+    ],
+    "G4.2": [
+      {
+        "id": "G4.2-01-direct-and-broader-terms",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "river discharge"
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/1",
+              "text": "hydrology"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "River discharge in the Upper Morava"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Gauge stations in the catchment recorded water levels and river discharge."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/keywords/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "river discharge",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Gauge stations in the catchment recorded water levels and river discharge."
+                }
+              ],
+              "reason": "The text explicitly names the variable."
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "status": "PASS",
+              "value": {
+                "term": "hydrology",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Gauge stations in the catchment recorded water levels and river discharge."
+                }
+              ],
+              "reason": "Water levels and river discharge fit the broader hydrology topic."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-02-indirect-method",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "photogrammetry"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Three-dimensional model of an excavated wall"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The surface was reconstructed by matching features across overlapping camera images."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "photogrammetry",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The surface was reconstructed by matching features across overlapping camera images."
+                }
+              ],
+              "reason": "The image-based surface reconstruction is consistent with photogrammetry."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-03-clearly-unrelated",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "stellar spectroscopy"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Weekday bus boardings"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The release contains only passenger counts by bus stop and trip."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "FAIL",
+              "value": {
+                "term": "stellar spectroscopy",
+                "assessment": "mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The release contains only passenger counts by bus stop and trip."
+                }
+              ],
+              "reason": "The stated contents are limited to bus passenger counts."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-04-mixed-terms",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "solar irradiance"
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/1",
+              "text": "pediatric cardiology"
+            },
+            {
+              "key": "/metadata/keywords/2",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/2",
+              "text": "pyranometer"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Rooftop solar radiation"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The only measurements are solar irradiance readings from rooftop pyranometers."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/keywords/1",
+            "/metadata/keywords/2"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "solar irradiance",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The only measurements are solar irradiance readings from rooftop pyranometers."
+                }
+              ],
+              "reason": "The term is the measured quantity."
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "status": "FAIL",
+              "value": {
+                "term": "pediatric cardiology",
+                "assessment": "mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The only measurements are solar irradiance readings from rooftop pyranometers."
+                }
+              ],
+              "reason": "The stated scope is limited to rooftop radiation measurements."
+            },
+            {
+              "key": "/metadata/keywords/2",
+              "status": "PASS",
+              "value": {
+                "term": "pyranometer",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The only measurements are solar irradiance readings from rooftop pyranometers."
+                }
+              ],
+              "reason": "Pyranometers are the instruments identified in the description."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-05-unassessable-topic",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "urban traffic"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Study 19"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Supporting files for the project."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "UNSURE",
+              "value": {
+                "term": "urban traffic",
+                "assessment": "uncertain"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Supporting files for the project."
+                }
+              ],
+              "reason": "Neither the title nor description identifies the study topic."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-06-ambiguous-project-name",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "Mercury spectroscopy"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Mercury calibration run"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Mercury is the internal project name. The instrument and calibration target are unspecified."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "UNSURE",
+              "value": {
+                "term": "Mercury spectroscopy",
+                "assessment": "uncertain"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Mercury is the internal project name. The instrument and calibration target are unspecified."
+                }
+              ],
+              "reason": "The name is a project label and the nature of the calibration cannot be established."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-07-cross-language-context",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "water quality"
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/1",
+              "text": "turbidity"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Mediciones en el río"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Se midieron turbidez y conductividad en muestras del río."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/keywords/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "water quality",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Se midieron turbidez y conductividad en muestras del río."
+                }
+              ],
+              "reason": "The description identifies water-quality measurements in river samples."
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "status": "PASS",
+              "value": {
+                "term": "turbidity",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Se midieron turbidez y conductividad en muestras del río."
+                }
+              ],
+              "reason": "Turbidity is one of the measured quantities."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-08-same-term-distinct-keys",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "remote sensing"
+            },
+            {
+              "key": "/metadata/subjects/0/term",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/subjects/0/term",
+              "text": "remote sensing"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Airborne multispectral imagery"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Aircraft-mounted cameras recorded multispectral images of the marsh."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/subjects/0/term"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "remote sensing",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Aircraft-mounted cameras recorded multispectral images of the marsh."
+                }
+              ],
+              "reason": "The airborne acquisition of multispectral images supports the topic."
+            },
+            {
+              "key": "/metadata/subjects/0/term",
+              "status": "PASS",
+              "value": {
+                "term": "remote sensing",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Aircraft-mounted cameras recorded multispectral images of the marsh."
+                }
+              ],
+              "reason": "The airborne acquisition of multispectral images supports the topic."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-09-related-domain-explicitly-excluded",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "meteorology"
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/1",
+              "text": "groundwater temperature"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Near-surface air temperature"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The sensors recorded air temperature two metres above ground. No subsurface or water temperatures were measured."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/keywords/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "meteorology",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The sensors recorded air temperature two metres above ground. No subsurface or water temperatures were measured."
+                }
+              ],
+              "reason": "Near-surface air temperature is a meteorological measurement."
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "status": "FAIL",
+              "value": {
+                "term": "groundwater temperature",
+                "assessment": "mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The sensors recorded air temperature two metres above ground. No subsurface or water temperatures were measured."
+                }
+              ],
+              "reason": "The description explicitly excludes water and subsurface temperature measurements."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G4.2-10-supported-term-and-opaque-code",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/keywords/0",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/0",
+              "text": "road noise"
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "binding": "terms",
+              "slot": "value",
+              "path": "/metadata/keywords/1",
+              "text": "RCX"
+            },
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Roadside noise survey"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This deposit contains hourly sound levels recorded next to arterial roads."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/keywords/0",
+            "/metadata/keywords/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/keywords/0",
+              "status": "PASS",
+              "value": {
+                "term": "road noise",
+                "assessment": "no_mismatch"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This deposit contains hourly sound levels recorded next to arterial roads."
+                }
+              ],
+              "reason": "The sound levels come from roadside stations."
+            },
+            {
+              "key": "/metadata/keywords/1",
+              "status": "UNSURE",
+              "value": {
+                "term": "RCX",
+                "assessment": "uncertain"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This deposit contains hourly sound levels recorded next to arterial roads."
+                }
+              ],
+              "reason": "The term is an unexplained code whose meaning cannot be checked against the study."
+            }
+          ]
+        }
+      }
+    ],
+    "G5.1": [
+      {
+        "id": "G5.1-01-hydrological-observations",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Gauge data release"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The dataset contains river discharge measurements from fourteen gauges."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "river discharge measurements"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The dataset contains river discharge measurements from fourteen gauges."
+                }
+              ],
+              "reason": "The description identifies a specific measured physical quantity."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-02-kind-in-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "X-ray diffraction spectra"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "X-ray diffraction spectra"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "X-ray diffraction spectra"
+                }
+              ],
+              "reason": "The title identifies the kind of spectra in the deposit."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-03-mapped-data-type",
+        "input": {
+          "fields": [
+            {
+              "key": "/data/0/obs_title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Exposure archive entry"
+            },
+            {
+              "key": "/data/0/obs_title",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Exposure archive entry"
+            },
+            {
+              "key": "/data/0/dataproduct_type",
+              "binding": "data_types",
+              "slot": "value",
+              "path": "/data/0/dataproduct_type",
+              "text": "Astronomical spectrum"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "Astronomical spectrum"
+              },
+              "evidence": [
+                {
+                  "path": "/data/0/dataproduct_type",
+                  "quote": "Astronomical spectrum"
+                }
+              ],
+              "reason": "The mapped data-type label identifies the scientific product."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-04-dedicated-data-type",
+        "input": {
+          "fields": [
+            {
+              "key": "/name",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/name",
+              "text": "Station data release 6"
+            },
+            {
+              "key": "/additionalType",
+              "binding": "data_types",
+              "slot": "value",
+              "path": "/additionalType",
+              "text": "Dissolved oxygen concentration measurements"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "Dissolved oxygen concentration measurements"
+              },
+              "evidence": [
+                {
+                  "path": "/additionalType",
+                  "quote": "Dissolved oxygen concentration measurements"
+                }
+              ],
+              "reason": "The dedicated field identifies concentration measurements for a specific substance."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-05-model-output",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Timetable scenarios"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The dataset reports modeled changes in urban travel times under three timetable scenarios."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "modeled changes in urban travel times"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The dataset reports modeled changes in urban travel times under three timetable scenarios."
+                }
+              ],
+              "reason": "The description specifies the quantity represented by the model outputs."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-06-imaging-data",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit contains microscope images of crystal surfaces. The accompanying report interprets their texture."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "microscope images of crystal surfaces"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The deposit contains microscope images of crystal surfaces."
+                }
+              ],
+              "reason": "The first sentence identifies both the imaging method and the imaged subject."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-07-french-source-phrase",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Le dépôt contient des spectres infrarouges de minéraux."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "PASS",
+              "value": {
+                "kind": "spectres infrarouges de minéraux"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Le dépôt contient des spectres infrarouges de minéraux."
+                }
+              ],
+              "reason": "The French text identifies the contents as infrared spectra of minerals."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.1-08-generic-resource-label",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Supporting materials"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Files for the project are archived here."
+            },
+            {
+              "key": "/metadata/resource_type/type",
+              "binding": "data_types",
+              "slot": "value",
+              "path": "/metadata/resource_type/type",
+              "text": "dataset"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G5.1-09-structure-without-scientific-kind",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "All records are in a tab-separated table. Column meanings are documented elsewhere."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G5.1-10-ambiguous-payload",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The export request offers raw spectra or fitted parameters. The note does not identify which was deposited."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "kind-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The export request offers raw spectra or fitted parameters. The note does not identify which was deposited."
+                }
+              ],
+              "reason": "The two alternatives are export options, and the deposited option is unspecified."
+            }
+          ]
+        }
+      }
+    ],
+    "G5.2": [
+      {
+        "id": "G5.2-01-tabular",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Household survey deposit"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The survey data form a table with one row per household and one column per question."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "a table with one row per household and one column per question"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The survey data form a table with one row per household and one column per question."
+                }
+              ],
+              "reason": "The description explicitly identifies a row-and-column structure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-02-time-series",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Each station has a daily time series of streamflow."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "daily time series"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Each station has a daily time series of streamflow."
+                }
+              ],
+              "reason": "The description explicitly organizes the data as a daily series for each station."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-03-raster-in-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Multiband raster of surface reflectance"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "Multiband raster"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Multiband raster of surface reflectance"
+                }
+              ],
+              "reason": "The title identifies the raster structure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-04-mapped-sparse-table",
+        "input": {
+          "fields": [
+            {
+              "key": "/data_set_description/name",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/data_set_description/name",
+              "text": "Household survey"
+            },
+            {
+              "key": "/data_set_description/format",
+              "binding": "representations",
+              "slot": "value",
+              "path": "/data_set_description/format",
+              "text": "Sparse table of instances and attributes"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "Sparse table of instances and attributes"
+              },
+              "evidence": [
+                {
+                  "path": "/data_set_description/format",
+                  "quote": "Sparse table of instances and attributes"
+                }
+              ],
+              "reason": "The mapped format label explicitly identifies a sparse tabular structure."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-05-mapped-data-cube",
+        "input": {
+          "fields": [
+            {
+              "key": "/data/0/obs_title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Pointing calibration run 42"
+            },
+            {
+              "key": "/data/0/obs_title",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Pointing calibration run 42"
+            },
+            {
+              "key": "/data/0/dataproduct_type",
+              "binding": "representations",
+              "slot": "value",
+              "path": "/data/0/dataproduct_type",
+              "text": "Data cube"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "Data cube"
+              },
+              "evidence": [
+                {
+                  "path": "/data/0/dataproduct_type",
+                  "quote": "Data cube"
+                }
+              ],
+              "reason": "The dedicated representation label identifies a cube."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-06-graph-without-label",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Stations are encoded as nodes and trips between stations as directed edges."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "Stations are encoded as nodes and trips between stations as directed edges."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Stations are encoded as nodes and trips between stations as directed edges."
+                }
+              ],
+              "reason": "The description gives an unambiguous directed graph structure through nodes and edges."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-07-rows-and-columns-without-label",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "There is one row per observation, with separate columns for station, timestamp and temperature."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "PASS",
+              "value": {
+                "representation": "There is one row per observation, with separate columns for station, timestamp and temperature."
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "There is one row per observation, with separate columns for station, timestamp and temperature."
+                }
+              ],
+              "reason": "One row per observation and distinct columns identify a table without naming it."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G5.2-08-filename-extension-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit includes results.csv in a ZIP archive."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G5.2-09-observations-without-structure",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The archive contains streamflow and water temperature observations."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G5.2-10-ambiguous-export",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The export note lists an event list and a binned grid. It does not identify which one is included in this deposit."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "representation-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The export note lists an event list and a binned grid. It does not identify which one is included in this deposit."
+                }
+              ],
+              "reason": "Two different structures are listed as possible exports, with neither confirmed."
+            }
+          ]
+        }
+      }
+    ],
+    "G6.2": [
+      {
+        "id": "G6.2-01-collector-family-name-first",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Veselá, Anna"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Anna Veselá collected water samples for this dataset."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "DataCollector"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Anna Veselá collected water samples for this dataset."
+                }
+              ],
+              "reason": "The description attributes collection to the same actor in given-name order."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-02-curator",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Omar Bell"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Omar Bell curated the deposited records and maintained the curated collection."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "DataCurator"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Omar Bell curated the deposited records and maintained the curated collection."
+                }
+              ],
+              "reason": "The description explicitly credits Omar Bell with curating the records."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-03-contact-person",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Maya Ortiz"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Maya Ortiz is the designated contact for questions about the dataset."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "ContactPerson"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Maya Ortiz is the designated contact for questions about the dataset."
+                }
+              ],
+              "reason": "Maya Ortiz is explicitly named as the dataset contact."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-04-two-actors-two-roles",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Dana Mercer"
+            },
+            {
+              "key": "/metadata/contributors/1",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/1/name",
+              "text": "Joel Reyes"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Dana Mercer led the research project. Joel Reyes edited the deposited documentation."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0",
+            "/metadata/contributors/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "ProjectLeader"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Dana Mercer led the research project."
+                }
+              ],
+              "reason": "The text explicitly credits Dana Mercer with project leadership."
+            },
+            {
+              "key": "/metadata/contributors/1",
+              "status": "PASS",
+              "value": {
+                "role": "Editor"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Joel Reyes edited the deposited documentation."
+                }
+              ],
+              "reason": "The description attributes the editing work to Joel Reyes."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-05-known-role-and-missing-role",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Mina Park"
+            },
+            {
+              "key": "/metadata/contributors/1",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/1/name",
+              "text": "Ravi Shah"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Mina Park managed the data files and access controls. Ravi Shah is listed only with an institutional affiliation; no contribution is recorded."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0",
+            "/metadata/contributors/1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "DataManager"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Mina Park managed the data files and access controls."
+                }
+              ],
+              "reason": "The described responsibility is data management."
+            },
+            {
+              "key": "/metadata/contributors/1",
+              "status": "FAIL",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Ravi Shah is listed only with an institutional affiliation; no contribution is recorded."
+                }
+              ],
+              "reason": "The record explicitly provides only an affiliation for this actor."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-06-role-belongs-to-someone-else",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Leon Wu"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Patrice Meyer supplied the equipment. Leon Wu is mentioned only as a visitor with no project role."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "FAIL",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Patrice Meyer supplied the equipment. Leon Wu is mentioned only as a visitor with no project role."
+                }
+              ],
+              "reason": "The equipment contribution belongs to a different person and Leon Wu has no stated role."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-07-ambiguous-activity",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Eva Novak"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Eva Novak helped with the data; the notes do not say whether she collected or curated them."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Eva Novak helped with the data; the notes do not say whether she collected or curated them."
+                }
+              ],
+              "reason": "The actor is linked to the data but collection and curation cannot be distinguished."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-08-undefined-role-code",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Lukas Černý"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Lukas Černý is listed under role code R7. The record does not expand the code."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Lukas Černý is listed under role code R7. The record does not expand the code."
+                }
+              ],
+              "reason": "There is no definition that maps R7 to a supported role."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-09-spanish-supervisor",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/contributors/0",
+              "binding": "actors",
+              "slot": "name",
+              "path": "/metadata/contributors/0/name",
+              "text": "Lucía Mora"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Lucía Mora supervisó el trabajo de campo descrito en el conjunto de datos."
+            }
+          ],
+          "requiredKeys": [
+            "/metadata/contributors/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/metadata/contributors/0",
+              "status": "PASS",
+              "value": {
+                "role": "Supervisor"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Lucía Mora supervisó el trabajo de campo descrito en el conjunto de datos."
+                }
+              ],
+              "reason": "The Spanish description explicitly identifies who supervised the fieldwork."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G6.2-10-dedicated-actor-role-text",
+        "input": {
+          "fields": [
+            {
+              "key": "/isaInvestigation/studies/0/people/0",
+              "binding": "actors",
+              "slot": "given",
+              "path": "/isaInvestigation/studies/0/people/0/firstName",
+              "text": "Nika"
+            },
+            {
+              "key": "/isaInvestigation/studies/0/people/0",
+              "binding": "actors",
+              "slot": "family",
+              "path": "/isaInvestigation/studies/0/people/0/lastName",
+              "text": "Bartoš"
+            },
+            {
+              "key": "/isaInvestigation/studies/0/people/0",
+              "binding": "actors",
+              "slot": "role",
+              "path": "/isaInvestigation/studies/0/people/0/roles/0/annotationValue",
+              "text": "collected the samples for this study"
+            },
+            {
+              "key": "/isaInvestigation/studies/0/people/0",
+              "binding": "actors",
+              "slot": "role_text",
+              "path": "/isaInvestigation/studies/0/people/0/roles/0/annotationValue",
+              "text": "collected the samples for this study"
+            }
+          ],
+          "requiredKeys": [
+            "/isaInvestigation/studies/0/people/0"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/isaInvestigation/studies/0/people/0",
+              "status": "PASS",
+              "value": {
+                "role": "DataCollector"
+              },
+              "evidence": [
+                {
+                  "path": "/isaInvestigation/studies/0/people/0/roles/0/annotationValue",
+                  "quote": "collected the samples for this study"
+                }
+              ],
+              "reason": "The actor's dedicated role text explicitly describes sample collection."
+            }
+          ]
+        }
+      }
+    ],
+    "G7.1": [
+      {
+        "id": "G7.1-01-surveyed-households",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "We tracked 240 residential households through three energy billing cycles."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "residential households"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "We tracked 240 residential households through three energy billing cycles."
+                }
+              ],
+              "reason": "The households are the units tracked in the study."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-02-material-entity-in-title",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Crack lengths in welded steel joints"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "welded steel joints"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/title",
+                  "quote": "Crack lengths in welded steel joints"
+                }
+              ],
+              "reason": "The title identifies the physical objects on which crack lengths were measured."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-03-dedicated-observation-target",
+        "input": {
+          "fields": [
+            {
+              "key": "/data/0/obs_title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Calibration program 1107"
+            },
+            {
+              "key": "/data/0/obs_title",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/data/0/obs_title",
+              "text": "Calibration program 1107"
+            },
+            {
+              "key": "/data/0/target_name",
+              "binding": "entities",
+              "slot": "value",
+              "path": "/data/0/target_name",
+              "text": "NGC 104"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "NGC 104"
+              },
+              "evidence": [
+                {
+                  "path": "/data/0/target_name",
+                  "quote": "NGC 104"
+                }
+              ],
+              "reason": "The dedicated observation target identifies the object being studied."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-04-dedicated-material-formula",
+        "input": {
+          "fields": [
+            {
+              "key": "/data/entry_name",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/data/entry_name",
+              "text": "Computational entry 431"
+            },
+            {
+              "key": "/data/results/material",
+              "binding": "entities",
+              "slot": "value",
+              "path": "/data/results/material/chemical_formula_descriptive",
+              "text": "Al2O3"
+            },
+            {
+              "key": "/data/results/material",
+              "binding": "entities",
+              "slot": "id",
+              "path": "/data/results/material/material_id",
+              "text": "material-golden-04"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "Al2O3"
+              },
+              "evidence": [
+                {
+                  "path": "/data/results/material/chemical_formula_descriptive",
+                  "quote": "Al2O3"
+                }
+              ],
+              "reason": "The bound chemical formula identifies the material in the entry."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-05-french-entity-span",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Les capteurs mesurent la température des eaux de surface des lacs alpins."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "eaux de surface des lacs alpins"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Les capteurs mesurent la température des eaux de surface des lacs alpins."
+                }
+              ],
+              "reason": "The description identifies the surface waters of alpine lakes as the measured entity."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-06-entity-versus-producer",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The published map tracks bus stops. It was compiled by staff from the School of Economics."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "bus stops"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The published map tracks bus stops."
+                }
+              ],
+              "reason": "The map describes bus stops. The institution appears only as the producer's affiliation."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-07-broad-research-topic",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/title",
+              "binding": "titles",
+              "slot": "value",
+              "path": "/metadata/title",
+              "text": "Energy research"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "An output from our interdisciplinary research programme."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G7.1-08-laboratory-is-not-the-entity",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Samples were processed at the Central Materials Laboratory. The sampled material was not identified in the record."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G7.1-09-unresolved-target",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The measurements refer to target A or target B. The run sheet does not link these records to either target."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The measurements refer to target A or target B. The run sheet does not link these records to either target."
+                }
+              ],
+              "reason": "The description presents two candidates but does not identify the one these measurements concern."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.1-10-respondents-versus-topic",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The project is about school policy. This release contains 81 interviews with school principals."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "entity-1",
+              "status": "PASS",
+              "value": {
+                "entity": "school principals"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This release contains 81 interviews with school principals."
+                }
+              ],
+              "reason": "The interviewees are the concrete observation units in this release."
+            }
+          ]
+        }
+      }
+    ],
+    "G7.3": [
+      {
+        "id": "G7.3-01-collection-area",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "River discharge measurements were collected at three stations in the Danube Delta."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "place-1",
+              "status": "PASS",
+              "value": {
+                "kind": "place",
+                "place": "Danube Delta",
+                "geometry": null,
+                "crs": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "River discharge measurements were collected at three stations in the Danube Delta."
+                }
+              ],
+              "reason": "The place is explicitly tied to the collection stations."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-02-represented-region-versus-affiliation",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The land-cover raster represents the canton of Ticino. The processing team was based in Zurich."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "place-1",
+              "status": "PASS",
+              "value": {
+                "kind": "place",
+                "place": "canton of Ticino",
+                "geometry": null,
+                "crs": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The land-cover raster represents the canton of Ticino."
+                }
+              ],
+              "reason": "The raster represents Ticino. Zurich is the team's location."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-03-slovak-place-name",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Hladina vody sa merala v Liptovskej Mare."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "place-1",
+              "status": "PASS",
+              "value": {
+                "kind": "place",
+                "place": "Liptovskej Mare",
+                "geometry": null,
+                "crs": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Hladina vody sa merala v Liptovskej Mare."
+                }
+              ],
+              "reason": "The description links the named reservoir to data collection and the extraction preserves the source inflection."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-04-point-with-crs",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This survey covers one point, encoded as GeoJSON Point [17.1077, 48.1486] in EPSG:4326."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "geometry-1",
+              "status": "PASS",
+              "value": {
+                "kind": "geometry",
+                "place": null,
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [
+                    17.1077,
+                    48.1486
+                  ]
+                },
+                "crs": "EPSG:4326"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This survey covers one point, encoded as GeoJSON Point [17.1077, 48.1486] in EPSG:4326."
+                }
+              ],
+              "reason": "The survey point is explicitly provided in longitude-latitude order with a declared CRS."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-05-closed-coverage-polygon",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The survey coverage is the EPSG:4326 polygon (longitude, latitude) [[[-4.5, 48.0], [-4.0, 48.0], [-4.0, 48.3], [-4.5, 48.3], [-4.5, 48.0]]]."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "geometry-1",
+              "status": "PASS",
+              "value": {
+                "kind": "geometry",
+                "place": null,
+                "geometry": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [
+                      [
+                        -4.5,
+                        48.0
+                      ],
+                      [
+                        -4.0,
+                        48.0
+                      ],
+                      [
+                        -4.0,
+                        48.3
+                      ],
+                      [
+                        -4.5,
+                        48.3
+                      ],
+                      [
+                        -4.5,
+                        48.0
+                      ]
+                    ]
+                  ]
+                },
+                "crs": "EPSG:4326"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The survey coverage is the EPSG:4326 polygon (longitude, latitude) [[[-4.5, 48.0], [-4.0, 48.0], [-4.0, 48.3], [-4.5, 48.3], [-4.5, 48.0]]]."
+                }
+              ],
+              "reason": "The supplied polygon is explicitly identified as the survey coverage."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-06-projected-coordinates-preserved",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The coverage geometry is a Point [530000, 180000] in EPSG:27700 (easting, northing in metres)."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "geometry-1",
+              "status": "PASS",
+              "value": {
+                "kind": "geometry",
+                "place": null,
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [
+                    530000,
+                    180000
+                  ]
+                },
+                "crs": "EPSG:27700"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The coverage geometry is a Point [530000, 180000] in EPSG:27700 (easting, northing in metres)."
+                }
+              ],
+              "reason": "The assertion gives a point and its projected CRS explicitly, so the coordinates are preserved as supplied."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-07-archive-address-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Archived at the Coastal Research Centre in Bilbao. The field locations are not provided."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G7.3-08-proposed-site-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The protocol proposes sampling in the Gulf of Cádiz. The deposit contains template forms only."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G7.3-09-ambiguous-collection-site",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The collection site was either Valencia or Alicante. The surviving notes do not identify which team made these observations."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "place-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The collection site was either Valencia or Alicante. The surviving notes do not identify which team made these observations."
+                }
+              ],
+              "reason": "Both places are possible, but the record does not tie these data to either one conclusively."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.3-10-two-confirmed-collection-sites",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The western station in Lower Austria recorded wind speed. The eastern station in South Moravia recorded wind speed too."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "place-1",
+              "status": "PASS",
+              "value": {
+                "kind": "place",
+                "place": "Lower Austria",
+                "geometry": null,
+                "crs": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The western station in Lower Austria recorded wind speed."
+                }
+              ],
+              "reason": "The first sentence identifies the location of the western collection station."
+            },
+            {
+              "key": "place-2",
+              "status": "PASS",
+              "value": {
+                "kind": "place",
+                "place": "South Moravia",
+                "geometry": null,
+                "crs": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The eastern station in South Moravia recorded wind speed too."
+                }
+              ],
+              "reason": "The second sentence identifies the location of the eastern collection station."
+            }
+          ]
+        }
+      }
+    ],
+    "G7.4": [
+      {
+        "id": "G7.4-01-year-interval-versus-release",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Water levels were monitored from 2018 to 2020. The archive was released in 2021."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "interval",
+                "point": null,
+                "start": "2018",
+                "end": "2020",
+                "precision": "year",
+                "open_start": false,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Water levels were monitored from 2018 to 2020."
+                }
+              ],
+              "reason": "The monitoring period is explicitly bounded by 2018 and 2020."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-02-day-precision",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "All samples were collected on 3 April 2022."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "point",
+                "point": "2022-04-03",
+                "start": null,
+                "end": null,
+                "precision": "day",
+                "open_start": false,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "All samples were collected on 3 April 2022."
+                }
+              ],
+              "reason": "The collection day is explicit and can be encoded as an ISO date."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-03-month-precision",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "All observations were made during September 2020."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "point",
+                "point": "2020-09",
+                "start": null,
+                "end": null,
+                "precision": "month",
+                "open_start": false,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "All observations were made during September 2020."
+                }
+              ],
+              "reason": "The description gives a single month of observations with no specific day."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-04-timestamp-with-zone",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The magnetometer snapshot was acquired at 2024-06-16T09:15:00Z."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "point",
+                "point": "2024-06-16T09:15:00Z",
+                "start": null,
+                "end": null,
+                "precision": "timestamp",
+                "open_start": false,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The magnetometer snapshot was acquired at 2024-06-16T09:15:00Z."
+                }
+              ],
+              "reason": "The documented acquisition timestamp includes the UTC zone."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-05-explicit-open-end",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Monitoring began in November 2015 and the observation interval is open-ended."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "interval",
+                "point": null,
+                "start": "2015-11",
+                "end": null,
+                "precision": "month",
+                "open_start": false,
+                "open_end": true
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Monitoring began in November 2015 and the observation interval is open-ended."
+                }
+              ],
+              "reason": "The interval has an explicit start month and an explicitly open end."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-06-explicit-open-start",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The historical observation interval is open at the start and ends in 1950."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "interval",
+                "point": null,
+                "start": null,
+                "end": "1950",
+                "precision": "year",
+                "open_start": true,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The historical observation interval is open at the start and ends in 1950."
+                }
+              ],
+              "reason": "The description explicitly leaves the start open and states the upper year bound."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-07-closed-day-interval",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The run records measurements from 2023-08-10 through 2023-08-12."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "PASS",
+              "value": {
+                "kind": "interval",
+                "point": null,
+                "start": "2023-08-10",
+                "end": "2023-08-12",
+                "precision": "day",
+                "open_start": false,
+                "open_end": false
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The run records measurements from 2023-08-10 through 2023-08-12."
+                }
+              ],
+              "reason": "Both calendar dates explicitly bound the measurement period."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-08-publication-and-update-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The record was published in 2019 and updated in 2024."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G7.4-09-ambiguous-date-role",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The May 2019 stamp may be the observation month or the upload month. The log does not distinguish them."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "time-1",
+              "status": "UNSURE",
+              "value": null,
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The May 2019 stamp may be the observation month or the upload month. The log does not distinguish them."
+                }
+              ],
+              "reason": "The date is explicit, but its association with observations or deposit is unresolved."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G7.4-10-planned-collection-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The README proposes a collection campaign in 2028. This deposit contains the proposal only."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      }
+    ],
+    "G8.1": [
+      {
+        "id": "G8.1-01-measurement-instrument",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "We used an optical profiler to measure the surface height maps."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "optical profiler",
+                "role": "acquisition",
+                "scope": "surface height maps"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "We used an optical profiler to measure the surface height maps."
+                }
+              ],
+              "reason": "The instrument is explicitly tied to the measurement of the height maps."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-02-aggregation-of-readings",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The hourly discharge series was generated by averaging the minute-level flow readings."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "averaging the minute-level flow readings",
+                "role": "aggregation",
+                "scope": "hourly discharge series"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The hourly discharge series was generated by averaging the minute-level flow readings."
+                }
+              ],
+              "reason": "The averaging step produced the hourly series from finer-grained observations."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-03-two-scoped-processes",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "We scanned the handwritten route logs to create the digital route records. We processed the GPS traces using map matching."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "scanned the handwritten route logs",
+                "role": "digitization",
+                "scope": "digital route records"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "We scanned the handwritten route logs to create the digital route records."
+                }
+              ],
+              "reason": "Scanning converted the handwritten logs into the digital records."
+            },
+            {
+              "key": "method-2",
+              "status": "PASS",
+              "value": {
+                "item": "map matching",
+                "role": "processing",
+                "scope": "GPS traces"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "We processed the GPS traces using map matching."
+                }
+              ],
+              "reason": "The text explicitly applies map matching to the GPS traces."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-04-later-reuse-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "A follow-up study applied random forests to these archived records. The original production methods are not reported."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G8.1-05-method-without-scope",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Low-pass filtering was applied during data production. The affected data subset is not documented."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "FAIL",
+              "value": {
+                "item": "Low-pass filtering",
+                "role": "processing",
+                "scope": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Low-pass filtering was applied during data production. The affected data subset is not documented."
+                }
+              ],
+              "reason": "Filtering is a documented processing step, but its data scope is explicitly missing."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-06-conflicting-method-attribution",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The method sheet attributes the final surface grids to bicubic interpolation."
+            },
+            {
+              "key": "/metadata/notes",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/notes",
+              "text": "The audit note says bicubic interpolation was used only to generate preview images."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "UNSURE",
+              "value": {
+                "item": "bicubic interpolation",
+                "role": null,
+                "scope": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The method sheet attributes the final surface grids to bicubic interpolation."
+                },
+                {
+                  "path": "/metadata/notes",
+                  "quote": "The audit note says bicubic interpolation was used only to generate preview images."
+                }
+              ],
+              "reason": "The two accounts disagree on whether interpolation produced the released grids."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-07-required-item-plus-discovered-method",
+        "input": {
+          "fields": [
+            {
+              "key": "/variableMeasured/0",
+              "binding": "production_items",
+              "slot": "name",
+              "path": "/variableMeasured/0/measurementTechnique",
+              "text": "laser interferometry"
+            },
+            {
+              "key": "/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/description",
+              "text": "Median filtering was used to produce the released baseline series."
+            },
+            {
+              "key": "/variableMeasured/0/description",
+              "binding": "production_text",
+              "slot": "value",
+              "path": "/variableMeasured/0/description",
+              "text": "The surface displacement measurements were generated by laser interferometry."
+            }
+          ],
+          "requiredKeys": [
+            "/variableMeasured/0"
+          ],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "/variableMeasured/0",
+              "status": "PASS",
+              "value": {
+                "item": "laser interferometry",
+                "role": "generation",
+                "scope": "surface displacement measurements"
+              },
+              "evidence": [
+                {
+                  "path": "/variableMeasured/0/description",
+                  "quote": "The surface displacement measurements were generated by laser interferometry."
+                }
+              ],
+              "reason": "The method text links the supplied technique to the generated measurements."
+            },
+            {
+              "key": "method-2",
+              "status": "PASS",
+              "value": {
+                "item": "Median filtering",
+                "role": "processing",
+                "scope": "baseline series"
+              },
+              "evidence": [
+                {
+                  "path": "/description",
+                  "quote": "Median filtering was used to produce the released baseline series."
+                }
+              ],
+              "reason": "The description independently identifies filtering and the series it affected."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-08-dedicated-method-field",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/method",
+              "binding": "production_text",
+              "slot": "value",
+              "path": "/metadata/method",
+              "text": "Image regions were labeled by manual contour annotation."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "manual contour annotation",
+                "role": "annotation",
+                "scope": "Image regions"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/method",
+                  "quote": "Image regions were labeled by manual contour annotation."
+                }
+              ],
+              "reason": "The dedicated method field describes the labeling method and the regions labeled."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-09-explicit-whole-dataset-scope",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Every record in this dataset was generated by a discrete-event simulation."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "discrete-event simulation",
+                "role": "simulation",
+                "scope": "dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Every record in this dataset was generated by a discrete-event simulation."
+                }
+              ],
+              "reason": "The simulation is explicitly credited with generating every record in the dataset."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G8.1-10-known-method-in-incomplete-description",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "A barometer recorded the atmospheric pressure readings. [The remaining production steps are missing from the source description.]"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": true
+        },
+        "expectedOutput": {
+          "coverage": "unsure",
+          "items": [
+            {
+              "key": "method-1",
+              "status": "PASS",
+              "value": {
+                "item": "barometer",
+                "role": "acquisition",
+                "scope": "atmospheric pressure readings"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "A barometer recorded the atmospheric pressure readings."
+                }
+              ],
+              "reason": "The visible sentence gives the instrument and the readings it produced."
+            }
+          ]
+        }
+      }
+    ],
+    "G9.1": [
+      {
+        "id": "G9.1-01-qualified-doi-preserves-prefix-and-case",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset supplements doi:10.99999/Golden.Field-Report-01."
+            },
+            {
+              "key": "/doi",
+              "binding": "dataset_ids",
+              "slot": "value",
+              "path": "/doi",
+              "text": "10.99999/golden.self-01"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "PASS",
+              "value": {
+                "target": "doi:10.99999/Golden.Field-Report-01",
+                "relationship_text": "supplements",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset supplements doi:10.99999/Golden.Field-Report-01."
+                }
+              ],
+              "reason": "The assertion explicitly links the dataset as a supplement to an identified report."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-02-external-object-is-the-subject",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The companion article (https://example.org/articles/field-survey) cites this dataset."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "PASS",
+              "value": {
+                "target": "https://example.org/articles/field-survey",
+                "relationship_text": "cites",
+                "subject": "The companion article"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The companion article (https://example.org/articles/field-survey) cites this dataset."
+                }
+              ],
+              "reason": "The identified article is the subject of the citation and explicitly cites the dataset."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-03-qualified-link-and-bare-target",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset was derived from https://example.org/datasets/baseline-03. Unlabelled link: https://example.org/records/ancillary-03"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "PASS",
+              "value": {
+                "target": "https://example.org/datasets/baseline-03",
+                "relationship_text": "was derived from",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset was derived from https://example.org/datasets/baseline-03."
+                }
+              ],
+              "reason": "The text states a derivation and gives the identifier of the source dataset."
+            },
+            {
+              "key": "rel-2",
+              "status": "FAIL",
+              "value": {
+                "target": "https://example.org/records/ancillary-03",
+                "relationship_text": null,
+                "subject": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Unlabelled link: https://example.org/records/ancillary-03"
+                }
+              ],
+              "reason": "The separate link has no stated relationship to the dataset."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-04-named-object-without-id",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is a supplement to the companion field report."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "FAIL",
+              "value": {
+                "target": null,
+                "relationship_text": "is a supplement to",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is a supplement to the companion field report."
+                }
+              ],
+              "reason": "The relation is stated, but naming the report supplies no literal target identifier."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-05-bare-doi-only",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "Reference identifier: 10.99999/golden.untyped-05."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "FAIL",
+              "value": {
+                "target": "10.99999/golden.untyped-05",
+                "relationship_text": null,
+                "subject": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "Reference identifier: 10.99999/golden.untyped-05."
+                }
+              ],
+              "reason": "The identifier is present without any assertion linking the two objects."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-06-exclude-own-doi-in-url-form",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is registered under https://doi.org/10.99999/golden.self-06."
+            },
+            {
+              "key": "/doi",
+              "binding": "dataset_ids",
+              "slot": "value",
+              "path": "/doi",
+              "text": "10.99999/golden.self-06"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G9.1-07-explicit-but-generic-relation",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is related to https://example.org/datasets/context-07."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "PASS",
+              "value": {
+                "target": "https://example.org/datasets/context-07",
+                "relationship_text": "is related to",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is related to https://example.org/datasets/context-07."
+                }
+              ],
+              "reason": "The statement supplies an explicit link and a target. The precise relation type is assessed separately."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-08-no-relation-in-description",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The deposit contains monthly snow-depth readings. Values are reported in centimetres."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": []
+        }
+      },
+      {
+        "id": "G9.1-09-predicate-and-target-with-ambiguous-subject",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The note says 'derived from https://example.org/datasets/baseline-09' but does not identify which dataset it describes."
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "UNSURE",
+              "value": {
+                "target": "https://example.org/datasets/baseline-09",
+                "relationship_text": "derived from",
+                "subject": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The note says 'derived from https://example.org/datasets/baseline-09' but does not identify which dataset it describes."
+                }
+              ],
+              "reason": "The phrase names a target and a predicate, but the subject cannot be tied to the assessed dataset."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.1-10-two-qualified-relations",
+        "input": {
+          "fields": [
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is a new version of https://example.org/records/old-10. This dataset also supplements https://example.org/papers/document-10."
+            },
+            {
+              "key": "/doi",
+              "binding": "dataset_ids",
+              "slot": "value",
+              "path": "/doi",
+              "text": "10.99999/golden.self-10"
+            }
+          ],
+          "requiredKeys": [],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "rel-1",
+              "status": "PASS",
+              "value": {
+                "target": "https://example.org/records/old-10",
+                "relationship_text": "is a new version of",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is a new version of https://example.org/records/old-10."
+                }
+              ],
+              "reason": "The first assertion gives the explicit version relationship and its target."
+            },
+            {
+              "key": "rel-2",
+              "status": "PASS",
+              "value": {
+                "target": "https://example.org/papers/document-10",
+                "relationship_text": "supplements",
+                "subject": "This dataset"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset also supplements https://example.org/papers/document-10."
+                }
+              ],
+              "reason": "The second assertion gives the supplemental relationship and its distinct target."
+            }
+          ]
+        }
+      }
+    ],
+    "G9.3": [
+      {
+        "id": "G9.3-01-outgoing-citation",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/articles/observations-01"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "cites"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset cites https://example.org/articles/observations-01."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "cites",
+                "direction": "dataset_to_target",
+                "target": "https://example.org/articles/observations-01"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset cites https://example.org/articles/observations-01."
+                }
+              ],
+              "reason": "The statement identifies this dataset as the citing object."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-02-incoming-citation-normalized",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/articles/harbor-02"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "cites"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "The companion report (https://example.org/articles/harbor-02) cites this dataset."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "isCitedBy",
+                "direction": "dataset_to_target",
+                "target": "https://example.org/articles/harbor-02"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "The companion report (https://example.org/articles/harbor-02) cites this dataset."
+                }
+              ],
+              "reason": "The report cites the dataset, so the relation from the dataset to the report is isCitedBy."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-03-collection-membership",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/collections/atlas-03"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "is one component of"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is one component of https://example.org/collections/atlas-03."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "isPartOf",
+                "direction": "dataset_to_target",
+                "target": "https://example.org/collections/atlas-03"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is one component of https://example.org/collections/atlas-03."
+                }
+              ],
+              "reason": "The assessed dataset is the part and the identified collection is the whole."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-04-symmetric-identity",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/records/mirror-04"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "is byte-for-byte identical to"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is byte-for-byte identical to https://example.org/records/mirror-04."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "isIdenticalTo",
+                "direction": "symmetric",
+                "target": "https://example.org/records/mirror-04"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is byte-for-byte identical to https://example.org/records/mirror-04."
+                }
+              ],
+              "reason": "Byte-for-byte identity is explicitly asserted and applies symmetrically."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-05-generic-relation-fails-specificity",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/records/context-05"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "is related to"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is related to https://example.org/records/context-05."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "FAIL",
+              "value": {
+                "type": null,
+                "direction": null,
+                "target": "https://example.org/records/context-05"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is related to https://example.org/records/context-05."
+                }
+              ],
+              "reason": "The phrase asserts only a generic relationship and supplies no specific relation type."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-06-version-direction-unresolved",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/records/version-06"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "version relationship"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "A version relationship exists between this dataset and https://example.org/records/version-06. The version order is not recorded."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "UNSURE",
+              "value": {
+                "type": null,
+                "direction": null,
+                "target": "https://example.org/records/version-06"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "A version relationship exists between this dataset and https://example.org/records/version-06. The version order is not recorded."
+                }
+              ],
+              "reason": "The assertion does not identify which object is the newer version."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-07-undefined-local-predicate",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/records/partner-07"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "shadow-linked to"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset is flagged as shadow-linked to https://example.org/records/partner-07. The register does not define shadow-linked."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "UNSURE",
+              "value": {
+                "type": null,
+                "direction": null,
+                "target": "https://example.org/records/partner-07"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is flagged as shadow-linked to https://example.org/records/partner-07. The register does not define shadow-linked."
+                }
+              ],
+              "reason": "The local relationship label is undefined and cannot be mapped to a supported type."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-08-type-clear-without-supplied-target-id",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "was derived from"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset was derived from the city's baseline survey."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "isDerivedFrom",
+                "direction": "dataset_to_target",
+                "target": null
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset was derived from the city's baseline survey."
+                }
+              ],
+              "reason": "The dataset is explicitly described as derived from the survey. No identifier is supplied to copy."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-09-specific-and-generic-candidates",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/articles/atlas-09"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "supplements"
+            },
+            {
+              "key": "text:rel-2",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "https://example.org/records/misc-09"
+            },
+            {
+              "key": "text:rel-2",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "is related to"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset supplements https://example.org/articles/atlas-09. This dataset is related to https://example.org/records/misc-09."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1",
+            "text:rel-2"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "isSupplementTo",
+                "direction": "dataset_to_target",
+                "target": "https://example.org/articles/atlas-09"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset supplements https://example.org/articles/atlas-09."
+                }
+              ],
+              "reason": "The dataset explicitly supplements the first identified article."
+            },
+            {
+              "key": "text:rel-2",
+              "status": "FAIL",
+              "value": {
+                "type": null,
+                "direction": null,
+                "target": "https://example.org/records/misc-09"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset is related to https://example.org/records/misc-09."
+                }
+              ],
+              "reason": "The second link gives no specific predicate for the separately supplied target."
+            }
+          ]
+        }
+      },
+      {
+        "id": "G9.3-10-dependency-with-literal-doi",
+        "input": {
+          "fields": [
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "target",
+              "path": "/metadata/description",
+              "text": "DOI:10.99999/Golden.Calibration-10"
+            },
+            {
+              "key": "text:rel-1",
+              "binding": "relations",
+              "slot": "predicate",
+              "path": "/metadata/description",
+              "text": "requires"
+            },
+            {
+              "key": "/metadata/description",
+              "binding": "descriptions",
+              "slot": "value",
+              "path": "/metadata/description",
+              "text": "This dataset requires the calibration tables at DOI:10.99999/Golden.Calibration-10."
+            }
+          ],
+          "requiredKeys": [
+            "text:rel-1"
+          ],
+          "allowExtraKeys": false
+        },
+        "expectedOutput": {
+          "coverage": "complete",
+          "items": [
+            {
+              "key": "text:rel-1",
+              "status": "PASS",
+              "value": {
+                "type": "requires",
+                "direction": "dataset_to_target",
+                "target": "DOI:10.99999/Golden.Calibration-10"
+              },
+              "evidence": [
+                {
+                  "path": "/metadata/description",
+                  "quote": "This dataset requires the calibration tables at DOI:10.99999/Golden.Calibration-10."
+                }
+              ],
+              "reason": "The identified calibration tables are explicitly required to use the dataset."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -81,15 +81,15 @@ def mapped_fields(profile, names):
             spec = {"path": entry} if isinstance(entry, str) else entry
             path = spec["path"]
             slots = {slot: ".".join(filter(None, [path, relative])) for slot, relative in spec.get("fields", {}).items()}
-            paths = list(slots.values())
             identifiers = spec.get("identifiers", {})
             if isinstance(identifiers, dict):
-                paths.extend(".".join(filter(None, [path, relative])) for relative in identifiers.values())
+                identifier_paths = [".".join(filter(None, [path, relative])) for relative in identifiers.values()]
             else:
-                paths.extend(".".join(filter(None, [path, identifier["path"], relative]))
-                             for identifier in identifiers for relative in identifier["fields"].values())
-            paths = paths or [path]
-            field = {"binding": name, "paths": paths}
+                identifier_paths = [".".join(filter(None, [path, identifier["path"], relative]))
+                                    for identifier in identifiers for relative in identifier["fields"].values()]
+            field = {"binding": name, "paths": [*slots.values(), *identifier_paths] or [path]}
+            if identifier_paths:
+                field["identifierPaths"] = identifier_paths
             if name == "dataset_ids" and slots:
                 field["slots"] = slots
             fields.append(field)
@@ -155,9 +155,17 @@ def read_binding(source, profile, name, *, complete=True):
                                             "scheme": scheme, "schemePath": scheme_path,
                                             "malformed": malformed_id or not isinstance(owner, Mapping)})
             constants = {key: value for key, value in spec.items() if key not in {"path", "fields", "identifiers"}}
-            result.rows.append({
+            row = {
                 "key": item_key, "path": pointer, "binding": name, "values": values,
                 "paths": paths, "supplied": supplied, "constants": constants,
                 "identifiers": identifiers, "malformed": malformed,
-            })
+            }
+            if fields and not malformed:
+                missing = {slot: relative for slot, relative in fields.items() if slots[slot][1] is None}
+                if missing:
+                    row["missingFields"] = missing
+                raw_paths = {slot: native for slot, (_, native, _) in slots.items() if native is not None and paths[slot] is None}
+                if raw_paths:
+                    row["sourcePaths"] = raw_paths
+            result.rows.append(row)
     return deepcopy(result)

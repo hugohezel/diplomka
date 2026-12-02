@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 from ..utils.checks import normalize_text, plain_text
+from .finding_fields import row_fields
 from .identifier_validation import validate_identifier
 from .identifiers import normalize_identifier
 from .model import outcome
@@ -56,6 +57,12 @@ def relations_present(op, artifacts):
     self_keys = {item["key"] for item in self_matches if item["status"] == "PASS"}
     rows = [row for row in rows if row["key"] not in self_keys]
     results = [item for item in results if item.get("key") not in self_keys]
+    compared_keys = {item["key"] for item in self_matches}
+    id_rows = by_key(artifacts.get("dataset_ids", {}).get("rows", []))
+    compared_ids = [field for own in own_ids for field in row_fields(id_rows[own["key"]], ("value", "scheme"))]
+    for item in results:
+        if item.get("key") in compared_keys:
+            item["contextFields"] = compared_ids
     artifact = {"rows": rows, "complete": selected.complete and text_complete and extraction_complete,
                 "text": text, "message": "All structured and grounded prose candidates, including incomplete pairs."}
     artifacts["relations"] = artifact

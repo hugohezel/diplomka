@@ -1,11 +1,29 @@
 """Shared JSON requests to repository and aggregator APIs."""
 
 import json
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from ..utils.references import USER_AGENT
+
+
+def retry_after_seconds(value: str | None) -> float:
+    """Read a Retry-After delay or HTTP date. Missing or invalid values add no delay."""
+    value = (value or "").strip()
+    if not value:
+        return 0
+    if value.isascii() and value.isdecimal():
+        return float(value)
+    try:
+        deadline = parsedate_to_datetime(value)
+        if deadline.tzinfo is None:
+            deadline = deadline.replace(tzinfo=timezone.utc)
+        return max(0, (deadline - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, OverflowError):
+        return 0
 
 
 def fetch_json(

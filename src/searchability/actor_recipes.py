@@ -1,6 +1,7 @@
 """Actor names, roles, identifier compatibility and institutional origin."""
 
 from ..utils.checks import normalize_text, plain_text
+from .finding_fields import row_fields
 from .model import outcome
 from .recipe_helpers import by_key, combine, derived_row, has_text, missing, text_inputs
 from .normalization import canonical_code
@@ -94,7 +95,8 @@ def actor_identifiers(op, artifacts):
     rows = op.normalize(rows, "identifier")
     valid = by_key(op.validate(rows, "identifier"))
     linked = by_key(op.compare([{"key": row["key"], "linked": bool(owners[row["key"]] in actors and plain_text(actors[owners[row["key"]]]["values"].get("name"))),
-                                 "evidence": {"actor": owners[row["key"]], "identifier": row["key"]}} for row in rows], "linked"))
+                                 "evidence": {"actor": owners[row["key"]], "identifier": row["key"]},
+                                 "contextFields": row_fields(actors[owners[row["key"]]], ("name",))} for row in rows], "linked"))
     entries = by_key(op.lookup([{"key": key, "kind": "actor", "namespace": value["namespace"], "value": value["canonical"]}
                                for key, value in valid.items() if value["status"] == "PASS" and linked[key]["status"] == "PASS"]))
     pairs = []
@@ -132,10 +134,12 @@ def institutional_origin(op, artifacts):
                 path = paths[index] if isinstance(paths, list) and index < len(paths) else paths
                 rows.append(derived_row(key, {"name": name}, paths={"name": path}, binding="institutions"))
                 production_role = any(role in eligible and role != "Publisher" for role in roles)
-                links.append({"key": key, "linked": production_role if roles else None, "evidence": {"actor": actor["key"], "roles": roles, "affiliation": path}})
+                links.append({"key": key, "linked": production_role if roles else None, "evidence": {"actor": actor["key"], "roles": roles, "affiliation": path},
+                              "contextFields": row_fields(actor, ("name", "role"))})
         actor_type = actor["values"].get("type", actor["constants"].get("type"))
         if actor_type == "organization" and any(role in {"Creator", "Producer", "Publisher"} for role in roles):
-            rows.append(derived_row(actor["key"], {"name": actor["values"].get("name")}, paths={"name": actor["paths"].get("name")}))
+            rows.append(derived_row(actor["key"], {"name": actor["values"].get("name")},
+                                    paths={"name": actor["paths"].get("name")}, binding="actors"))
             links.append({"key": actor["key"], "linked": True, "evidence": actor["paths"]})
     rows = op.normalize(rows, slots=["name"])
     names = by_key(op.validate(rows, "text", slot="name"))

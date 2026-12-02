@@ -137,7 +137,7 @@ def _validation_facts(check_id, item):
 
 def _facts(check_id, part):
     if "reason" in part:
-        return [_fact("Finding", part["reason"])]
+        return [_fact("LLM reasoning", part["reason"])]
     if "rule" in part:
         return _validation_facts(check_id, part)
     if "comparison" in part:
@@ -195,9 +195,7 @@ def _value_and_path(item, parts, row, quotes):
     return "", quotes[0]["path"] if quotes else row_path
 
 
-def item_findings(check_id, items, steps):
-    rows = {row["key"]: row for step in steps if step["operation"] == "READ" and isinstance(step["output"], dict)
-            for row in step["output"].get("rows", [])}
+def item_findings(check_id, items, inputs):
     findings = []
     for item in items:
         if not isinstance(item, dict):
@@ -210,7 +208,7 @@ def item_findings(check_id, items, steps):
                 for proof in part["evidence"]:
                     if proof not in quotes:
                         quotes.append(proof)
-        value, path = _value_and_path(item, parts, rows.get(item.get("key"), {}), quotes)
+        value, path = _value_and_path(item, parts, inputs.rows.get(item.get("key"), {}), quotes)
         if len(value) > 220 and not any(part.get("rule") == "identifier" for part in parts):
             value = value[:219] + "…"
         facts = []
@@ -218,7 +216,8 @@ def item_findings(check_id, items, steps):
             for fact in _facts(check_id, part):
                 if fact not in facts:
                     facts.append(fact)
-        finding = {"status": item["status"], "value": value, "facts": facts}
+        finding = {"status": item["status"], "value": value, "facts": facts,
+                   "fields": inputs.for_item(item, parts, quotes)}
         if isinstance(path, str) and (not path or path.startswith("/")):
             finding["path"] = path
         if quotes:

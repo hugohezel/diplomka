@@ -85,16 +85,6 @@ def any_pass_status(statuses: Iterable[str]) -> str:
     return "FAIL"
 
 
-def all_pass_status(statuses: Iterable[str]) -> str:
-    """Every item must pass; a known failure takes precedence over uncertainty."""
-    statuses = set(statuses)
-    if "FAIL" in statuses:
-        return "FAIL"
-    if statuses == {"PASS"}:
-        return "PASS"
-    return "UNSURE"
-
-
 def read_field(source: Any, path: str | None) -> Any:
     """Read a dotted field path; [] projects a field from every list item.
 

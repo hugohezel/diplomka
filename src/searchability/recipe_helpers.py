@@ -44,6 +44,7 @@ def scalar_rows(rows, source_slot, *, namespace=None):
         row = deepcopy(original)
         row["values"] = {"value": original["values"].get(source_slot), "scheme": original["values"].get("scheme")}
         row["paths"] = {"value": original["paths"].get(source_slot), "scheme": original["paths"].get("scheme")}
+        row["sourceSlots"] = {"value": source_slot}
         if namespace:
             row["constants"]["namespace"] = namespace
         result.append(row)

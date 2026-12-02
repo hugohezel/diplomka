@@ -84,7 +84,7 @@
       "bindings": [
         "dataset_ids"
       ],
-      "passRule": "Pass if at least one ID has a known namespace and valid syntax. Other invalid IDs remain reported but do not negate that pass. An unexplained numeric value does not establish a namespace.",
+      "passRule": "This check passes if at least one dataset identifier has a recognised namespace, valid syntax and any required check digit. It fails if the complete list is empty or every identifier is invalid. A bare number needs a known namespace. If no identifier passes and the list is incomplete or a declared namespace has no supported validator, the result is UNSURE.",
       "searchabilityBenefit": "Exact lookup and record disambiguation.",
       "fujiCounterparts": [
         "FsF-F1-01MD"
@@ -123,7 +123,7 @@
       "bindings": [
         "dataset_ids"
       ],
-      "passRule": "Pass for exact identity or an authoritative same-level alias. Fail for established different objects/versions. Missing input or unresolved level/alias evidence yields UNSURE.",
+      "passRule": "This check passes if any record identifier matches the input at the same dataset or version level, either after normalisation or through a documented alias. It fails if a complete comparison rules out every candidate or the record supplies no identifiers. A missing input, unresolved namespace or version level, or incomplete comparison gives UNSURE when no match can be confirmed.",
       "searchabilityBenefit": "Retrieval of the intended dataset/version.",
       "fujiCounterparts": [
         "FsF-F1-02MD"
@@ -164,7 +164,7 @@
       "bindings": [
         "titles"
       ],
-      "passRule": "Pass for at least one nonblank title outside the whole-title placeholder set. A meaningful title containing the word “data” remains eligible.",
+      "passRule": "This check passes if at least one title contains text beyond a whole-title placeholder such as “Untitled” or “Dataset”. It fails if the complete title list is empty or contains only blanks, placeholders or malformed entries. If the title fields are incomplete and no usable title is found, the result is UNSURE.",
       "searchabilityBenefit": "Title search and recognition in results.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -201,7 +201,7 @@
       "bindings": [
         "titles"
       ],
-      "passRule": "At least one supported detail passes; none in adequately assessed titles fails.",
+      "passRule": "This check passes if the LLM quotes a title phrase that identifies the subject, data form, scale, place, time or origin of the data. It fails if a complete title list is empty or a complete review finds no such detail. If incomplete title fields, an unavailable LLM or an invalid response or quotation prevents a decision, the result is UNSURE.",
       "searchabilityBenefit": "Distinguishing datasets while scanning titles.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -249,7 +249,7 @@
       "bindings": [
         "descriptions"
       ],
-      "passRule": "Pass if one passage, or several together, identifies actual data content. Adequately assessed context without such information fails.",
+      "passRule": "This check passes if the LLM can quote one or more description passages that identify what the dataset contains. It fails if descriptions are absent from a complete record or a complete review finds only project aims, article summaries or other text that never identifies the data. Incomplete fields, an unavailable LLM or an unverifiable response give UNSURE when no passage establishes the content.",
       "searchabilityBenefit": "Concepts and phrases for natural-language queries.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -298,7 +298,7 @@
         "titles",
         "descriptions"
       ],
-      "passRule": "Pass if descriptions add at least one data-content fact beyond all titles. Repetition, paraphrase or translation alone fails. A missing comparison title yields UNSURE.",
+      "passRule": "This check passes if the LLM can quote a fact about the data from a description and show that none of the titles conveys it. With a title available, it fails if descriptions are absent or a complete comparison finds no new fact. Paraphrasing or translating a title adds no fact. The result is UNSURE if there is no comparison title, or if incomplete metadata, an unavailable LLM or an invalid response prevents a decision.",
       "searchabilityBenefit": "Matches more specific queries than the title supports.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -350,7 +350,7 @@
       "bindings": [
         "terms"
       ],
-      "passRule": "At least one nonblank free term, controlled label or documented indexable code passes. Vocabulary correctness is evaluated separately in G4.3.",
+      "passRule": "This check passes if at least one mapped field contains a nonblank keyword, subject label or searchable subject code. It fails if a complete record supplies none. If the subject fields are unmapped or incomplete and no usable term is found, the result is UNSURE.",
       "searchabilityBenefit": "Keyword matches and subject facets.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -389,7 +389,7 @@
         "titles",
         "descriptions"
       ],
-      "passRule": "Pass if every nonblank term is assessable in context and no clear topical mismatch is evidenced. Any clear mismatch fails; insufficient context or an unresolved assessment yields UNSURE. No terms fails. A term need not be explicitly mentioned in the context.",
+      "passRule": "This check passes if the LLM can assess every nonblank subject term against a title or description and finds no clear topical mismatch. A term may be relevant without appearing verbatim. One evidenced mismatch fails the check, as does a complete record with no terms. If no mismatch is confirmed, missing context, incomplete coverage, an unavailable LLM or an invalid assessment gives UNSURE.",
       "searchabilityBenefit": "Fewer irrelevant hits from misleading subject terms.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -437,7 +437,7 @@
       "bindings": [
         "controlled_subjects"
       ],
-      "passRule": "Every declared controlled entry needs an existing concept and a matching label. A missing ID/label or proven mismatch fails. Unsupported vocabulary, unavailable lookup or insufficient language evidence yields UNSURE.",
+      "passRule": "This check passes if every declared controlled subject has a valid identifier for an existing concept and matches a preferred or alternative label in the applicable language. One missing or invalid identifier, missing label, absent concept or confirmed label mismatch fails the check. If no failure is confirmed, an incomplete list or inconclusive vocabulary or language lookup gives UNSURE. A complete record with no controlled subjects is NOT_APPLICABLE.",
       "searchabilityBenefit": "Concept grouping, synonyms and query expansion.",
       "fujiCounterparts": [
         "FsF-I2-01M"
@@ -478,7 +478,7 @@
         "descriptions",
         "data_types"
       ],
-      "passRule": "One concrete scientific kind passes. Generic resource type alone fails; representation is evaluated separately in G5.2.",
+      "passRule": "This check passes if the LLM quotes a title, description or data-type field that identifies a specific scientific kind of data, such as simulation trajectories. It fails if a complete review finds no identifiable kind, including when the record says only “dataset”. If incomplete fields, an unavailable LLM or an invalid response prevents a decision, the result is UNSURE.",
       "searchabilityBenefit": "Searches for particular kinds of scientific evidence.",
       "fujiCounterparts": [
         "FsF-R1-01M"
@@ -528,7 +528,7 @@
         "descriptions",
         "representations"
       ],
-      "passRule": "At least one supported analytical structure passes. The filename results.csv alone fails.",
+      "passRule": "This check passes if the LLM quotes a title, description or representation field that identifies how the data are structured for analysis, such as a table, image or time series. It fails if a complete assessment finds no such structure. A filename extension or archive type alone is insufficient. If incomplete fields, an unavailable LLM or an unverifiable response prevents a decision, the result is UNSURE.",
       "searchabilityBenefit": "Selection for a particular analysis or data structure.",
       "fujiCounterparts": [
         "FsF-R1-01M"
@@ -578,7 +578,7 @@
       "bindings": [
         "files"
       ],
-      "passRule": "Pass only for a complete inventory with at least one data file and usable format evidence for every data file. A known formatless file fails; an otherwise satisfactory incomplete inventory yields UNSURE.",
+      "passRule": "This check passes if the inventory is complete, contains at least one data file and identifies every data file’s format through a declaration, media type or recognised filename extension. One malformed file entry or data file with no format evidence fails the check, as does a complete inventory with no data files. An unfamiliar format declaration that cannot be verified, or an incomplete inventory, gives UNSURE if no file has failed.",
       "searchabilityBenefit": "File-format filters for compatible tools.",
       "fujiCounterparts": [
         "FsF-R1-01M"
@@ -618,7 +618,7 @@
       "bindings": [
         "actors"
       ],
-      "passRule": "Any nonblank creator, contributor or publisher name passes. IDs without names do not satisfy this check.",
+      "passRule": "This check passes if the record names at least one creator, contributor or publisher, including through separate given and family names. It fails if the complete list is empty or contains only entries without a usable name, even when they have identifiers. If the list is incomplete and no name is found, the result is UNSURE.",
       "searchabilityBenefit": "Discovery by researcher, team or publisher.",
       "fujiCounterparts": [
         "FsF-F2-01M",
@@ -659,7 +659,7 @@
         "actors",
         "descriptions"
       ],
-      "passRule": "Every actor needs an evidenced role at the schema-required granularity. An actor with no role evidence fails; ambiguous free text or an unsupported documented role yields UNSURE. A generic container role cannot bypass a required subtype.",
+      "passRule": "This check passes if every listed person or organisation has a role at the specificity the repository requires. Evidence can come from a role field, its documented meaning or an LLM quotation linking the actor to a role. One malformed entry or a confirmed missing or insufficient role fails the check. If no failure is confirmed, an ambiguous role, an incomplete list or an unavailable or invalid LLM assessment gives UNSURE. A complete record with no listed actors is NOT_APPLICABLE.",
       "searchabilityBenefit": "Searches and facets by actor role.",
       "fujiCounterparts": [
         "FsF-R1.2-01M"
@@ -709,7 +709,7 @@
       "bindings": [
         "actors"
       ],
-      "passRule": "Every supplied actor ID must have valid syntax, exist in its registry, remain linked to its owning actor and have compatible identity evidence. Confirmed violations fail; unavailable registries or ambiguous identity evidence yield UNSURE. No supplied IDs is NOT_APPLICABLE.",
+      "passRule": "This check passes if every supplied actor identifier is valid, belongs to a named person or organisation and has a registry entry with a matching name or alias. One malformed identifier, unnamed owner or registry-confirmed absence fails the check. If no failure is confirmed, an incomplete list, unavailable registry or inconclusive name match gives UNSURE. A complete record with no actor identifiers is NOT_APPLICABLE.",
       "searchabilityBenefit": "Namesake disambiguation and grouping across name variants.",
       "fujiCounterparts": [],
       "duplicateOf": [],
@@ -748,7 +748,7 @@
         "actors",
         "institutions"
       ],
-      "passRule": "One evidenced institutional origin link passes. A help-desk organization, host address or unrelated contributor affiliation alone fails.",
+      "passRule": "This check passes if a named institution is credited as creator, producer or publisher, or appears as the affiliation of someone with a qualifying production role. It fails if a complete record contains no qualifying link, for example if it names only a help desk. Without a confirmed link, an unclear role or incomplete institutional or actor fields give UNSURE.",
       "searchabilityBenefit": "Retrieval by the institution producing or publishing the data.",
       "fujiCounterparts": [
         "FsF-F2-01M",
@@ -790,7 +790,7 @@
       "bindings": [
         "dates"
       ],
-      "passRule": "At least one valid publication/update date passes. Do not impose an additional recency threshold or substitute collection time.",
+      "passRule": "This check passes if at least one publication or update date is calendar-valid in the format declared by the repository. It fails if a complete record has no such date, including when it gives only collection dates. If no date passes and the relevant fields are incomplete or the date format is unsupported, the result is UNSURE.",
       "searchabilityBenefit": "Publication/update filters.",
       "fujiCounterparts": [
         "FsF-F2-01M",
@@ -830,7 +830,7 @@
         "descriptions",
         "entities"
       ],
-      "passRule": "One identifiable studied entity passes; a topic such as Energy research alone fails.",
+      "passRule": "This check passes if the LLM quotes a title, description or entity field naming an object, class or population actually studied. It fails if a complete review finds none, including when the record gives only a broad research topic. If incomplete fields, an unavailable LLM or an invalid response or quotation prevents a decision, the result is UNSURE.",
       "searchabilityBenefit": "Discovery by studied object or population.",
       "fujiCounterparts": [],
       "duplicateOf": [],
@@ -875,9 +875,10 @@
       },
       "type": "DET",
       "bindings": [
-        "variables"
+        "variables",
+        "entities"
       ],
-      "passRule": "One populated, interpretable variable descriptor linked to an entity passes. An unexplained v1 or a descriptor without a link fails. An unresolved mapping/definition source yields UNSURE; do not replace the check with description mining.",
+      "passRule": "This check passes if at least one structured variable has an interpretable name, label or documented definition and a link to the object or population it describes. It fails if the complete fields contain no qualifying variable, for example when the only variable is an unexplained “v1” or has no entity link. Incomplete variable fields or an entity reference that cannot be checked against incomplete metadata give UNSURE when no variable passes.",
       "searchabilityBenefit": "Queries for a specific property of a studied entity.",
       "fujiCounterparts": [
         "FsF-R1-01M"
@@ -916,7 +917,7 @@
         "spatial",
         "descriptions"
       ],
-      "passRule": "Pass if at least one valid place or geometry is explicitly linked to data collection or the represented area. Use structured evidence first, then descriptive text if needed. Missing coverage fails; unresolved CRS, parser or scope yields UNSURE when no positive witness exists.",
+      "passRule": "This check passes if a named place, valid coordinates or a valid geometry identify where the data were collected or the area they represent. The checker tries structured coverage first, then asks the LLM to find coverage in descriptions if needed. It fails if a complete assessment finds no valid dataset location. With no confirmed location, an unsupported coordinate system or geometry, incomplete fields or an unavailable or invalid LLM assessment gives UNSURE.",
       "searchabilityBenefit": "Place queries, geographic filters and map search.",
       "fujiCounterparts": [],
       "duplicateOf": [],
@@ -972,7 +973,7 @@
         "temporal",
         "descriptions"
       ],
-      "passRule": "Pass if at least one valid point or interval identifies when observations or the represented phenomenon occurred. Use structured evidence first, then descriptive text if needed. Publication/update dates alone fail; an uninterpretable time expression yields UNSURE when no positive witness exists.",
+      "passRule": "This check passes if a valid date or interval identifies when observations or the represented events took place. The checker tries structured coverage first, then asks the LLM to find dates in descriptions if needed. It fails if a complete assessment finds no valid observation time, even when a publication date is present. Without a confirmed date or interval, an unsupported date format, incomparable bounds, incomplete metadata or an unavailable or invalid LLM assessment gives UNSURE.",
       "searchabilityBenefit": "Discovery by the period represented in the data.",
       "fujiCounterparts": [],
       "duplicateOf": [],
@@ -1030,7 +1031,7 @@
         "production_text",
         "descriptions"
       ],
-      "passRule": "At least one production item is required, and every identified item needs both role and scope. Known missing links fail; ambiguous links or an incomplete semantic scan yield UNSURE.",
+      "passRule": "This check passes if at least one production method, process or instrument is identified and every identified item has a supported role and an explicit link to the data it affected. The checker examines structured entries and uses the LLM to review descriptions and production text. One item with a confirmed missing name, role or scope fails the check, as does a complete review that finds no items. If no failure is confirmed, ambiguous links, incomplete coverage or an unavailable or invalid LLM assessment give UNSURE.",
       "searchabilityBenefit": "Queries combining data with production methods or instruments.",
       "fujiCounterparts": [
         "FsF-R1.2-01M"
@@ -1089,9 +1090,10 @@
       "type": "BOTH",
       "bindings": [
         "relations",
-        "descriptions"
+        "descriptions",
+        "dataset_ids"
       ],
-      "passRule": "One explicit relationship with a specific target ID/URI passes. Incomplete additional entries do not negate it. Bare targets alone fail; precise relation typing/direction is evaluated in G9.3.",
+      "passRule": "This check passes if a structured relationship or an LLM quotation from a description connects the dataset to another object with a specific target identifier or URI. It fails if a complete review finds no such pair, including when it finds only bare identifiers or references to the dataset itself. If no relationship is confirmed, incomplete fields or an unavailable or invalid LLM extraction give UNSURE.",
       "searchabilityBenefit": "Discovery through related publications, studies or datasets.",
       "fujiCounterparts": [
         "FsF-I3-01M"
@@ -1150,7 +1152,7 @@
         "relations",
         "descriptions"
       ],
-      "passRule": "Every supplied target must have valid recognized syntax and a compatible supplied scheme. A known mismatch or malformed ID fails; a required documented scheme awaiting support yields UNSURE.",
+      "passRule": "This check passes if every target identifier supplied in the relationships from G9.1 has valid syntax and agrees with any declared scheme. One malformed identifier or conflicting scheme fails the check. If no failure is confirmed, an unsupported declared scheme or an incomplete target list gives UNSURE. A complete list with no supplied target identifiers is NOT_APPLICABLE.",
       "searchabilityBenefit": "Correct lookup keys and resolver selection.",
       "fujiCounterparts": [
         "FsF-I3-01M"
@@ -1189,7 +1191,7 @@
         "relations",
         "descriptions"
       ],
-      "passRule": "Every declared relationship needs a specific supported type and an evidenced direction from the dataset perspective, or a symmetric type. Missing/generic types or proven reversed interpretations fail; undefined meanings or ambiguous direction yield UNSURE. Target syntax is checked separately.",
+      "passRule": "This check passes if every declared relationship has a specific supported type and either a clear direction from the dataset’s perspective or a symmetric type. The LLM interprets relationships stated in prose. One malformed declaration, missing or generic type, or confirmed incorrect direction fails the check. If no failure is confirmed, an undefined type, ambiguous direction, incomplete list or unavailable or invalid LLM assessment gives UNSURE. A complete record with no declared relationships is NOT_APPLICABLE.",
       "searchabilityBenefit": "Distinguishing sources, derived products, parts and versions while traversing links.",
       "fujiCounterparts": [
         "FsF-I3-01M"
@@ -1239,7 +1241,7 @@
         "relations",
         "descriptions"
       ],
-      "passRule": "Every supplied target with a known resolution mechanism must reach a target-specific destination, and at least one eligible target is needed for PASS. Confirmed absence fails; temporary errors or unresolved resolver support yield UNSURE. A fully known set with no eligible targets is NOT_APPLICABLE.",
+      "passRule": "This check passes if at least one target has a supported resolver and every eligible identifier is valid and reaches a page or resource specific to that target. One invalid eligible identifier or confirmed missing target fails the check. If no failure is confirmed, an unknown resolver, temporary service error, generic landing page or incomplete list gives UNSURE. A complete list with no eligible targets is NOT_APPLICABLE.",
       "searchabilityBenefit": "Usable navigation to related research objects.",
       "fujiCounterparts": [
         "FsF-I3-01M"

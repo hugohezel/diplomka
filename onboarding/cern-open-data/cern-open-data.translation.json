@@ -68,12 +68,7 @@
       "metadata.collision_information.type",
       "metadata.collision_information.energy",
       "metadata.run_period[]",
-      {
-        "path": "metadata.run_numbers[]",
-        "fields": {
-          "code": ""
-        }
-      },
+      "metadata.run_numbers[]",
       "metadata.magnet_polarity",
       "metadata.stripping.stream",
       "metadata.stripping.version"

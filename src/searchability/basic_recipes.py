@@ -1,6 +1,9 @@
 """Fixed recipes for identity, titles, descriptions, subjects and files."""
 
+from collections import defaultdict
+
 from ..utils.checks import normalize_text, plain_text
+from .finding_fields import row_fields
 from .model import outcome
 from .recipe_helpers import by_key, combine, missing, nonblank, scalar_rows, semantic_any, text_inputs, has_text
 
@@ -30,7 +33,7 @@ def identity_matches(op, artifacts):
         for row, identifier in zip(rows, identifiers)
     ], "same_object")
     if not any(item["status"] == "PASS" for item in comparisons) and op.registry.get("identityAliases"):
-        aliases = op.lookup([{"kind": "identity", "left": expected, "right": identifier, "level": op.context.requested_level,
+        aliases = op.lookup([{"kind": "identity", "key": row["key"], "left": expected, "right": identifier, "level": op.context.requested_level,
                              "rightLevel": row["values"].get("level", row["constants"].get("level", "object"))}
                             for row, identifier in zip(rows, identifiers)])
         comparisons.extend(aliases)
@@ -62,12 +65,19 @@ def added_content(op, artifacts):
     descriptions, descriptions_complete = text_inputs(op, ["descriptions"])
     descriptions = nonblank(descriptions)
     copies = op.compare([
-        {"key": desc["key"], "left": normalize_text(desc["values"]["value"]), "right": normalize_text(title["values"]["value"])}
+        {"key": desc["key"], "titleKey": title["key"],
+         "left": normalize_text(desc["values"]["value"]), "right": normalize_text(title["values"]["value"])}
         for desc in descriptions for title in titles
     ], "equal")
-    copied_keys = {item["key"] for item in copies if item["status"] == "PASS"}
-    copied = [outcome("FAIL", "The description repeats a title.", key=row["key"]) for row in descriptions if row["key"] in copied_keys]
-    remaining = [row for row in descriptions if row["key"] not in copied_keys]
+    title_rows = by_key(titles)
+    matching_titles = defaultdict(list)
+    for comparison in copies:
+        if comparison["status"] == "PASS":
+            title_row = title_rows[comparison["input"]["titleKey"]]
+            matching_titles[comparison["key"]].extend(row_fields(title_row, ("value",)))
+    copied = [outcome("FAIL", "The description repeats a title.", key=row["key"], contextFields=matching_titles[row["key"]])
+              for row in descriptions if row["key"] in matching_titles]
+    remaining = [row for row in descriptions if row["key"] not in matching_titles]
     if not remaining:
         op.skip("LLM", "No description remains after excluding exact whole-title copies.")
         return op.reduce(copied, quantifier="ANY", complete=descriptions_complete)
@@ -91,7 +101,9 @@ def topical_mismatch(op, artifacts):
     context, context_complete = text_inputs(op, ["titles", "descriptions"])
     if not has_text(context):
         op.skip("LLM", "The topic cannot be assessed without title/description context.")
-        return op.reduce([outcome("UNSURE", "There is no title or description to compare with this term.", key=row["key"]) for row in term_rows])
+        context_fields = [field for row in context for field in row_fields(row)] or [{"binding": "titles"}, {"binding": "descriptions"}]
+        return op.reduce([outcome("UNSURE", "There is no title or description to compare with this term.",
+                                  key=row["key"], contextFields=context_fields) for row in term_rows])
     findings = op.semantic([*term_rows, *context], required={row["key"]: row["values"]["value"] for row in term_rows})
     return op.reduce(findings["items"], complete=complete and context_complete and findings["complete"])
 
@@ -177,15 +189,17 @@ def variables(op, artifacts):
     if any(row["values"].get("entity_ref") for row in rows):
         entities = op.read("entities")
         entity_rows, entity_complete = entities.rows, entities.complete
-    entity_keys = {str(row["values"].get("id", row["values"].get("value"))) for row in entity_rows}
+    entities_by_id = {str(row["values"].get("id", row["values"].get("value"))): row for row in entity_rows}
     links = []
     for row in rows:
         direct = plain_text(row["values"].get("entity"))
         reference = row["values"].get("entity_ref")
         scope = row["constants"].get("scope")
-        linked = bool(direct or (scope and scope != "dataset") or (reference is not None and str(reference) in entity_keys))
-        if reference is not None and str(reference) not in entity_keys and not entity_complete:
+        entity = entities_by_id.get(str(reference)) if reference is not None else None
+        linked = bool(direct or (scope and scope != "dataset") or entity)
+        if reference is not None and entity is None and not entity_complete:
             linked = None
-        links.append({"key": row["key"], "linked": linked, "evidence": row.get("paths", {})})
+        links.append({"key": row["key"], "linked": linked, "evidence": row.get("paths", {}),
+                      "contextFields": row_fields(entity, ("id", "value")) if entity else []})
     compared = by_key(op.compare(links, "linked"))
     return op.reduce([combine(row["key"], labels[row["key"]], compared[row["key"]]) for row in rows], quantifier="ANY", complete=selected.complete)

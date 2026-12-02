@@ -250,6 +250,31 @@
       "pattern": "[0-9]+",
       "integer": true
     },
+    "mdposit_project": {
+      "pattern": "MD-[A-Z0-9]{6}",
+      "uppercase": true,
+      "detect_bare": true,
+      "prefix_pattern": "https?://mdposit\\.mddbr\\.eu/api/rest/(?:v1|v2|current)/projects/(MD-[A-Z0-9]{6})/?",
+      "resolver": "https://mdposit.mddbr.eu/api/rest/v2/projects/{value}"
+    },
+    "mongodb_object_id": {
+      "pattern": "[0-9a-f]{24}",
+      "casefold": true
+    },
+    "pdb": {
+      "pattern": "(?:[1-9][a-z0-9]{3}|pdb_[a-z0-9]{8})",
+      "casefold": true,
+      "resolver": "https://data.rcsb.org/rest/v1/core/entry/{value}"
+    },
+    "uniprot": {
+      "pattern": "(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})",
+      "uppercase": true,
+      "resolver": "https://rest.uniprot.org/uniprotkb/{value}"
+    },
+    "inchikey": {
+      "pattern": "[A-Z]{14}-[A-Z]{8}[SN][A-Z]-[A-Z]",
+      "uppercase": true
+    },
     "chebi": {
       "pattern": "CHEBI_[1-9][0-9]*",
       "uppercase": true,

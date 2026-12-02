@@ -31,7 +31,7 @@ RECIPES = {
 
 def _public_definition(definition, profile):
     public = {"testId": definition["id"], "group": definition["group"], "label": definition["title"],
-              "question": definition["display"]["question"],
+              "question": definition["display"]["question"], "bindings": definition["bindings"],
               "decisionMethod": definition["type"], "passRule": definition["passRule"],
               "searchabilityBenefit": definition["searchabilityBenefit"],
               "duplicateOf": deepcopy(definition["duplicateOf"]),
@@ -73,7 +73,7 @@ def evaluate_translation(source, profile, *, context=None, lookup=None, semantic
             **_public_definition(definition, profile), **result,
             "groupLabel": groups[definition["group"]], "steps": op.steps,
             "profile": "public_repository_api", "ruleVersion": fixed["version"], "registryVersion": registry["version"],
-            "requiredForGroup": True, "applicable": result["status"] != "NOT_APPLICABLE",
+            "applicable": result["status"] != "NOT_APPLICABLE",
             "applicabilityReason": "No applicable supplied items." if result["status"] == "NOT_APPLICABLE" else "Fixed searchability criterion.",
             "sourceRepresentation": {"kind": "public_repository_api", "schema": profile["repository"], "url": context.source_url, "complete": context.complete},
             "evaluatedAt": context.evaluated_at,

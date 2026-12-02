@@ -1,5 +1,6 @@
 """Describe the overall verdict and preserve the findings behind it."""
 
+from .finding_fields import FindingFields
 from .findings import item_findings
 
 
@@ -25,7 +26,8 @@ def _incomplete_reason(steps):
 
 def explain_result(definition, status, items, quantifier, steps):
     wording = definition["display"]
-    findings = item_findings(definition["id"], items, steps)
+    inputs = FindingFields(definition, steps)
+    findings = item_findings(definition["id"], items, inputs)
     matching = next((finding for finding in findings if finding["status"] == status), {})
     sole_item = items[0] if len(items) == 1 and isinstance(items[0], dict) else {}
     example = next((proof["quote"] for proof in matching.get("quotes", [])), matching.get("value"))
@@ -53,6 +55,8 @@ def explain_result(definition, status, items, quantifier, steps):
     else:
         summary = wording["passed" if status == "PASS" else "failed"]
     result = {"summary": summary, "items": findings}
+    if not findings:
+        result["fields"] = inputs.for_empty_result()
     if example:
         result["example"] = example
     return result

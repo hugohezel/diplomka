@@ -14,6 +14,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import server
+from src.adapters import cern_open_data_adapter, mdposit_adapter
 from src.adapters import mast_adapter, metabolights_adapter, opencontext_adapter, openml_adapter, zenodo_adapter
 from src.clients import llm_client, repository_client
 from src.searchability.lookups import LookupService
@@ -110,6 +111,41 @@ class ExplanationTests(unittest.TestCase):
     def evaluate(self, record, semantic=semantic_response):
         with offline_services(semantic):
             return {check["testId"]: check for check in zenodo_adapter.evaluate(record, reference="Zenodo:123")}
+
+    def test_cern_run_numbers_count_as_searchable_subject_terms(self):
+        record = {"id": "6004", "metadata": {"type": {"primary": "Dataset"}, "run_numbers": ["193834", "193835"]}}
+        with offline_services(), patch.object(cern_open_data_adapter, "fetch_json", return_value=record):
+            checks = server.evaluate_reference("6004", "cern-open-data")["checks"]["recordLevel"]
+
+        result = next(check for check in checks if check["testId"] == "G4.1")
+        items = result["explanation"]["items"]
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual([(item["value"], item["path"], item["status"]) for item in items],
+                         [("193834", "/metadata/run_numbers/0", "PASS"), ("193835", "/metadata/run_numbers/1", "PASS")])
+
+    def test_mdposit_g8_1_treats_force_field_and_water_model_as_settings(self):
+        def incomplete_review(task, fields, **kwargs):
+            return {"coverage": "unsure", "items": []}
+
+        methods = {"METHOD": "Classical MD", "PROGRAM": "Amber"}
+        for production, description, expected in (
+            (methods, None, "PASS"),
+            ({}, None, "FAIL"),
+            (methods, "Part of the trajectory may have been smoothed.", "UNSURE"),
+        ):
+            metadata = {**production, "FF": ["ParmBSC1"], "WAT": "OPC", "DESCRIPTION": description}
+            record = {"accession": "MD-A003OP", "metadata": metadata}
+            with self.subTest(metadata=metadata), offline_services(incomplete_review), patch.object(
+                mdposit_adapter, "fetch_json", return_value=record
+            ):
+                checks = server.evaluate_reference(record["accession"], "mdposit")["checks"]["recordLevel"]
+                result = next(check for check in checks if check["testId"] == "G8.1")
+                self.assertEqual(result["status"], expected)
+                self.assertCountEqual([item["value"] for item in result["explanation"]["items"]], production.values())
+                review = next(step for step in result["steps"] if step["operation"] == "LLM")
+                self.assertEqual(review["executed"], bool(description))
+                if description:
+                    self.assertEqual([field["path"] for field in review["input"]["fields"]], ["/metadata/DESCRIPTION"])
 
     def test_selects_the_passing_identifier_and_the_failing_file(self):
         checks = self.evaluate({"id": "bad", "doi": "10.5281/zenodo.123",

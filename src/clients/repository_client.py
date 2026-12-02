@@ -8,7 +8,6 @@ from typing import Any
 from ..utils.aggregator_checks import evaluate_aggregators
 from ..utils.checks import CheckResult
 from ..utils.references import extract_doi
-from ..utils.translation_summary import summarize_translation_checks
 from .http_client import fetch_json
 
 
@@ -18,6 +17,7 @@ def _summarize_checks(
     all_checks = sections["recordLevel"] + sections["aggregators"]
     statuses = Counter(check["status"] for check in all_checks)
     return {
+        "profile": "public_repository_api",
         "total": len(all_checks),
         "passed": statuses["PASS"],
         "failed": statuses["FAIL"],
@@ -25,7 +25,6 @@ def _summarize_checks(
         "warnings": statuses["WARNING"],
         "unsure": statuses["UNSURE"],
         "notApplicable": statuses["NOT_APPLICABLE"],
-        **summarize_translation_checks(sections["recordLevel"]),
     }
 
 

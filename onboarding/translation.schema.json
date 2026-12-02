@@ -927,7 +927,12 @@
                   "fos",
                   "opencontext_record",
                   "mast_observation",
-                  "metabolights_study"
+                  "metabolights_study",
+                  "mdposit_project",
+                  "mongodb_object_id",
+                  "pdb",
+                  "uniprot",
+                  "inchikey"
                 ]
               },
               "additionalProperties": {
@@ -984,7 +989,12 @@
             "fos",
             "opencontext_record",
             "mast_observation",
-            "metabolights_study"
+            "metabolights_study",
+            "mdposit_project",
+            "mongodb_object_id",
+            "pdb",
+            "uniprot",
+            "inchikey"
           ]
         },
         "parser": {

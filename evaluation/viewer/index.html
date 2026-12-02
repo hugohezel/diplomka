@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Výsledky evaluácie metadát</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script type="module" src="/viewer.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#prehlad"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Vyhľadateľnosť metadát</a>
+      <nav aria-label="Navigácia"><a href="#prehlad">Prehľad</a><a href="#kontroly">Jednotlivé kontroly</a></nav>
+    </div>
+  </header>
+  <main id="prehlad">
+    <div class="page-heading">
+      <div><h1>Výsledky evaluácie</h1><p class="path" id="path"></p></div>
+      <div class="toolbar">
+        <label>Repozitár <select id="repository" disabled></select></label>
+        <button type="button" id="refresh">Obnoviť</button>
+        <details class="export" id="export" hidden>
+          <summary>Export CSV <span aria-hidden="true">▾</span></summary>
+          <div class="export-options">
+            <button type="button" id="export-all">Všetky verdikty</button>
+            <button type="button" id="export-audit">Vzorka na slepé hodnotenie</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p id="load-state" role="status">Načítavam repozitáre…</p>
+    <details id="warnings" class="warnings" hidden><summary></summary><ul></ul></details>
+    <div id="dashboard" hidden>
+      <section class="metrics" aria-label="Štatistiky repozitára">
+        <div><h2>Záznamy</h2><strong id="record-count"></strong><p id="check-count"></p></div>
+        <div><h2>Podiel PASS</h2><strong id="pass-rate"></strong><p id="pass-base"></p></div>
+        <div><h2>Jednoznačné výsledky</h2><strong id="decision-rate"></strong><p id="decision-base"></p></div>
+      </section>
+      <section class="panel overview" aria-labelledby="bar-heading">
+        <div class="section-heading">
+          <h2 id="bar-heading">PASS a FAIL podľa kontroly</h2>
+          <div class="legend"><span data-status="PASS">PASS</span><span data-status="FAIL">FAIL</span></div>
+        </div>
+        <p class="axis-caption">Počet záznamov</p>
+        <div class="bar-scroll" id="bars"></div>
+        <div class="overview-footer"><span>Výberom kontroly otvoríš jej záznamy.</span><span id="other-counts"></span></div>
+      </section>
+      <section id="kontroly" aria-labelledby="scatter-heading">
+        <div class="section-heading">
+          <h2 id="scatter-heading">Rozloženie podľa kontroly</h2>
+          <label class="jump">Prejsť na <select id="jump"></select></label>
+        </div>
+        <p class="plot-guide">Na osi X je podiel PASS v ostatných kontrolách s verdiktom PASS alebo FAIL. Na osi Y je verdikt vybranej kontroly.
+          Každý bod spája záznamy v pásme 10 percentuálnych bodov. Väčší bod znamená viac záznamov. Kliknutím otvoríš ich dôkazy.</p>
+        <p id="no-score-note" class="plot-guide" hidden>Stĺpec ∅ obsahuje záznamy bez jednoznačného verdiktu v ostatných kontrolách.</p>
+        <div class="plots" id="plots"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="inspector" aria-labelledby="case-title">
+    <div class="dialog-heading">
+      <div><span class="check-code" id="case-code"></span><h2 id="case-title"></h2></div>
+      <button type="button" id="close">Zavrieť <span aria-hidden="true">×</span></button>
+    </div>
+    <p class="question" id="case-question" lang="en"></p>
+    <div class="inspector-body">
+      <aside class="case-picker">
+        <h3>Záznamy <span id="case-count"></span></h3>
+        <p id="case-scope"></p>
+        <button type="button" class="text-button" id="show-all" hidden>Zobraziť všetky záznamy</button>
+        <input id="search" type="search" placeholder="Hľadať identifikátor" aria-label="Hľadať identifikátor">
+        <div class="case-list" id="case-list"></div>
+      </aside>
+      <section id="record-detail" class="record-detail" aria-label="Detail záznamu" aria-live="polite"></section>
+    </div>
+  </dialog>
+</body>
+</html>

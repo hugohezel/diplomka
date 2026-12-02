@@ -13,9 +13,9 @@ if __name__ == "__main__" and not __package__:
     __package__ = "src"
 
 from .adapters import (
-    cern_open_data_adapter, ena_adapter, gbif_adapter, mast_adapter, metabolights_adapter,
-    nomad_central_adapter, opencontext_adapter, openml_adapter, openneuro_adapter,
-    pangaea_adapter, zenodo_adapter,
+    cern_open_data_adapter, ena_adapter, gbif_adapter, mast_adapter, mdposit_adapter,
+    metabolights_adapter, nomad_central_adapter, opencontext_adapter, openml_adapter,
+    openneuro_adapter, pangaea_adapter, zenodo_adapter,
 )
 from .utils.references import DOI_HOSTS, extract_doi, resolve_doi
 from .searchability.evaluator import describe_translation
@@ -27,9 +27,9 @@ PORT = 8080
 MAX_REQUEST_BODY_SIZE = 64 * 1024
 HTML_PAGE = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
 ADAPTERS = {adapter.REPOSITORY: adapter for adapter in (
-    cern_open_data_adapter, ena_adapter, gbif_adapter, mast_adapter, metabolights_adapter,
-    nomad_central_adapter, opencontext_adapter, openml_adapter, openneuro_adapter,
-    pangaea_adapter, zenodo_adapter,
+    cern_open_data_adapter, ena_adapter, gbif_adapter, mast_adapter, mdposit_adapter,
+    metabolights_adapter, nomad_central_adapter, opencontext_adapter, openml_adapter,
+    openneuro_adapter, pangaea_adapter, zenodo_adapter,
 )}
 SERVICE_NAMES = {host: adapter.DISPLAY_NAME for adapter in ADAPTERS.values() for host in adapter.HOSTS}
 SERVICE_NAMES.update({host: "EMBL-EBI" for host in ena_adapter.HOSTS & metabolights_adapter.HOSTS})
