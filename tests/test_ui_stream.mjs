@@ -5,7 +5,10 @@ import vm from "node:vm";
 
 const source = await readFile(new URL("../src/ui.js", import.meta.url), "utf8");
 
-function loadUI(document = {getElementById: () => ({addEventListener() {}})}) {
+function loadUI(document = {
+  createElement: () => ({}),
+  getElementById: () => ({addEventListener() {}}),
+}) {
   const context = vm.createContext({
     document,
     fetch: () => new Promise(() => {}),
@@ -69,6 +72,23 @@ test("cancels the reader when the server reports an evaluation error", async () 
     if (event.event === "evaluation_error") throw new Error(event.error);
   }), /Upstream unavailable/);
   assert.equal(cancelled, true);
+});
+
+test("G1.1 lists identifier values and declared schemes among its mapped fields", () => {
+  const ui = loadUI();
+  const binding = "dataset_ids";
+  const mdposit = {
+    testId: "G1.1",
+    mappedFields: [
+      ...["accession", "identifier", "internalId"].map((path) => ({binding, paths: [path]})),
+      {binding, paths: ["local", "node"], slots: {value: "local", scope: "node"}},
+    ],
+  };
+  const zenodoSlots = {value: "metadata.alternate_identifiers[].identifier", scheme: "metadata.alternate_identifiers[].scheme"};
+  const zenodo = {testId: "G1.1", mappedFields: [{binding, paths: Object.values(zenodoSlots), slots: zenodoSlots}]};
+
+  assert.deepEqual(Array.from(ui.mappedPaths(mdposit, binding)), ["accession", "identifier", "internalId", "local"]);
+  assert.deepEqual(Array.from(ui.mappedPaths(zenodo, binding)), Object.values(zenodoSlots));
 });
 
 test("mapped fields highlight all occurrences and an exact source highlights just that value", () => {

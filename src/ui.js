@@ -96,7 +96,15 @@ function fieldLink(path, pointer = false) {
 
 function mappedPaths(check, binding, property = "paths") {
   const entries = (check.mappedFields || []).filter((entry) => entry.binding === binding);
-  return [...new Set(entries.flatMap((entry) => entry[property] || []))];
+  const identifierSyntax = check.testId === "G1.1" && binding === "dataset_ids" && property === "paths";
+  const paths = entries.flatMap((entry) => {
+    if (identifierSyntax && entry.slots) {
+      const {value, scheme} = entry.slots;
+      return [value, scheme].filter((path) => path !== undefined);
+    }
+    return entry[property] || [];
+  });
+  return [...new Set(paths)];
 }
 
 function renderMappedFields(check) {

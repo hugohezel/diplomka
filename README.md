@@ -8,6 +8,7 @@ Metadata Checker helps you assess whether a researcher can find your dataset and
 2. Enter `MD-A00C4E` in the **Enter a DOI, record URL or accession** field and select **Check** or press **Enter**. The MDposit record appears in **Raw response**, and the results appear below the input as the checks finish.
 3. When **G2 Identifying title** becomes available, select it and open **G2.1**.
 4. Under **Mapped fields**, select `metadata.NAME`. The **Raw response** panel highlights the project title, which ends with `Control lipid bilayer with no protein embedded`. This record passes **G2.1** because its title contains more than a placeholder such as `Untitled`. The next check, **G2.2**, asks whether the title gives readers a detail that helps them identify the dataset. [View the MDposit source record](https://mdposit.mddbr.eu/api/rest/v2/projects/MD-A00C4E).
+![](images/readme/image_1.png)
 
 ## Use your own dataset
 
@@ -25,6 +26,23 @@ Use a prefix or a full record URL for numeric IDs. For example, several reposito
 
 Metadata Checker supports CERN Open Data, ENA, GBIF, MAST, MDposit, MetaboLights, NOMAD Central, Open Context, OpenML, OpenNeuro, PANGAEA, and Zenodo.
 
+## How to read a check
+
+Continue with the MDposit record `MD-A00C4E` from [Check your first dataset](#check-your-first-dataset). Each group button becomes available when its checks finish. Select a group and read the question and the rule beneath a check. The check result (status beside the question) can be derived from a single, or multiple findings. Open the question to see the individual findings, marked ✓ for `PASS`, ✗ for `FAIL`, or ? for `UNSURE`.
+
+### Deterministic check (G1.1)
+
+Open **G1.1** and see that this check recognizes 4 metadata fields as identifiers (`accession`, `identifier`, `internalId`, `local`). Check carries the information about a namespace for each identifier. If a namespace is known, check applies a syntax validation. For `mdposit_project`, the format is `MD-` followed by six uppercase letters or digits. **Syntax** shows `Valid.` for `MD-A00C4E`. This accession is enough for an overall `PASS` because **G1.1** requires at least one valid identifier.
+![](images/readme/image_2.png)
+
+### LLM-assisted check (G2.2)
+
+Open **G2.2**, which asks whether the title contains an identifying detail. The **LLM** badge in the upper-right corner means the check can use a language model to interpret text. **LLM reasoning** explains that the title names CTL1 as the subject of the study, which is why this check returned `PASS`. It supports its reasoning by **Supporting evidence**, which in this case quotes “Structural redefinition of CTL1 as a membrane-remodelling phospholipid-binding protein”. Select `metadata.NAME` beside the quote to compare that interpretation with the full title in **Raw response**.
+
+![](images/readme/image_3.png)
+
+For **G2.2**, a complete review that finds no identifying detail gives `FAIL`. If the checker cannot obtain a model response or match its quote to the title, it can return `UNSURE`. Some checks with the **LLM** badge also use fixed rules. For example, **G3.2** can return `FAIL` without calling the model when the only description repeats the title exactly.
+
 ## Read the score
 
 **All checks** shows how many applicable record-level checks passed. For example, `18 / 24 PASS` means that 18 of the 24 applicable checks passed. The other two checks in the catalogue of 26 did not apply. The count updates during evaluation, so wait for the run to finish before using the total.
@@ -37,7 +55,7 @@ Metadata Checker supports CERN Open Data, ENA, GBIF, MAST, MDposit, MetaboLights
 | `NOT_APPLICABLE` | The check is excluded from the score. For example, a complete metadata record with no contributor identifiers has no such identifiers to verify. |
 | `ERROR` | A technical problem interrupted the check. Read the message before retrying. |
 
-## Find the check you need
+## Check groups
 
 | Group | What you can find out |
 |---|---|
@@ -51,14 +69,6 @@ Metadata Checker supports CERN Open Data, ENA, GBIF, MAST, MDposit, MetaboLights
 | **G8 — How the data were produced** | Which methods produced the data, and which parts of the dataset do they apply to? |
 | **G9 — Relationships to other research objects** | Which objects does the record link to, what do the relationships mean, and can the links be resolved? |
 
-## Inspect a finding and act on it
-
-Each group button becomes available when its checks finish. Select a group and open a question to read its findings. Under **Mapped fields**, select a field to highlight its value in **Raw response**. A greyed-out field means the repository did not return that field for this record.
-
-An **LLM** badge marks a check that can use a language model to interpret text. When **Supporting evidence** appears, it quotes the passage used for the finding.
-
-For example, if **G3.2** fails because your description repeats the title, add a fact about the data to the description in the source repository. For a measurement dataset, a sentence such as “The table records sepal and petal lengths and widths in centimetres” tells readers which quantities they can analyse and in what units. Once the repository shows your edit, enter the same identifier and select **Check** again.
-
 ## Check whether the dataset is indexed
 
 Select **Aggregators**, then open **Discoverable in OpenAIRE** or **Discoverable in OpenAlex**. **Lookup input** shows the DOI used for the lookup.
@@ -70,12 +80,3 @@ Select **Aggregators**, then open **Discoverable in OpenAIRE** or **Discoverable
 | `ERROR` | The checker could not complete the lookup. |
 
 Select **Lookup source**, when available, to inspect the service response. The two aggregator results are reported separately from the **All checks** score.
-
-## Troubleshooting
-
-| What you see | What to do |
-|---|---|
-| The reference matches several repositories. | Add the repository prefix or paste the full record URL. |
-| The checker cannot identify the repository. | Open the dataset’s page in a supported repository and copy its record URL or DOI. |
-| The connection ends before all results arrive. | Select **Check** again to start a complete evaluation. |
-| A repository or DOI service is temporarily unavailable. | Retry the same reference when the service is available again. |
