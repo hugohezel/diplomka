@@ -79,17 +79,21 @@ def can_handle(reference):
     return parse_reference(reference) is not None
 
 
-def fetch(reference, *, requested_reference=None, on_event=None):
-    filters = parse_reference(reference)
-    if not filters:
-        raise ValueError("Enter a MAST observation identifier or an exact observation URL.")
+def caom_query_url(filters):
     request = {
         "service": "Mast.Caom.Filtered", "format": "json", "pagesize": 2, "page": 1,
         "params": {"columns": "*", "filters": [
             {"paramName": key, "values": [value]} for key, value in filters.items()
         ]},
     }
-    source_url = API_URL + "?" + urlencode({"request": json.dumps(request, separators=(",", ":"))})
+    return API_URL + "?" + urlencode({"request": json.dumps(request, separators=(",", ":"))})
+
+
+def fetch(reference, *, requested_reference=None, on_event=None):
+    filters = parse_reference(reference)
+    if not filters:
+        raise ValueError("Enter a MAST observation identifier or an exact observation URL.")
+    source_url = caom_query_url(filters)
     record = fetch_json(source_url, service=DISPLAY_NAME)
     if record.get("status") != "COMPLETE":
         raise ValueError("MAST did not return a completed observation query.")

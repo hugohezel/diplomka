@@ -14,9 +14,11 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 HERE = Path(__file__).resolve().parent
 VIEWER = HERE / "viewer"
 CATALOGUE = HERE.parent / "src" / "searchability" / "catalogue.json"
+METADATA_CHECKER = "metadata-checker"
+FUJI = "fuji"
 CHECKS = [
     {"id": check["id"], "title": check["title"], "question": check["display"]["question"],
-     "passRule": check["passRule"]}
+     "passRule": check["passRule"], "fujiCounterparts": check["fujiCounterparts"]}
     for check in json.loads(CATALOGUE.read_text(encoding="utf-8"))["checks"]
 ]
 CHECK_IDS = {check["id"] for check in CHECKS}
@@ -30,6 +32,10 @@ ASSETS = {
 EVIDENCE_PREVIEW = 5
 
 
+def result_files(folder):
+    return (path for path in folder.glob("*.json") if not path.is_symlink() and path.is_file())
+
+
 def repositories(results_dir):
     """Also discover evaluation/<repo> when using the default location."""
     roots = [results_dir] if results_dir is not None else [HERE / "results", HERE]
@@ -40,77 +46,140 @@ def repositories(results_dir):
         for folder in sorted(root.iterdir()):
             if folder.name.startswith(".") or folder.is_symlink() or not folder.is_dir():
                 continue
-            if root == HERE and not any(folder.glob("*.json")):
+            if root == HERE and next(result_files(folder), None) is None:
                 continue
             key = folder.name if results_dir is not None else folder.relative_to(HERE).as_posix()
             folders[key] = folder
     return folders
 
 
+def fuji_repositories(results_dir):
+    if results_dir is not None:
+        return repositories(results_dir)
+    current = repositories(HERE / "results-fuji-inputs")
+    if any(next(result_files(folder), None) is not None for folder in current.values()):
+        return current
+    return repositories(HERE / "results-fuji")
+
+
 def display_path(folder):
     return str(folder.relative_to(HERE.parent)) if folder.is_relative_to(HERE.parent) else str(folder)
 
 
-def read_record(path):
+def repository_entries(folders):
+    names = Counter(folder.name for folder in folders.values())
+    return [
+        {"id": key, "name": folder.name if names[folder.name] == 1 else key,
+         "path": display_path(folder)}
+        for key, folder in folders.items()
+    ]
+
+
+def read_record(path, tool=METADATA_CHECKER):
     with path.open(encoding="utf-8") as source:
         record = json.load(source)
-    checks = record.get("checks") if isinstance(record, dict) else None
-    if not isinstance(checks, dict) or not isinstance(checks.get("recordLevel"), list):
-        raise ValueError("Chýba zoznam checks.recordLevel.")
+    section, collection, id_field = (
+        ("fuji", "results", "metric_identifier") if tool == FUJI
+        else ("checks", "recordLevel", "testId")
+    )
+    section_data = record.get(section) if isinstance(record, dict) else None
+    entries = section_data.get(collection) if isinstance(section_data, dict) else None
+    if not isinstance(entries, list) or (tool == FUJI and not entries):
+        raise ValueError(f"Chýba zoznam {section}.{collection}.")
     indexed = {}
-    for check in checks["recordLevel"]:
-        if not isinstance(check, dict) or not isinstance(check.get("testId"), str):
-            raise ValueError("Kontrole chýba testId.")
-        key = check["testId"]
+    for check in entries:
+        key = check.get(id_field) if isinstance(check, dict) else None
+        if not isinstance(key, str) or not key:
+            raise ValueError(f"Kontrole chýba {id_field}.")
         if key in indexed:
             raise ValueError(f"Kontrola {key} sa v zázname opakuje.")
         indexed[key] = check
     return record, indexed
 
 
-@lru_cache(maxsize=4096)
-def record_summary(path, modified_ns, size):
+def normalized_status(status):
+    return status.strip().upper() if isinstance(status, str) and status.strip() else "UNKNOWN"
+
+
+@lru_cache(maxsize=8192)
+def record_summary(path, modified_ns, size, tool=METADATA_CHECKER):
     # The file signature invalidates the compact projection when a run replaces a result.
-    record, checks = read_record(path)
-    statuses = []
-    for definition in CHECKS:
-        check = checks.get(definition["id"])
-        if check is None:
-            statuses.append("MISSING")
-        else:
-            status = check.get("status")
-            statuses.append(status.strip().upper() if isinstance(status, str) and status.strip() else "UNKNOWN")
-    return {
+    record, checks = read_record(path, tool)
+    repository = record.get("repository")
+    summary = {
         "file": path.name,
         "identifier": str(record.get("identifier") or unquote(path.stem.removeprefix("id_"))),
+        "repository": repository if isinstance(repository, str) and repository else path.parent.name,
         "sourceUrl": record.get("sourceUrl"),
-        "statuses": statuses,
     }
+    if tool == FUJI:
+        summary["metrics"] = {
+            key: (check.get("metric_name"), normalized_status(check.get("test_status")))
+            for key, check in checks.items()
+        }
+    else:
+        summary["statuses"] = [
+            normalized_status(checks[key].get("status")) if key in checks else "MISSING"
+            for key in (check["id"] for check in CHECKS)
+        ]
+    return summary
 
 
-def repository_summary(folder):
+def repository_summary(folder, tool=METADATA_CHECKER):
     records, skipped = [], []
-    for path in sorted(folder.glob("*.json")):
-        if path.is_symlink() or not path.is_file():
-            continue
+    for path in sorted(result_files(folder)):
         try:
             stat = path.stat()
-            records.append(record_summary(path, stat.st_mtime_ns, stat.st_size))
+            records.append(record_summary(path, stat.st_mtime_ns, stat.st_size, tool))
         except (OSError, ValueError) as error:
             skipped.append({"file": path.name, "reason": str(error)})
+    summary = {"records": records, "skipped": skipped}
     # Sample from this exact snapshot, before looking at any verdicts.
-    audit = {
-        check["id"]: random.Random(f"{folder.name}/{check['id']}").sample(
-            range(len(records)), min(10, len(records))
-        )
-        for check in CHECKS
-    }
-    return {"records": records, "skipped": skipped, "audit": audit}
+    if tool == METADATA_CHECKER:
+        summary["audit"] = {
+            check["id"]: random.Random(f"{folder.name}/{check['id']}").sample(
+                range(len(records)), min(10, len(records))
+            )
+            for check in CHECKS
+        }
+    return summary
 
 
-def check_detail(path, check_id):
-    record, checks = read_record(path)
+def overview_summary(folders, tool):
+    reports = [
+        {**repo, **repository_summary(folders[repo["id"]], tool)}
+        for repo in repository_entries(folders)
+    ]
+    if tool == METADATA_CHECKER:
+        return {"checks": CHECKS, "repositories": reports}
+
+    titles = {}
+    for repo in reports:
+        for record in repo["records"]:
+            for key, (title, _) in record["metrics"].items():
+                titles.setdefault(key, key)
+                if titles[key] == key and isinstance(title, str) and title.strip():
+                    titles[key] = title
+    checks = [{"id": key, "title": title} for key, title in titles.items()]
+    for repo in reports:
+        for index, cached in enumerate(repo["records"]):
+            record = cached.copy()
+            metrics = record.pop("metrics")
+            record["statuses"] = [metrics[key][1] if key in metrics else "MISSING" for key in titles]
+            repo["records"][index] = record
+    return {"checks": checks, "repositories": reports}
+
+
+def check_detail(path, check_id, tool=METADATA_CHECKER):
+    record, checks = read_record(path, tool)
     check = checks.get(check_id, {})
+    if tool == FUJI:
+        return {
+            "evaluatedAt": record.get("evaluatedAt"),
+            "version": record["fuji"].get("metric_version"),
+            "metric": {field: check[field] for field in ("score", "maturity", "metric_tests", "output") if field in check},
+        }
+
     explanation = check.get("explanation")
     evidence = check.get("evidence") or []
     if not isinstance(evidence, list):
@@ -150,7 +219,7 @@ class ViewerHandler(BaseHTTPRequestHandler):
         try:
             self.serve_request()
         except (BrokenPipeError, ConnectionResetError):
-            pass  # The browser switched repositories or closed the inspector.
+            pass  # The browser refreshed the overview or closed the inspector.
         except FileNotFoundError:
             self.send_json({"error": "Požadovaný výsledok sa nenašiel."}, 404)
         except (OSError, ValueError) as error:
@@ -163,24 +232,28 @@ class ViewerHandler(BaseHTTPRequestHandler):
             self.send_bytes((VIEWER / filename).read_bytes(), mime)
             return
 
-        folders = repositories(self.server.results_dir)
-        if url.path == "/api/repositories":
-            names = Counter(folder.name for folder in folders.values())
+        params = dict(parse_qsl(url.query))
+        tool = params.get("tool", METADATA_CHECKER)
+        if tool == METADATA_CHECKER:
+            folders = repositories(self.server.results_dir)
+        elif tool == FUJI:
+            folders = fuji_repositories(self.server.fuji_results_dir)
+        else:
+            raise FileNotFoundError
+        if url.path == "/api/overview":
+            self.send_json(overview_summary(folders, tool))
+            return
+        if url.path == "/api/repositories" and tool == METADATA_CHECKER:
             self.send_json({
                 "checks": CHECKS,
-                "repositories": [
-                    {"id": key, "name": folder.name if names[folder.name] == 1 else key,
-                     "path": display_path(folder)}
-                    for key, folder in folders.items()
-                ],
+                "repositories": repository_entries(folders),
             })
             return
 
-        params = dict(parse_qsl(url.query))
         folder = folders.get(params.get("repository"))
         if folder is None:
             raise FileNotFoundError
-        if url.path == "/api/results":
+        if url.path == "/api/results" and tool == METADATA_CHECKER:
             self.send_json(repository_summary(folder))
             return
 
@@ -195,21 +268,25 @@ class ViewerHandler(BaseHTTPRequestHandler):
                 self.end_headers()
                 shutil.copyfileobj(source, self.wfile)
             return
-        if url.path == "/api/check" and params.get("check") in CHECK_IDS:
-            self.send_json(check_detail(path, params["check"]))
+        check_id = params.get("check")
+        if url.path == "/api/check" and check_id and (tool == FUJI or check_id in CHECK_IDS):
+            self.send_json(check_detail(path, check_id, tool))
             return
         raise FileNotFoundError
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, help="Directory containing one folder per repository.")
+    parser.add_argument("--results-dir", type=Path, help="Metadata Checker results, with one folder per repository.")
+    parser.add_argument("--fuji-results-dir", type=Path, help="F-UJI results, with one folder per repository.")
     parser.add_argument("--port", type=int, default=8765, help="Local port (default: 8765).")
     args = parser.parse_args()
-    if args.results_dir is not None and not args.results_dir.is_dir():
-        parser.error(f"Directory does not exist: {args.results_dir}")
+    for directory in (args.results_dir, args.fuji_results_dir):
+        if directory is not None and not directory.is_dir():
+            parser.error(f"Directory does not exist: {directory}")
     with ThreadingHTTPServer(("127.0.0.1", args.port), ViewerHandler) as server:
         server.results_dir = args.results_dir.resolve() if args.results_dir is not None else None
+        server.fuji_results_dir = args.fuji_results_dir.resolve() if args.fuji_results_dir is not None else None
         print(f"http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

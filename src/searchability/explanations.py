@@ -24,7 +24,7 @@ def _incomplete_reason(steps):
     return "The available evidence was insufficient to verify this check."
 
 
-def explain_result(definition, status, items, quantifier, steps):
+def explain_result(definition, status, items, quantifier, steps, *, inapplicability_reason=None):
     wording = definition["display"]
     inputs = FindingFields(definition, steps)
     findings = item_findings(definition["id"], items, inputs)
@@ -35,7 +35,7 @@ def explain_result(definition, status, items, quantifier, steps):
         example = example[:179] + "…"
 
     if status == "NOT_APPLICABLE":
-        summary = wording["empty"]
+        summary = inapplicability_reason or wording["empty"]
     elif not findings and status == "FAIL":
         summary = wording.get("empty", wording["failed"])
     elif definition["id"] == "G1.1" and findings:

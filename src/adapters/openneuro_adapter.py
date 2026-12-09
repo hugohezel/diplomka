@@ -70,6 +70,10 @@ def can_handle(reference):
     return _accession(reference) is not None
 
 
+def snapshot_doi(dataset_id, tag):
+    return f"10.18112/openneuro.{dataset_id}.v{tag}"
+
+
 def _query(query, **variables):
     record = fetch_json(_API, service=DISPLAY_NAME, json_body={"query": query, "variables": variables})
     if record.get("errors") or not isinstance(record.get("data"), dict):
@@ -105,7 +109,6 @@ def fetch(reference, *, requested_reference=None, on_event=None):
     description = snapshot.get("description")
     raw_doi = description.get("DatasetDOI") if isinstance(description, dict) else None
     doi = extract_doi(raw_doi) if isinstance(raw_doi, str) else None
-    snapshot_doi = f"10.18112/openneuro.{dataset_id}.v{tag}"
     if requested_tag:
         expected_id, namespace, level = snapshot_id, "openneuro_snapshot", "version"
     else:
@@ -113,5 +116,5 @@ def fetch(reference, *, requested_reference=None, on_event=None):
     return finish_record(
         record, profile_path=CHECKS_PATH, display_name=DISPLAY_NAME, source_url=_API,
         reference=requested_reference or reference, expected_id=expected_id, namespace=namespace, level=level,
-        doi=doi if doi and doi.lower() == snapshot_doi else None, on_event=on_event,
+        doi=doi if doi and doi.lower() == snapshot_doi(dataset_id, tag) else None, on_event=on_event,
     )

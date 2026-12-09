@@ -11,53 +11,41 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#prehlad"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Vyhľadateľnosť metadát</a>
-      <nav aria-label="Navigácia"><a href="#prehlad">Prehľad</a><a href="#kontroly">Jednotlivé kontroly</a></nav>
+      <nav aria-label="Navigácia"><a href="#metadata-checker">Metadata Checker</a><a href="#fuji">F-UJI</a><a href="#porovnanie">Porovnanie</a></nav>
     </div>
   </header>
   <main id="prehlad">
     <div class="page-heading">
-      <div><h1>Výsledky evaluácie</h1><p class="path" id="path"></p></div>
-      <div class="toolbar">
-        <label>Repozitár <select id="repository" disabled></select></label>
-        <button type="button" id="refresh">Obnoviť</button>
-        <details class="export" id="export" hidden>
-          <summary>Export CSV <span aria-hidden="true">▾</span></summary>
-          <div class="export-options">
-            <button type="button" id="export-all">Všetky verdikty</button>
-            <button type="button" id="export-audit">Vzorka na slepé hodnotenie</button>
-          </div>
-        </details>
-      </div>
+      <h1>Výsledky evaluácie</h1>
+      <button type="button" id="refresh">Obnoviť</button>
     </div>
-    <p id="load-state" role="status">Načítavam repozitáre…</p>
-    <details id="warnings" class="warnings" hidden><summary></summary><ul></ul></details>
-    <div id="dashboard" hidden>
-      <section class="metrics" aria-label="Štatistiky repozitára">
-        <div><h2>Záznamy</h2><strong id="record-count"></strong><p id="check-count"></p></div>
-        <div><h2>Podiel PASS</h2><strong id="pass-rate"></strong><p id="pass-base"></p></div>
-        <div><h2>Jednoznačné výsledky</h2><strong id="decision-rate"></strong><p id="decision-base"></p></div>
-      </section>
-      <section class="panel overview" aria-labelledby="bar-heading">
-        <div class="section-heading">
-          <h2 id="bar-heading">PASS a FAIL podľa kontroly</h2>
-          <div class="legend"><span data-status="PASS">PASS</span><span data-status="FAIL">FAIL</span></div>
-        </div>
-        <p class="axis-caption">Počet záznamov</p>
-        <div class="bar-scroll" id="bars"></div>
-        <div class="overview-footer"><span>Výberom kontroly otvoríš jej záznamy.</span><span id="other-counts"></span></div>
-      </section>
-      <section id="kontroly" aria-labelledby="scatter-heading">
-        <div class="section-heading">
-          <h2 id="scatter-heading">Rozloženie podľa kontroly</h2>
-          <label class="jump">Prejsť na <select id="jump"></select></label>
-        </div>
-        <p class="plot-guide">Na osi X je podiel PASS v ostatných kontrolách s verdiktom PASS alebo FAIL. Na osi Y je verdikt vybranej kontroly.
-          Každý bod spája záznamy v pásme 10 percentuálnych bodov. Väčší bod znamená viac záznamov. Kliknutím otvoríš ich dôkazy.</p>
-        <p id="no-score-note" class="plot-guide" hidden>Stĺpec ∅ obsahuje záznamy bez jednoznačného verdiktu v ostatných kontrolách.</p>
-        <div class="plots" id="plots"></div>
-      </section>
-    </div>
+    <section class="tool-section" id="metadata-checker" aria-labelledby="checker-heading">
+      <h2 id="checker-heading">Metadata Checker</h2>
+      <p class="load-state" role="status">Načítavam výsledky…</p>
+      <details class="warnings" hidden><summary></summary><ul></ul></details>
+      <div class="reports"></div>
+    </section>
+    <section class="tool-section" id="fuji" aria-labelledby="fuji-heading">
+      <h2 id="fuji-heading">F-UJI</h2>
+      <p class="load-state" role="status">Načítavam výsledky…</p>
+      <details class="warnings" hidden><summary></summary><ul></ul></details>
+      <div class="reports"></div>
+    </section>
+    <section class="tool-section" id="porovnanie" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Porovnanie s F-UJI</h2>
+      <p id="comparison-state" class="load-state" role="status">Načítavam výsledky oboch nástrojov…</p>
+      <div id="comparison-results"></div>
+    </section>
   </main>
+  <template id="export-menu">
+    <details class="export">
+      <summary>Export CSV <span aria-hidden="true">▾</span></summary>
+      <div class="export-options">
+        <button type="button" class="export-all">Všetky verdikty</button>
+        <button type="button" class="export-audit">Vzorka na slepé hodnotenie</button>
+      </div>
+    </details>
+  </template>
   <dialog id="inspector" aria-labelledby="case-title">
     <div class="dialog-heading">
       <div><span class="check-code" id="case-code"></span><h2 id="case-title"></h2></div>
@@ -68,7 +56,6 @@
       <aside class="case-picker">
         <h3>Záznamy <span id="case-count"></span></h3>
         <p id="case-scope"></p>
-        <button type="button" class="text-button" id="show-all" hidden>Zobraziť všetky záznamy</button>
         <input id="search" type="search" placeholder="Hľadať identifikátor" aria-label="Hľadať identifikátor">
         <div class="case-list" id="case-list"></div>
       </aside>

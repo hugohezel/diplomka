@@ -1,6 +1,7 @@
 """Shared JSON requests to repository and aggregator APIs."""
 
 import json
+from base64 import b64encode
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
@@ -32,6 +33,7 @@ def fetch_json(
     service: str,
     timeout: int = 30,
     token: str | None = None,
+    basic_auth: tuple[str, str] | None = None,
     accept: str = "application/json",
     user_agent: str = USER_AGENT,
     form: dict[str, str] | None = None,
@@ -51,7 +53,12 @@ def fetch_json(
         data = json.dumps(json_body).encode("utf-8")
         headers["Content-Type"] = "application/json"
 
-    with urlopen(Request(url, data=data, headers=headers), timeout=timeout) as response:
+    request = Request(url, data=data, headers=headers)
+    if basic_auth is not None:
+        username, password = basic_auth
+        credentials = b64encode(f"{username}:{password}".encode("utf-8")).decode("ascii")
+        request.add_unredirected_header("Authorization", f"Basic {credentials}")
+    with urlopen(request, timeout=timeout) as response:
         raw_response = response.read()
 
     try:

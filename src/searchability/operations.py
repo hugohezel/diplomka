@@ -18,6 +18,27 @@ from .semantics import evidence_fields, task_response_schema, task_schema, valid
 from .validators import validate_rows
 
 
+def _no_mapped_source(check_id, steps):
+    """Check the bindings read for this result for documented absence."""
+    mappings = {
+        step["input"]["binding"]: step["input"]["mappings"]
+        for step in steps
+        if step["operation"] == "READ" and step["input"].get("source") == "record"
+    }
+    if check_id == "G3.2":
+        # The title provides the comparison baseline; the added fact must come from a description.
+        return mappings.get("descriptions") == []
+    if check_id == "G6.4" and mappings.get("institutions") == []:
+        # An actor can provide the institution through an affiliation or an organization type.
+        actors = mappings.get("actors")
+        return actors is not None and not any(
+            isinstance(entry, dict)
+            and (entry.get("type") == "organization" or {"affiliation", "type"} & entry.get("fields", {}).keys())
+            for entry in actors
+        )
+    return bool(mappings) and all(entries == [] for entries in mappings.values())
+
+
 class Operations:
     def __init__(self, source, profile, context, definition, registry, lookup, semantic=None):
         self.source, self.profile, self.context = source, profile, context
@@ -156,9 +177,17 @@ class Operations:
         return validated
 
     def reduce(self, items, *, quantifier="ALL", empty="FAIL", complete=True, message=None):
+        inapplicability_reason = None
+        if complete and not items and empty == "FAIL" and _no_mapped_source(self.definition["id"], self.steps):
+            empty = "NOT_APPLICABLE"
+            inapplicability_reason = "The repository profile has no mapped source for the metadata required by this check."
         statuses = [item["status"] if isinstance(item, dict) else item for item in items]
         status = reduce_status(statuses, quantifier=quantifier, empty=empty, complete=complete)
-        result = outcome(status, message or self.definition["passRule"], evidence=items)
+        result = outcome(status, inapplicability_reason or message or self.definition["passRule"], evidence=items)
         self._record("REDUCE", {"expression": quantifier, "empty": empty, "complete": complete, "items": items}, result,
                      status=status, message=result["message"])
-        return {**result, "explanation": explain_result(self.definition, status, items, quantifier, self.steps)}
+        result["explanation"] = explain_result(self.definition, status, items, quantifier, self.steps,
+                                               inapplicability_reason=inapplicability_reason)
+        if inapplicability_reason:
+            result["applicabilityReason"] = inapplicability_reason
+        return result

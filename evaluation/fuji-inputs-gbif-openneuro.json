@@ -1,0 +1,405 @@
+{
+  "gbif": {
+    "03428ad0-492b-495b-80ad-5b5376f238ba": {
+      "object_identifier": "https://doi.org/10.15468/sc9zy8"
+    },
+    "036cfba0-91a8-4e09-8b21-e6d949af388b": {
+      "object_identifier": "https://doi.org/10.15468/sjv469"
+    },
+    "03b8dac0-be98-4f71-9440-76c406cbf2c1": {
+      "object_identifier": "https://doi.org/10.15468/dpgxvy"
+    },
+    "081fc123-1a65-4d0f-a9a0-a53c939d6727": {
+      "object_identifier": "https://doi.org/10.15468/r5fqf9"
+    },
+    "09a5e83d-a632-4b84-b910-e00c622314b8": {
+      "object_identifier": "https://doi.org/10.15468/7kmbe3"
+    },
+    "0a6b5466-6d9c-4b9b-a8d4-0c4fb3a14a0f": {
+      "object_identifier": "https://doi.org/10.15468/vuncgt"
+    },
+    "0bc6452d-4c8b-4973-83a1-7f486190df8d": {
+      "object_identifier": "https://doi.org/10.15468/x5rk8b"
+    },
+    "0c7bfc03-a631-46b1-a451-26c8e01bbf66": {
+      "object_identifier": "https://doi.org/10.15468/vfew3b"
+    },
+    "0dcbf85d-8659-4862-8183-15d512c001e5": {
+      "object_identifier": "https://doi.org/10.15468/wv4df2"
+    },
+    "0ea57a49-c158-49e4-b93c-220d01623ffa": {
+      "object_identifier": "https://doi.org/10.15468/278hp7"
+    },
+    "14b531fd-4e21-40ce-8880-30120f10a546": {
+      "object_identifier": "https://doi.org/10.15468/g2vbkw"
+    },
+    "1e4e2b3e-368d-4d18-9536-b9fcdfdab12f": {
+      "object_identifier": "https://doi.org/10.15468/5hecxv"
+    },
+    "1f396a46-b83e-4255-a840-859985f73ded": {
+      "object_identifier": "https://doi.org/10.15468/hnnoxc"
+    },
+    "1ffec43c-e62b-409f-b5e6-b56f0c047fe1": {
+      "object_identifier": "https://doi.org/10.15468/yk4s9d"
+    },
+    "204127b2-e176-4e38-9811-343bd8b4ee2f": {
+      "object_identifier": "https://doi.org/10.15468/ub23r5"
+    },
+    "241bac70-ddf3-4004-98df-350ca0938c44": {
+      "object_identifier": "https://doi.org/10.15468/udm3b3"
+    },
+    "24ef0672-0e0c-460d-b72a-871efeb95a0c": {
+      "object_identifier": "https://doi.org/10.15468/qgcjh5"
+    },
+    "26ae1c02-3269-4523-982a-d2e7e65cbff7": {
+      "object_identifier": "https://doi.org/10.15468/pedysa"
+    },
+    "27b457b5-198a-4d84-b1a8-d4c5b3f0ce2f": {
+      "object_identifier": "https://doi.org/10.15468/eepkj2"
+    },
+    "285f833d-c3be-4b88-b351-3e5d142e8cc2": {
+      "object_identifier": "https://doi.org/10.15468/9kruj9"
+    },
+    "2d3beb60-519d-4325-9963-22b9bc598cdf": {
+      "object_identifier": "https://doi.org/10.15468/ec5sq9"
+    },
+    "317818aa-5a1b-4bf5-8df7-3fbcf8bbece5": {
+      "object_identifier": "https://doi.org/10.15468/9kyank"
+    },
+    "38a98a71-d7cb-439c-b0b3-35199577237d": {
+      "object_identifier": "https://doi.org/10.15468/739v4x"
+    },
+    "3b36102b-e822-4dd9-8cb4-359d4ae54ee0": {
+      "object_identifier": "https://doi.org/10.15468/rb3gh8"
+    },
+    "3b74ac9f-b90b-4113-969f-a489a5aa11fc": {
+      "object_identifier": "https://doi.org/10.15468/rivzz5"
+    },
+    "43ee4bad-600e-4c0c-935e-0f901dd56f81": {
+      "object_identifier": "https://doi.org/10.15468/dyuv6g"
+    },
+    "464211df-9fdd-456a-bf44-f7a5b8e85d7e": {
+      "object_identifier": "https://doi.org/10.15468/88n9kg"
+    },
+    "47471797-f25d-4dec-8025-3fe788f0d295": {
+      "object_identifier": "https://doi.org/10.15468/ma3qgn"
+    },
+    "4b1d53a5-efd9-40fe-9ed6-1b4d2bef8d14": {
+      "object_identifier": "https://doi.org/10.15468/zvey22"
+    },
+    "4e1bcb9c-d8b1-4bfd-b79c-3c6b8f9cac4d": {
+      "object_identifier": "https://doi.org/10.15468/xk2qca"
+    },
+    "4eab79ae-b9aa-48f9-a6d2-9aa4adb259ba": {
+      "object_identifier": "https://doi.org/10.15468/2rg3tt"
+    },
+    "51efdbe4-cde7-4816-b6ba-2fd3f008b978": {
+      "object_identifier": "https://doi.org/10.15468/9g2hqd"
+    },
+    "520984e9-5579-42e7-9013-1786e6df5abe": {
+      "object_identifier": "https://doi.org/10.15468/qdd8p5"
+    },
+    "52422715-c1db-40a0-ba16-b84a295d248a": {
+      "object_identifier": "https://doi.org/10.15468/kywx6m"
+    },
+    "53028168-ced3-45ad-8b28-17e63df2b53c": {
+      "object_identifier": "https://doi.org/10.15468/zx4cwp"
+    },
+    "587f4210-d1fb-44ec-ab9b-2fd84b16f16d": {
+      "object_identifier": "https://doi.org/10.15468/rgyqnh"
+    },
+    "5d51166c-bde9-4e01-a3df-8930ad79566c": {
+      "object_identifier": "https://doi.org/10.15468/3xv5js"
+    },
+    "5d56f53e-aa35-45c9-9364-7db65dc53975": {
+      "object_identifier": "https://doi.org/10.15468/abfzz6"
+    },
+    "5f830f8a-c9ff-47cf-b13e-ed9451e9d9f4": {
+      "object_identifier": "https://doi.org/10.15468/m899kg"
+    },
+    "5fd999b0-610c-4b21-adf4-d1bcb3af0caf": {
+      "object_identifier": "https://doi.org/10.15468/7bp3nv"
+    },
+    "6084d62b-1192-4ad5-b98a-30aab5b33803": {
+      "object_identifier": "https://doi.org/10.15468/tg3y3e"
+    },
+    "615a1d6c-f762-11e1-a439-00145eb45e9a": {
+      "object_identifier": "https://doi.org/10.15468/po0bd1"
+    },
+    "685cff6d-e439-4552-980c-5c73d647d1bf": {
+      "object_identifier": "https://doi.org/10.15468/92h232"
+    },
+    "6ae626b4-a847-4260-b88c-03e56bee89b3": {
+      "object_identifier": "https://doi.org/10.15468/rxhsa7"
+    },
+    "6ed93857-5c2e-480e-bf94-90e2983b0f31": {
+      "object_identifier": "https://doi.org/10.15468/gfhjry"
+    },
+    "770e5550-a5e1-406a-b6d6-375f67377eb4": {
+      "object_identifier": "https://doi.org/10.15468/2sdy6x"
+    },
+    "7e621d2f-7f31-4420-8335-30a5d4d4ff3f": {
+      "object_identifier": "https://doi.org/10.15468/tmuhrc"
+    },
+    "7ffaecd1-e922-4202-82ce-a7d270be7479": {
+      "object_identifier": "https://doi.org/10.15468/ofxe6u"
+    },
+    "8357241b-f19c-4873-9cb2-ae523b668b94": {
+      "object_identifier": "https://doi.org/10.15468/jaubjw"
+    },
+    "84138fc4-69e5-499d-8920-f8be20be4891": {
+      "object_identifier": "https://doi.org/10.15468/takbcr"
+    },
+    "850e029e-507a-4ceb-8a0a-ac326ee59a6a": {
+      "object_identifier": "https://doi.org/10.15468/t2zuvt"
+    },
+    "8a0ca5cc-f762-11e1-a439-00145eb45e9a": {
+      "object_identifier": "https://doi.org/10.15468/hjgkc0"
+    },
+    "8a1cb304-f762-11e1-a439-00145eb45e9a": {
+      "object_identifier": "https://doi.org/10.15468/s7xzec"
+    },
+    "8a41e912-f762-11e1-a439-00145eb45e9a": {
+      "object_identifier": "https://doi.org/10.15468/kagw2b"
+    },
+    "8e5d40db-6b33-4cf4-bc97-9a410373dd74": {
+      "object_identifier": "https://doi.org/10.15468/k2655z"
+    },
+    "915a63ef-51e7-42de-96b9-e4d5723f0365": {
+      "object_identifier": "https://doi.org/10.15468/2gnuqt"
+    },
+    "95f62232-f762-11e1-a439-00145eb45e9a": {
+      "object_identifier": "https://doi.org/10.15468/sxdoxg"
+    },
+    "960a2b65-cdd7-4349-8378-bfc30e813ae0": {
+      "object_identifier": "https://doi.org/10.15468/5984tb"
+    },
+    "98caf400-ca35-43ed-a527-34420eb8ca26": {
+      "object_identifier": "https://doi.org/10.15468/t37cxk"
+    },
+    "99e33a32-2294-4190-a3f3-a9b4cd357f06": {
+      "object_identifier": "https://doi.org/10.15468/p4vhjb"
+    },
+    "9b914050-4a8e-45c0-b66d-ed0073e8b962": {
+      "object_identifier": "https://doi.org/10.15468/qpuvds"
+    },
+    "9c5d9068-f4be-474c-9aa4-138f4315ebad": {
+      "object_identifier": "https://doi.org/10.15468/ayadgw"
+    },
+    "a0f21b0b-ce2c-46f4-af13-bcc541027b8a": {
+      "object_identifier": "https://doi.org/10.15468/jsnhxg"
+    },
+    "a3a089ba-4f85-4373-8813-4b9c6a99d6c1": {
+      "object_identifier": "https://doi.org/10.15468/i3fk6i"
+    },
+    "a6d84a4e-d2c1-4cf1-924f-58d67f592a32": {
+      "object_identifier": "https://doi.org/10.15468/bywe7w"
+    },
+    "abe59b12-b767-4c9e-8558-67e9842b6a1e": {
+      "object_identifier": "https://doi.org/10.15468/qp7kkd"
+    },
+    "af0ded20-400c-4d8c-b118-013c97336fa3": {
+      "object_identifier": "https://doi.org/10.15468/5ptf8j"
+    },
+    "afced38e-28d1-4206-9de1-b79daf600582": {
+      "object_identifier": "https://doi.org/10.15468/gvttyk"
+    },
+    "b02a9258-91ee-45d8-b68a-cc3bb0e99307": {
+      "object_identifier": "https://doi.org/10.15468/d5zfmz"
+    },
+    "b3e53810-9e96-4b19-8a69-ff376fbe4f3a": {
+      "object_identifier": "https://doi.org/10.15468/7c2f2z"
+    },
+    "b55aa7c5-26af-49d7-8a4c-c3f3d2e8b993": {
+      "object_identifier": "https://doi.org/10.15468/4jepff"
+    },
+    "b5cd47e0-0039-4092-a77f-7493b586a3e1": {
+      "object_identifier": "https://doi.org/10.15468/mcg9fd"
+    },
+    "b6a223fc-693b-421a-bb44-fde228fc7179": {
+      "object_identifier": "https://doi.org/10.15468/reuyyp"
+    },
+    "b87ba980-f33b-431a-b8d0-a706161baaa6": {
+      "object_identifier": "https://doi.org/10.15468/vz8hdn"
+    },
+    "b8e7844a-c028-4377-8856-345808fa6e51": {
+      "object_identifier": "https://doi.org/10.15468/4srmna"
+    },
+    "b9bef868-4926-4bdd-b7f6-4a4adc2351bc": {
+      "object_identifier": "https://doi.org/10.15468/jqs3um"
+    },
+    "ba5e7e4c-6710-44c8-933c-ef535b168385": {
+      "object_identifier": "https://doi.org/10.15468/f7xatj"
+    },
+    "ba98eea1-dcb4-43b8-8421-d772caf185e0": {
+      "object_identifier": "https://doi.org/10.15468/t3mnna"
+    },
+    "bdea20a5-363a-4d1e-82e9-642fe92af6ce": {
+      "object_identifier": "https://doi.org/10.15468/46p4m6"
+    },
+    "be8345b3-f85f-4a31-a6f1-fe4a25b43959": {
+      "object_identifier": "https://doi.org/10.15468/42hekp"
+    },
+    "c504799c-060b-4e4a-b580-a8597350d1b7": {
+      "object_identifier": "https://doi.org/10.15468/m9j4d4"
+    },
+    "cabc4a38-f1c9-47f2-9902-cddf1aeaed34": {
+      "object_identifier": "https://doi.org/10.15468/6s9t8g"
+    },
+    "cba6bc37-080d-454b-b8e5-6b34efe93fe7": {
+      "object_identifier": "https://doi.org/10.15468/qaeda2"
+    },
+    "cbc9dc02-6315-4daf-add2-d132ace4662c": {
+      "object_identifier": "https://doi.org/10.15468/jhgun5"
+    },
+    "cd2a5dd5-423e-4214-ac9a-06c7d41b1bfb": {
+      "object_identifier": "https://doi.org/10.15468/d5xmst"
+    },
+    "cd4f1d12-6c97-4e9e-bc97-fd144e59edac": {
+      "object_identifier": "https://doi.org/10.15468/j2sfy7"
+    },
+    "cde1c696-9dd4-410d-a8c9-0ce8b2530d65": {
+      "object_identifier": "https://doi.org/10.15468/bdb5hz"
+    },
+    "cef450df-7155-4c9d-9eb3-7b9b4d868bfa": {
+      "object_identifier": "https://doi.org/10.15468/x3wdpp"
+    },
+    "cfdea0c3-ff84-43d8-9b23-8fe88b636605": {
+      "object_identifier": "https://doi.org/10.15468/fakgcu"
+    },
+    "d27c0950-2ecd-4d6d-bbb2-1df881f52a95": {
+      "object_identifier": "https://doi.org/10.15468/fjgw9d"
+    },
+    "d2a0f59b-96c0-4e31-b074-dd2fbe7fa70a": {
+      "object_identifier": "https://doi.org/10.15468/gpm65c"
+    },
+    "d982bcd7-6300-43e7-9405-fa9335b8734b": {
+      "object_identifier": "https://doi.org/10.15468/impnhm"
+    },
+    "d9ae647e-2a5e-4dbb-9752-3cab456a4425": {
+      "object_identifier": "https://doi.org/10.15468/hutfs8"
+    },
+    "db7d8386-1be2-4a24-a0de-59600f0b1467": {
+      "object_identifier": "https://doi.org/10.15468/j6f358"
+    },
+    "dd68ebb5-c838-4225-955b-90ab42e3b8d8": {
+      "object_identifier": "https://doi.org/10.15468/nxobgs"
+    },
+    "df17af4a-9e3e-4ec1-9993-9c70fd4e4ab2": {
+      "object_identifier": "https://doi.org/10.15468/cha5q8"
+    },
+    "df86a414-f602-4276-95c2-1a5f56ccbf54": {
+      "object_identifier": "https://doi.org/10.15468/hh4wqu"
+    },
+    "dfaf1de9-742f-490f-8c24-7ebe406db864": {
+      "object_identifier": "https://doi.org/10.15468/9ukx4y"
+    },
+    "e2aec6ff-2d47-453e-a5b2-62ce21aad973": {
+      "object_identifier": "https://doi.org/10.15468/viuv6v"
+    },
+    "e4c73359-69e5-4afe-8293-d1668db57872": {
+      "object_identifier": "https://doi.org/10.15468/awb2mp"
+    },
+    "e5606666-0faf-4e3b-9ffc-ade26bc34f5a": {
+      "object_identifier": "https://doi.org/10.15468/mzfkna"
+    },
+    "e637a41b-b775-4a5e-ab68-a0ff6c3111db": {
+      "object_identifier": "https://doi.org/10.15468/8b5epk"
+    },
+    "e72a9a0b-6a5f-4dd5-a50c-70380cd4ce9c": {
+      "object_identifier": "https://doi.org/10.15468/8kzmqr"
+    },
+    "e7a93d12-ada8-4d5f-92c3-f03ce78cc7ae": {
+      "object_identifier": "https://doi.org/10.15468/fg7a5t"
+    },
+    "e7ae0fd3-477f-47f9-96d9-744ce25c4f40": {
+      "object_identifier": "https://doi.org/10.15468/3qf2ec"
+    },
+    "ea25d7b3-ac00-4951-9c52-b4763240dc5b": {
+      "object_identifier": "https://doi.org/10.15468/5vh0w8"
+    },
+    "ebd6b143-c5fb-4fbf-982a-64ce7dcf776b": {
+      "object_identifier": "https://doi.org/10.15468/6gujt1"
+    },
+    "f1145a94-10b5-4ca9-b5fc-7648db65a1b5": {
+      "object_identifier": "https://doi.org/10.15468/9m9gnv"
+    },
+    "f2fa6ed4-b488-4628-9818-3599facca32f": {
+      "object_identifier": "https://doi.org/10.15468/r6h87s"
+    },
+    "f78799aa-57ae-44d8-b8b0-2c6d70287cd9": {
+      "object_identifier": "https://doi.org/10.15468/ss2ck3"
+    },
+    "f7bf21a4-073b-453d-9ab5-3645aa0c2a3e": {
+      "object_identifier": "https://doi.org/10.15468/zhkt99"
+    },
+    "f92047fa-f2cb-445d-9a93-546d637b2820": {
+      "object_identifier": "https://doi.org/10.15468/qs5rpt"
+    },
+    "fa532412-1d7a-4136-8808-11f96840fea0": {
+      "object_identifier": "https://doi.org/10.15468/rj2zk4"
+    },
+    "fc57417c-3619-47f5-85bd-d23f980e981b": {
+      "object_identifier": "https://doi.org/10.15468/ukzuuz"
+    },
+    "fd29c679-4d79-4a25-8a7b-fb98982da50c": {
+      "object_identifier": "https://doi.org/10.15468/ynzrfa"
+    },
+    "ff5357c4-7f78-472c-9b7a-94a8f5feaa30": {
+      "object_identifier": "https://doi.org/10.15468/f8q3nq"
+    },
+    "ff918604-48cc-4f28-a77e-9e454830d7c7": {
+      "object_identifier": "https://doi.org/10.15468/as3kqn"
+    }
+  },
+  "openneuro": {
+    "ds000157:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds000157/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds001563:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds001563/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds002232:1.0.0": {
+      "object_identifier": "https://openneuro.org/datasets/ds002232/versions/1.0.0",
+      "use_headless": true
+    },
+    "ds003138:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds003138/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds004504:1.0.9": {
+      "object_identifier": "https://openneuro.org/datasets/ds004504/versions/1.0.9",
+      "use_headless": true
+    },
+    "ds004577:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds004577/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds005085:1.0.0": {
+      "object_identifier": "https://openneuro.org/datasets/ds005085/versions/1.0.0",
+      "use_headless": true
+    },
+    "ds005492:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds005492/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds005851:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds005851/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds006128:1.0.11": {
+      "object_identifier": "https://openneuro.org/datasets/ds006128/versions/1.0.11",
+      "use_headless": true
+    },
+    "ds007175:1.0.1": {
+      "object_identifier": "https://openneuro.org/datasets/ds007175/versions/1.0.1",
+      "use_headless": true
+    },
+    "ds008082:1.0.0": {
+      "object_identifier": "https://openneuro.org/datasets/ds008082/versions/1.0.0",
+      "use_headless": true
+    }
+  }
+}

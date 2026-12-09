@@ -1,16 +1,20 @@
-import { label, NO_SCORE, number } from "./report.js";
-
-function bandLabel(band) {
-  if (band === NO_SCORE) return "Bez skóre";
-  if (band === 9) return "90 až 100 %";
-  return `${band * 10} až <${(band + 1) * 10} %`;
-}
+import { label, number } from "./report.js";
 
 export function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
   if (className) node.className = className;
   return node;
+}
+
+export function chartLegend(series, color = "status") {
+  const legend = element("div", null, "legend");
+  for (const [key, name] of series) {
+    const item = element("span", name);
+    item.dataset[color] = key;
+    legend.append(item);
+  }
+  return legend;
 }
 
 function svg(tag, attributes, text) {
@@ -26,15 +30,14 @@ function tickStep(maximum) {
   return magnitude * [1, 2, 5, 10].find(step => step * magnitude >= rough);
 }
 
-export function barChart({ checks, statuses }, openCases) {
-  const width = 1040, left = 42, right = 8, top = 13, baseline = 173;
-  const stepX = (width - left - right) / checks.length;
-  const maximum = Math.max(1, ...checks.flatMap(c => ["PASS", "FAIL"].map(s => c.counts.get(s) || 0)));
+function chartFrame({ width, maximum, description, baseline = 175, bottom = 28 }) {
+  const left = 64, right = 8, top = 23;
+  const height = baseline + bottom;
   const tick = tickStep(maximum);
-  const upper = Math.ceil(maximum / tick) * tick;
+  const upper = Math.max(tick, Math.ceil(maximum / tick) * tick);
   const y = value => baseline - value / upper * (baseline - top);
   const chart = svg("svg", {
-    viewBox: `0 0 ${width} 201`, role: "group", "aria-label": "Počet PASS a FAIL pre každú kontrolu",
+    viewBox: `0 0 ${width} ${height}`, "aria-label": description,
   });
   for (let value = 0; value <= upper; value += tick) {
     chart.append(
@@ -42,23 +45,42 @@ export function barChart({ checks, statuses }, openCases) {
       svg("text", { x: left - 8, y: y(value) + 4, "text-anchor": "end" }, number.format(value)),
     );
   }
+  return { chart, left, plotWidth: width - left - right, baseline, height, y };
+}
+
+export function barChart({ checks, statuses }, description, barStatuses, openCases) {
+  const angledLabels = checks.some(check => check.id.length > 7);
+  const maximum = Math.max(...checks.flatMap(check => barStatuses.map(status => check.counts.get(status) || 0)));
+  const { chart, left, plotWidth, baseline, height, y } = chartFrame({
+    width: 1040, maximum, description, bottom: angledLabels ? 104 : 28,
+  });
+  chart.setAttribute("role", "group");
+  chart.classList.toggle("angled-labels", angledLabels);
+  const stepX = plotWidth / checks.length;
+  const groupWidth = stepX * 0.8;
+  const barStep = groupWidth / barStatuses.length;
+  const barWidth = barStep * 0.88;
+  const describedStatuses = [...new Set([...barStatuses, ...statuses])];
   checks.forEach((check, index) => {
     const x = left + (index + 0.5) * stepX;
-    const counts = statuses.map(s => `${label(s)} ${check.counts.get(s) || 0}`).join(" · ");
+    const counts = describedStatuses.map(status => `${label(status)} ${number.format(check.counts.get(status) || 0)}`).join(" · ");
     const title = `${check.id} · ${check.title}\n${counts}`;
-    const group = svg("g", { class: "bar-pair", tabindex: 0, role: "button", "aria-label": title });
+    const group = svg("g", { class: "bar-group", tabindex: 0, role: "button", "aria-label": title });
     group.append(
       svg("title", {}, title),
-      svg("rect", { class: "bar-target", x: x - stepX / 2, y: 0, width: stepX, height: 201 }),
+      svg("rect", { class: "bar-target", x: x - stepX / 2, y: 0, width: stepX, height }),
     );
-    for (const status of ["PASS", "FAIL"]) {
-      const height = baseline - y(check.counts.get(status) || 0);
+    barStatuses.forEach((status, barIndex) => {
+      const center = x - groupWidth / 2 + (barIndex + 0.5) * barStep;
+      const top = y(check.counts.get(status) || 0);
       group.append(svg("rect", {
-        x: x + (status === "PASS" ? -stepX * 0.33 : 1),
-        y: baseline - height, width: stepX * 0.31, height, rx: 1.6, "data-status": status,
+        x: center - barWidth / 2, y: top, width: barWidth, height: baseline - top, rx: 1.6, "data-status": status,
       }));
-    }
-    group.append(svg("text", { x, y: baseline + 19, "text-anchor": "middle" }, check.id));
+    });
+    const labelY = baseline + (angledLabels ? 12 : 19);
+    const axisLabel = { x, y: labelY, "text-anchor": angledLabels ? "end" : "middle" };
+    if (angledLabels) axisLabel.transform = `rotate(-55 ${x} ${labelY})`;
+    group.append(svg("text", axisLabel, check.id));
     group.addEventListener("click", () => openCases(check));
     group.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
@@ -71,54 +93,82 @@ export function barChart({ checks, statuses }, openCases) {
   return chart;
 }
 
-export function scatterPlot(check, model, openCases) {
-  const card = element("article", null, "panel plot-card");
-  card.id = `plot-${check.id}`;
-  const heading = element("h3");
-  const open = element("button", null, "plot-heading");
-  const title = element("span", check.title);
-  title.lang = "en";
-  const arrow = element("span", "↗", "plot-open");
-  arrow.setAttribute("aria-hidden", "true");
-  open.title = "Otvoriť všetky záznamy kontroly";
-  open.append(element("span", check.id, "check-code"), title, arrow);
-  open.addEventListener("click", () => openCases(check));
-  heading.append(open);
+export function statusChart(totals, statuses) {
+  const values = statuses.map(status => totals.get(status) || 0);
+  const counts = statuses.map((status, index) => `${label(status)} ${number.format(values[index])}`);
+  const { chart, left, plotWidth, baseline, y } = chartFrame({
+    width: Math.max(560, statuses.length * 75 + 72),
+    maximum: Math.max(...values),
+    description: `Počet verdiktov podľa stavu. ${counts.join(", ")}`,
+    baseline: 140,
+  });
+  chart.setAttribute("role", "img");
+  chart.classList.add("status-chart");
+  chart.style.minWidth = `${Math.max(295, statuses.length * 57 + 45)}px`;
+  const stepX = plotWidth / statuses.length;
+  const barWidth = Math.min(84, stepX * 0.58);
+  statuses.forEach((status, index) => {
+    const x = left + (index + 0.5) * stepX;
+    const top = y(values[index]);
+    const bar = svg("rect", {
+      x: x - barWidth / 2, y: top, width: barWidth, height: baseline - top, rx: 2, "data-status": status,
+    });
+    bar.append(svg("title", {}, counts[index]));
+    chart.append(
+      bar,
+      svg("text", { x, y: top - 7, "text-anchor": "middle", class: "bar-count" }, number.format(values[index])),
+      svg("text", { x, y: baseline + 19, "text-anchor": "middle" }, label(status)),
+    );
+  });
+  return chart;
+}
 
-  const plot = element("div", null, "dot-plot");
-  const bands = model.hasUnscored ? 11 : 10;
-  plot.style.setProperty("--bands", bands);
-  for (const status of model.statuses) {
-    const axis = element("span", label(status), "status-axis");
-    axis.title = status;
-    plot.append(axis);
-    for (let band = 0; band < bands; band++) {
-      const cell = element("div", null, "plot-cell");
-      const rows = check.bands.get(`${status}/${band}`);
-      if (rows) {
-        const caption = `${label(status)} · ${bandLabel(band)}`;
-        const point = element("button", null, "point");
-        point.dataset.status = status;
-        point.title = `${caption} · n = ${rows.length}`;
-        if (rows.length === 1) point.title += ` · ${rows[0].record.identifier}`;
-        point.setAttribute("aria-label", `${check.id} · ${point.title}`);
-        // The same scale across checks keeps large clusters comparable.
-        const diameter = Math.max(5, 28 * Math.sqrt(rows.length / check.rows.length));
-        point.style.setProperty("--diameter", `${diameter}px`);
-        point.addEventListener("click", () => openCases(check, rows, caption));
-        cell.append(point);
-      }
-      plot.append(cell);
+function comparisonBar(name, counts, series, color) {
+  const bar = element("div", null, "comparison-bar");
+  const descriptions = [];
+  for (const [key, caption] of series) {
+    const count = counts.get(key);
+    if (!count) continue;
+    const description = `${caption} ${number.format(count)}`;
+    const segment = element("span");
+    segment.dataset[color] = key;
+    segment.style.flexGrow = count;
+    descriptions.push(description);
+    bar.append(segment);
+  }
+  bar.title = [name, ...descriptions].join("\n");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", `${name} · ${descriptions.join(" · ")}`);
+  return bar;
+}
+
+export function comparisonChart({ pairs, count }, { title, guide, series, bars, color = "status" }) {
+  const panel = element("section", null, "panel comparison-panel");
+  const header = element("div");
+  header.append(element("h3", title), element("p", guide, "comparison-guide"), chartLegend(series, color));
+  const body = element("div");
+  const scale = element("div", null, "comparison-scale");
+  const limits = element("span", null, "comparison-limits");
+  limits.append(element("span", "0"), element("span", number.format(count)));
+  scale.append(element("span", "Počet záznamov"), limits);
+  body.append(scale);
+
+  for (const pair of pairs) {
+    const { check, metric } = pair;
+    const pairLabel = element("div", null, "comparison-pair");
+    const checkId = element("strong", check.id);
+    checkId.title = check.title;
+    const metricId = element("span", metric.id);
+    metricId.title = metric.title;
+    pairLabel.append(checkId, metricId);
+    const plots = element("div", null, "comparison-bars");
+    for (const [name, counts] of bars(pair)) {
+      plots.append(comparisonBar(`${check.id} / ${metric.id} · ${name}`, counts, series, color));
     }
+    const row = element("div", null, "comparison-row");
+    row.append(pairLabel, plots);
+    body.append(row);
   }
-  const scale = element("div", null, "band-scale");
-  for (const tick of ["0 %", "50 %", "100 %"]) scale.append(element("span", tick));
-  plot.append(scale);
-  if (model.hasUnscored) {
-    const none = element("span", "∅", "no-score");
-    none.title = "Žiadny z ostatných verdiktov nie je PASS alebo FAIL.";
-    plot.append(none);
-  }
-  card.append(heading, plot);
-  return card;
+  panel.append(header, body);
+  return panel;
 }

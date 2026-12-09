@@ -11,6 +11,7 @@ REPOSITORY = "nomad-central"
 DISPLAY_NAME = "NOMAD Central"
 HOSTS = {"nomad-lab.eu"}
 CHECKS_PATH = Path(__file__).with_name("nomad-central.translation.json")
+API_URL = "https://nomad-lab.eu/prod/v1/api/v1/entries"
 _ENTRY = r"[A-Za-z0-9_-]{28}"
 _API_PATH = re.compile(rf"/(?:prod/v1|backend)/api/v1/entries/(?P<entry>{_ENTRY})/?")
 _GUI_PATH = re.compile(
@@ -41,7 +42,7 @@ def fetch(reference, *, requested_reference=None, on_event=None):
     if identity is None:
         raise ValueError("Enter a NOMAD Central entry ID or entry URL.")
     entry_id, upload_id = identity
-    source_url = f"https://nomad-lab.eu/prod/v1/api/v1/entries/{entry_id}"
+    source_url = f"{API_URL}/{entry_id}"
     record = fetch_json(source_url, service=DISPLAY_NAME)
     entry = record.get("data")
     if record.get("entry_id") != entry_id or not isinstance(entry, dict) or entry.get("entry_id") != entry_id:

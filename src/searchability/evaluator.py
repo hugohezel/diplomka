@@ -74,7 +74,10 @@ def evaluate_translation(source, profile, *, context=None, lookup=None, semantic
             "groupLabel": groups[definition["group"]], "steps": op.steps,
             "profile": "public_repository_api", "ruleVersion": fixed["version"], "registryVersion": registry["version"],
             "applicable": result["status"] != "NOT_APPLICABLE",
-            "applicabilityReason": "No applicable supplied items." if result["status"] == "NOT_APPLICABLE" else "Fixed searchability criterion.",
+            "applicabilityReason": result.get(
+                "applicabilityReason",
+                "No applicable supplied items." if result["status"] == "NOT_APPLICABLE" else "Fixed searchability criterion.",
+            ),
             "sourceRepresentation": {"kind": "public_repository_api", "schema": profile["repository"], "url": context.source_url, "complete": context.complete},
             "evaluatedAt": context.evaluated_at,
         })
