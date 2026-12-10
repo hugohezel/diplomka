@@ -339,19 +339,6 @@
       "[title]",
       "{title}",
       "<title>"
-    ],
-    "sk": [
-      "údaje",
-      "dáta",
-      "dataset",
-      "bez názvu",
-      "neznámy názov"
-    ],
-    "cs": [
-      "data",
-      "datová sada",
-      "bez názvu",
-      "neznámý název"
     ]
   },
   "roles": [

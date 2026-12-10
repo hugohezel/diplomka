@@ -14,7 +14,7 @@ from .model import outcome, reduce_status
 
 def _text(value, registry, *, placeholders=False):
     text = normalize_text(value)
-    excluded = {normalize_text(item) for values in registry["placeholders"].values() for item in values} if placeholders else set()
+    excluded = {normalize_text(item) for item in registry["placeholders"]["en"]} if placeholders else set()
     valid = bool(text) and text not in excluded
     return outcome("PASS" if valid else "FAIL", "Nonblank text accepted." if valid else "Text is absent, blank or a whole-value placeholder.", normalized=text)
 

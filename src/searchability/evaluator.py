@@ -45,7 +45,7 @@ def _public_definition(definition, profile):
 def describe_translation(profile=None):
     """Describe the fixed checks, adding native field mappings when the repository is known."""
     if profile is not None:
-        validate_translation(profile)
+        profile = validate_translation(profile)
     fixed = catalogue()
     return {"version": fixed["version"], "registryVersion": registries()["version"],
             "repository": profile["repository"] if profile is not None else None,
@@ -54,7 +54,7 @@ def describe_translation(profile=None):
 
 
 def evaluate_translation(source, profile, *, context=None, lookup=None, semantic=None, on_event=None):
-    validate_translation(profile)
+    profile = validate_translation(profile)
     fixed, registry = catalogue(), registries()
     if set(RECIPES) != {check["id"] for check in fixed["checks"]}:
         raise ValueError("The system catalogue and fixed recipe set disagree.")

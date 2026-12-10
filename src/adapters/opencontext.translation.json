@@ -1,6 +1,5 @@
 {
   "$schema": "../searchability/translation.schema.json",
-  "version": 2,
   "repository": "opencontext",
   "catalogue": "searchability-v1",
   "registries": "core-v1",
@@ -137,6 +136,7 @@
     "entities": [
       {"path": "", "fields": {"value": "label", "id": "id"}}
     ],
+    "variables": [],
     "spatial": [
       {
         "path": "features[]",

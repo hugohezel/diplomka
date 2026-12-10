@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Map a scientific repository's metadata to the generic searchability checks using domain knowledge, documentation and record samples. Use for repository onboarding or binding revisions. Return one version 2 translation JSON.
+description: Map a scientific repository's metadata to the generic searchability checks using domain knowledge, documentation and record samples. Use for repository onboarding or binding revisions. Return one translation JSON object.
 ---
 
 # Repository onboarding
@@ -47,13 +47,12 @@ Use these questions to select the bindings. In the output, key mappings by bindi
 
 ## JSON contract
 
-Use the directory name as `repository`. The other three header values are fixed. Optional `sources` lists the HTTP(S) URLs actually used, including external references that informed an interpretation.
+Use the directory name as `repository`. Set `catalogue` to `searchability-v1` and `registries` to `core-v1`. Optional `sources` lists the HTTP(S) URLs actually used, including external references that informed an interpretation.
 
 For example, MAST uses Modified Julian Dates for both observation bounds and public release. The bounds supply temporal coverage (G7.4), while the release supplies the publication date (G6.5). This excerpt shows the two bindings.
 
 ```json
 {
-  "version": 2,
   "repository": "mast",
   "catalogue": "searchability-v1",
   "registries": "core-v1",

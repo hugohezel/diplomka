@@ -1,6 +1,5 @@
 {
   "$schema": "../searchability/translation.schema.json",
-  "version": 2,
   "repository": "zenodo",
   "catalogue": "searchability-v1",
   "registries": "core-v1",
@@ -73,6 +72,7 @@
     ],
     "representations": [],
     "entities": [],
+    "variables": [],
     "files": [
       {
         "path": "files[]",

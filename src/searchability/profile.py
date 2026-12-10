@@ -31,7 +31,7 @@ BINDING_OPTIONS = {
     "role", "event", "direction", "requires_subtype", "allow_open", "crs",
     "parser", "name_order", "complete", "language", "maps", "definitions", "type", "predicate", "if_any", "separator",
 }
-ROOT_OPTIONS = {"$schema", "version", "repository", "catalogue", "registries", "sources", "bindings"}
+ROOT_OPTIONS = {"$schema", "repository", "catalogue", "registries", "sources", "bindings"}
 BOOLEAN_OPTIONS = {"html", "requires_subtype", "allow_open", "complete"}
 
 
@@ -41,12 +41,14 @@ def _mapping(value, label):
 
 
 def validate_translation(profile):
+    if isinstance(profile, dict) and profile.get("version") == 2:
+        # Accept profiles saved before the redundant format version was removed.
+        profile = dict(profile)
+        del profile["version"]
     if not isinstance(profile, dict) or set(profile) - ROOT_OPTIONS:
         raise ValueError("A translation layer may contain only repository binding configuration.")
     if "$schema" in profile and not isinstance(profile["$schema"], str):
         raise ValueError("The schema reference must be a string.")
-    if profile.get("version") != 2:
-        raise ValueError("Unsupported translation-layer version; expected 2.")
     if profile.get("catalogue") != catalogue()["version"] or profile.get("registries") != registries()["version"]:
         raise ValueError("Unknown catalogue or shared-registry version.")
     if not isinstance(profile.get("repository"), str) or not profile["repository"].strip():

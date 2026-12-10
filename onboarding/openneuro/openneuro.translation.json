@@ -1,6 +1,5 @@
 {
   "$schema": "translation.schema.json",
-  "version": 2,
   "repository": "openneuro",
   "catalogue": "searchability-v1",
   "registries": "core-v1",

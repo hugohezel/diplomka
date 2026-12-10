@@ -164,7 +164,7 @@
       "bindings": [
         "titles"
       ],
-      "passRule": "This check passes if at least one title contains text beyond a whole-title placeholder such as “Untitled” or “Dataset”. It fails if the complete title list is empty or contains only blanks, placeholders or malformed entries. If the title fields are incomplete and no usable title is found, the result is UNSURE.",
+      "passRule": "This check passes if at least one nonblank title falls outside the English list of whole-title placeholders, such as “Untitled” or “Dataset”. It fails if the complete title list is empty or contains only blanks, placeholders or malformed entries. If the title fields are incomplete and no usable title is found, the result is UNSURE.",
       "searchabilityBenefit": "Title search and recognition in results.",
       "fujiCounterparts": [
         "FsF-F2-01M"
@@ -181,7 +181,7 @@
         },
         {
           "method": "DET",
-          "description": "Test complete normalized values: VALIDATE(titles, text, placeholders_for_language) → usable_titles.",
+          "description": "VALIDATE(titles, text, placeholders) checks each complete normalized title against the English placeholder list.",
           "operations": [
             "VALIDATE"
           ]
@@ -895,7 +895,7 @@
         },
         {
           "method": "DET",
-          "description": "VALIDATE(variable_label, label, {label_binding, definitions, placeholders}); COMPARE(variable, studied_entity, linked, B.variable_entity_links). A schema field definition alone does not create a populated variable descriptor in an otherwise empty record.",
+          "description": "VALIDATE(variable_label, label, {label_binding, definitions, placeholders}) checks the label against the English placeholder list. COMPARE(variable, studied_entity, linked, B.variable_entity_links). A schema field definition alone does not create a populated variable descriptor in an otherwise empty record.",
           "operations": [
             "VALIDATE",
             "COMPARE"
@@ -917,7 +917,7 @@
         "spatial",
         "descriptions"
       ],
-      "passRule": "This check passes if a named place, valid coordinates or a valid geometry identify where the data were collected or the area they represent. The checker tries structured coverage first, then asks the LLM to find coverage in descriptions if needed. It fails if a complete assessment finds no valid dataset location. With no confirmed location, an unsupported coordinate system or geometry, incomplete fields or an unavailable or invalid LLM assessment gives UNSURE.",
+      "passRule": "This check passes if a named place, valid coordinates or a valid geometry identify where the data were collected or the area they represent. Place labels are checked against the English placeholder list. The checker tries structured coverage first, then asks the LLM to find coverage in descriptions if needed. It fails if a complete assessment finds no valid dataset location. With no confirmed location, an unsupported coordinate system or geometry, incomplete fields or an unavailable or invalid LLM assessment gives UNSURE.",
       "searchabilityBenefit": "Place queries, geographic filters and map search.",
       "fujiCounterparts": [],
       "duplicateOf": [],

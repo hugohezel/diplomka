@@ -1,6 +1,5 @@
 {
   "$schema": "../searchability/translation.schema.json",
-  "version": 2,
   "repository": "pangaea",
   "catalogue": "searchability-v1",
   "registries": "core-v1",
